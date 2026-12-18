@@ -785,6 +785,50 @@ save();stats();voiceStatus();buildDeck();
 'use strict';
 const names=['단어 익히기','뜻 기억하기','뜻 맞히기','스펠링 조합','예문 빈칸','영어로 말하기','귀로 복습'];
 const instructions=['단어와 뜻을 함께 익혀요.','뜻을 떠올려 보세요.','알맞은 뜻을 선택하세요.','알파벳을 순서대로 선택하세요.','빈칸에 들어갈 단어를 고르세요.','이 뜻을 영어로 말해 보세요.','발음을 듣고 단어를 떠올려요.'];
+
+// A single screen lock spans the entire step, including questions and retries.
+const slideScreen = (() => {
+  let enabled = false, lock = null, generation = 0, retryTimer;
+  const wanted = id => enabled && id === generation && !document.hidden;
+  const warn = () => notify('화면 켜짐을 유지할 수 없어요. 기기의 화면 꺼짐 설정을 확인하세요.');
+  async function release(handle) {
+    try { await handle.release(); } catch (error) { console.warn(error); }
+  }
+  async function acquire(id, retry = true) {
+    if (!wanted(id)) return;
+    try {
+      if (!navigator.wakeLock?.request) return warn();
+      const handle = await navigator.wakeLock.request('screen');
+      if (!wanted(id)) return release(handle);
+      lock = handle;
+      function onRelease() {
+        if (lock !== handle) return;
+        lock = null;
+        if (!wanted(id)) return;
+        if (retry) retryTimer = setTimeout(() => acquire(id, false), 1000);
+        else warn();
+      }
+      handle.addEventListener('release', onRelease, {once:true});
+      if (handle.released) onRelease();
+    } catch (error) {
+      if (wanted(id)) warn();
+    }
+  }
+  function stop() {
+    enabled = false;
+    generation++;
+    clearTimeout(retryTimer);
+    const old = lock;
+    lock = null;
+    if (old) release(old);
+  }
+  function start() {
+    if (enabled) return;
+    enabled = true;
+    acquire(++generation);
+  }
+  return {start, stop};
+})();
 const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 const groupWords=g=>words.filter(w=>w.group===g);
 const defaults={group:1,repeat:3,gap:.6,hint:2,random:false};
@@ -821,10 +865,10 @@ function markWrong(q){q.wrong=true;if(!session.missed.includes(q.w.id))session.m
 function markRight(q){if(session.round===0&&!(q.w.id in session.first))session.first[q.w.id]=true;persist();}
 function completeAnswer(q,assisted=false){if(!activeQuestion(q)||q.answered)return;if(assisted)markWrong(q);else markRight(q);q.answered=true;for(const b of $('slideActions').querySelectorAll('button'))b.disabled=true;if([5,6].includes(session.step)){q.total=settings().repeat;q.needsExample=session.step===5;runAudio(q);}else maybeAdvance(q);}
 function advance(q){if(!activeQuestion(q))return;stopAll();question=null;session.i++;if(session.i>=session.order.length){if(session.missed.length){session.order=shuffle([...new Set(session.missed)]);session.missed=[];session.i=0;session.round++;persist();renderQuestion();return;}finish();return;}persist();renderQuestion();}
-function finish(skipped=false){stopAll();question=null;session.status=skipped?'skipped':'complete';persist();show('slidePlay',false);show('slideHome',false);show('slideDone');text('slideDoneTitle',skipped?`Step ${session.step} 건너뜀`:`Step ${session.step} 완료!`);const first=Object.values(session.first);text('slideDoneDetail',`${names[session.step-1]} · ${skipped?'미완료 상태로 저장했어요.':first.length?`최초 정답 ${first.filter(Boolean).length} / 25 · 오답 복습 ${session.round}회`:'25개 단어 학습을 마쳤어요.'}`);text('slideNextStep',session.step===7?'단계 목록 →':'다음 단계 →');}
-function home(){stopAll();question=null;session=null;show('slidePlay',false);show('slideDone',false);show('slideHome');renderHome();}
+function finish(skipped=false){slideScreen.stop();stopAll();question=null;session.status=skipped?'skipped':'complete';persist();show('slidePlay',false);show('slideHome',false);show('slideDone');text('slideDoneTitle',skipped?`Step ${session.step} 건너뜀`:`Step ${session.step} 완료!`);const first=Object.values(session.first);text('slideDoneDetail',`${names[session.step-1]} · ${skipped?'미완료 상태로 저장했어요.':first.length?`최초 정답 ${first.filter(Boolean).length} / 25 · 오답 복습 ${session.round}회`:'25개 단어 학습을 마쳤어요.'}`);text('slideNextStep',session.step===7?'단계 목록 →':'다음 단계 →');}
+function home(){slideScreen.stop();stopAll();question=null;session=null;show('slidePlay',false);show('slideDone',false);show('slideHome');renderHome();}
 function renderHome(){const gb=$('groupButtons'),sb=$('stepButtons');gb.replaceChildren();sb.replaceChildren();for(const g of [1,2]){const a=groupWords(g),done=names.filter((_,i)=>sessions()[key(g,i+1)]?.status==='complete').length;const b=button('',()=>{group=g;state.slideSettings.group=g;persist();renderHome();},'group-button'+(group===g?' active':''));b.append(el('b','',`GROUP ${g} · 25 WORDS`),el('small','',`${a[0].word} – ${a.at(-1).word} · ${done}/7 완료`));gb.append(b);}names.forEach((n,i)=>{const s=i+1,rec=sessions()[key(group,s)],b=button('',()=>start(group,s),'step-button '+(rec?.status||''));b.append(el('strong','',`${s}. ${n}`),el('small','',rec?.status==='complete'?'✓ 완료 · 다시 학습':rec?.status==='running'?'▶ 이어서 학습':rec?.status==='skipped'?'건너뜀 · 다시 학습':s===6&&!Recognition?'STT 미지원':'학습 시작'));sb.append(b);});text('slideResumeNote','단계를 선택해 시작하거나 이어서 학습하세요.');}
-function start(g,s,restart=false){stopAll();group=g;state.slideSettings.group=g;const k=key(g,s),old=sessions()[k];if(restart||!old||old.status!=='running'){let ids=groupWords(g).map(w=>w.id);if(settings().random||!autoStep(s))ids=shuffle(ids);sessions()[k]={group:g,step:s,status:'running',order:ids,i:0,round:0,missed:[],first:{},hints:0};}session=sessions()[k];persist();show('slideHome',false);show('slideDone',false);show('slidePlay');renderQuestion();}
+function start(g,s,restart=false){stopAll();group=g;state.slideSettings.group=g;const k=key(g,s),old=sessions()[k];if(restart||!old||old.status!=='running'){let ids=groupWords(g).map(w=>w.id);if(settings().random||!autoStep(s))ids=shuffle(ids);sessions()[k]={group:g,step:s,status:'running',order:ids,i:0,round:0,missed:[],first:{},hints:0};}session=sessions()[k];persist();show('slideHome',false);show('slideDone',false);show('slidePlay');slideScreen.start();renderQuestion();}
 function renderQuestion(){stopAll();paused=false;const w=byId.get(session.order[session.i]),s=session.step;const q=question={w,count:0,total:preAudio(s)?settings().repeat:0,answered:autoStep(s),wrong:false,busy:false,audioError:false,needsExample:false,exampleDone:false};text('slideTitle',`GROUP ${session.group} · STEP ${s}  ${names[s-1]}`);text('slidePosition',`${session.round?'복습 '+session.round+' · ':''}${session.i+1} / ${session.order.length}`);$('slideBar').style.width=((session.i+1)/session.order.length*100)+'%';text('slideInstruction',instructions[s-1]);text('slidePos',s===7?'':posLabel(w));text('slideWord',s===7?'LISTEN':s===4||s===6?w.meaning:s===5?w.blank:w.word);$('slideWord').classList.toggle('sentence',s===5||s===6);text('slideSub',s===1?w.meaning:'');status('');const actions=$('slideActions');actions.replaceChildren();show('slideActions',[2,3,4,5,6].includes(s));$('slideBody').classList.toggle('with-actions',[2,3,4,5,6].includes(s));
  if(s===2){const b=button('뜻 보기',()=>{if(!activeQuestion(q)||hinting)return;interrupt();hinting=true;session.hints++;persist();text('slideWord',w.meaning);b.disabled=true;status('잠시 뜻을 확인해요.');updateAudio();hintTimer=setTimeout(()=>{if(!activeQuestion(q))return;hinting=false;b.disabled=false;text('slideWord',w.word);status('');updateAudio();if(!paused){if(q.count<q.total)runAudio(q);else{q.busy=true;advanceTimer=setTimeout(()=>{if(activeQuestion(q)){q.busy=false;maybeAdvance(q);}},settings().gap*1000);}}},settings().hint*1000);},'btn primary');actions.append(b,el('p','notice',`${settings().hint}초 동안 한글 뜻이 보여요.`));}
  if(s===3||s===5){const candidates=s===3?shuffle(groupWords(session.group).filter(x=>x.id!==w.id&&x.meaning!==w.meaning)).slice(0,3):w.distractors.map(x=>words.find(o=>o.word===x));const opts=el('div','slide-options');for(const o of shuffle([w,...candidates])){const b=button(s===3?o.meaning:o.word,()=>{if(q.answered)return;if(o.id!==w.id){b.classList.add('wrong');b.disabled=true;markWrong(q);status('다시 생각해 보세요.');return;}b.classList.add('correct');status('✓ 정답!');if(s===5){text('slideWord',w.example);text('slideSub',w.translation);}completeAnswer(q);},'slide-option');opts.append(b);}actions.append(opts);if(s===5){actions.append(button('해석 힌트',()=>{text('slideSub',w.translation);session.hints++;persist();},'btn compact'));}}
@@ -840,7 +884,8 @@ $('slidePause').onclick=()=>{if(!question)return;paused=!paused;if(paused){inter
 $('slideReplay').onclick=()=>{const q=question;if(!q||!q.total||hinting||recognition)return;interrupt();paused=false;q.count=0;q.exampleDone=false;status('');runAudio(q);};
 $('slideSkip').onclick=()=>{const q=question;if(!q||recognition)return;if(!q.answered||q.count<q.total||q.audioError){if(!confirm('이 단어를 건너뛰고 이번 단계 복습에 추가할까요?'))return;markWrong(q);}advance(q);};
 window.addEventListener('keydown',e=>{if(active==='slide'&&question?.keypress&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName)&&!e.ctrlKey&&!e.altKey&&!e.metaKey)question.keypress(e);});
-window.addEventListener('pagehide',()=>{stopAll();persist();});document.addEventListener('visibilitychange',()=>{if(document.hidden&&active==='slide'&&question){paused=true;interrupt();cancelMic();status('화면 전환으로 일시정지 · 단계 목록에서 이어서 학습하세요.');persist();home();}});
+window.addEventListener('pagehide',()=>{slideScreen.stop();stopAll();persist();});
+window.addEventListener('pageshow',()=>{if(active==='slide'&&question&&!document.hidden)slideScreen.start();});document.addEventListener('visibilitychange',()=>{if(document.hidden&&active==='slide'&&question){paused=true;interrupt();cancelMic();status('화면 전환으로 일시정지 · 단계 목록에서 이어서 학습하세요.');persist();home();}});
 // Wrap existing navigation and statistics rather than rewriting the original app.
 const originalSwitch=switchTab;switchTab=function(tab){const was=active;if(was==='slide'&&tab!=='slide')home();originalSwitch(tab);if(active==='slide'&&was!=='slide')home();if(active==='stats')renderStats();};
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>switchTab(b.dataset.tab);
