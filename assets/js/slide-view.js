@@ -1,6 +1,7 @@
 import {plan} from './learning-session.js';
 import {posNames} from './garden.js';
-import {steps,graded,startSlide,slideRecords,sameScope} from './slide-session.js';
+import {graded,startSlide,slideRecords,sameScope} from './slide-session.js';
+import {course,activities,names,stageTitle,nextActivity,REVERSE,MIXED,CONTINUOUS} from './slide-course.js';
 import {createSlideController} from './slide-controller.js';
 
 function node(tag,text,cls) {
@@ -37,7 +38,7 @@ export function slideStats(store) {
   root.append(node('summary','슬라이드 단계 기록 · '+records.length+'건'));
   for (const {state:v,check} of records) {
     const s=v.snapshot;
-    const entry=box('info',node('strong',label(s,store.index)+' · '+s.step+'단계 · '+phaseLabel(v)),
+    const entry=box('info',node('strong',label(s,store.index)+' · '+stageTitle(s.step)+' · '+phaseLabel(v)),
       text(resultLine(v)),text(s.createdAt.slice(0,10)+' · 범위 '+s.total+'개 · 출제 '+s.count+'개','muted'));
     if (!check.valid) entry.append(text(check.issues.map(e=>e.code).join(', '),'bad'));
     root.append(entry);
@@ -87,15 +88,19 @@ export function mountSlides({main,selection,store,audio,wake,report,openScope}) 
     const current=records.filter(r=>sameScope(r.state.snapshot,scope));
     const list=box('stage-list');
     let complete=0;
-    steps.forEach((name,i)=>{
-      const step=i+1,p=plan(selection,'slide',step);
+    activities.forEach(step=>{
+      const p=plan(selection,'slide',step);
       const latest=current.find(r=>r.state.snapshot.step===step);
       const cleared=latest?.check.valid && latest.state.complete;
-      if (cleared) complete++;
-      const line=box('stage-row',node('strong',step+'. '+name),
+      if (cleared && step!==CONTINUOUS) complete++;
+      if (step===CONTINUOUS) list.append(node('h2','별도 연습'));
+      const number=course.indexOf(step)+1;
+      const line=box('stage-row',node('strong',(number?number+'. ':'')+names[step]),
         text('출제 '+p.count+' / '+p.total+(p.excluded.length?' · 제외 '+p.excluded.length+
-          (step===3?' (보기 부족)':' (검수·보기 조건)'):'')+
+          (step===5?' (검수·보기 조건)':' (보기 부족)'):'')+
+          (step===6?' · 선택 학습':step===MIXED?' · 5가지 유형 혼합':'')+
           (latest?' · '+(latest.check.valid?phaseLabel(latest.state):'검증 필요'):''),'muted'));
+      line.dataset.activity=step;
       if (latest?.check.valid && (latest.state.current || latest.state.phase==='review'))
         line.append(button('이어하기',()=>launch(latest.state.snapshot.sessionId),'link'));
       line.append(button(p.canStart?'시작':'시작 불가',()=>start(selection,step),'primary',!p.canStart));
@@ -105,13 +110,13 @@ export function mountSlides({main,selection,store,audio,wake,report,openScope}) 
     history.append(node('summary','저장된 세션 · '+records.length+'건'));
     for (const {state:v,check} of records) {
       const s=v.snapshot;
-      const item=box('info',text(label(s,index)+' · '+s.step+'단계 · '+phaseLabel(v)),text(resultLine(v),'muted'));
+      const item=box('info',text(label(s,index)+' · '+stageTitle(s.step)+' · '+phaseLabel(v)),text(resultLine(v),'muted'));
       if (!check.valid) item.append(text('재개 불가 · '+check.issues.map(i=>i.code).join(', ')+' · 기록을 보존했습니다. 위에서 새로 시작하세요.','bad'));
       else if (v.current || v.phase==='review') item.append(button('저장된 단계 열기',()=>launch(s.sessionId)));
       history.append(item);
     }
     show(box('panel',box('row between',node('h1','슬라이드'),button('범위 변경',openScope)),
-      text(label(scope,index)+' · '+scope.count+'개 · '+complete+'/7단계 완료'),list,history));
+      text(label(scope,index)+' · '+scope.count+'개 · '+complete+'/'+course.length+'단계 완료'),list,history));
   }
   function start(source,step) {
     const id=startSlide(source,store,step);
@@ -127,35 +132,49 @@ export function mountSlides({main,selection,store,audio,wake,report,openScope}) 
     const s=v.snapshot;
     const original={index,scope:{...s,days:[]}};
     const restart=button('다시 시작',()=>{
-      if (confirm('기존 기록을 남기고 이 단계를 새로 시작할까요?')) start(original,step);
+      if (confirm('기존 기록을 남기고 이 단계를 새로 시작할까요?')) start(original,s.step);
     });
     const leave=button('단계 목록',menu);
-    const title=step+'단계 · '+steps[step-1];
+    const title=stageTitle(s.step);
     if (!t) {
       const actions=box('row',leave,restart);
       if (m.saveFailed) actions.append(button('다시 저장',()=>controller.retrySave(),'primary'));
       else if (v.phase==='review') actions.append(button('복습 시작',()=>controller.review(),'primary'),lockButton());
-      else if (step<7) {
-        const next=plan(original,'slide',step+1);
-        actions.append(button('다음 단계',()=>start(original,step+1),'primary',!next.canStart));
+      else if (nextActivity(s.step)) {
+        const available=course.slice(course.indexOf(s.step)+1).filter(id=>plan(original,'slide',id).canStart);
+        const [nextId,after]=available;
+        if (nextId) actions.append(button('다음 단계 · '+names[nextId],()=>start(original,nextId),'primary'));
+        if (nextId===6 && after)
+          actions.append(button('말하기 생략 · '+names[after],()=>start(original,after)));
       }
       show(box('panel',node('h1',title+' · '+phaseLabel(v)),text(label(s,index)),text(resultLine(v),'info'),
         text(m.failure || (v.phase==='review'?'오답만 다시 연습하거나 단계 목록으로 돌아갈 수 있습니다.':
           v.complete?'이 단계의 모든 출제 항목을 마쳤습니다.':'건너뛴 항목이 있어 완료로 집계하지 않습니다.')),actions));
       return;
     }
-    const head=box('row between',node('strong',title),text((t.round?'복습 '+t.round+'회차':'첫 학습')+
+    const format=s.step===MIXED?(q.listening?'듣고 뜻 선택':names[step]):'첫 학습';
+    const head=box('row between',node('strong',title),text((t.round?'복습 '+t.round+'회차':format)+
       ' · '+(t.i+1)+' / '+t.length+' · 제외 '+s.excluded.length),leave);
     const prompt=box('slide-prompt'),actions=box('slide-actions');
     const shown=m.readOnly || !!t.answer;
-    const word=step===7?'♫':step===5?(t.answer?w.example:w.cloze.blank):
-      step===2 && m.hint?w.meaning:[4,6].includes(step)?w.meaning:w.word;
-    prompt.append(node('h2',m.paused?'일시정지':word,step===5?'sentence':''));
+    const audioPrompt=step===2 || (q.listening && !t.answer);
+    const word=step===CONTINUOUS?'♫':step===5?(t.answer?w.example:w.cloze.blank):
+      audioPrompt?(m.hint?w.meaning:'♫'):[4,6,REVERSE].includes(step)?w.meaning:w.word;
+    const heading=node('h2',m.paused?'일시정지':word,step===5?'sentence':'');
+    if (!m.paused && !audioPrompt && [1,3,5].includes(step)) heading.lang='en';
+    prompt.append(heading);
     if (!m.paused) {
-      if (step===1) prompt.append(text('/'+w.pronunciation+'/ · '+posNames[w.pos],'muted'),text(w.meaning));
-      if (step===2) actions.append(button('뜻 보기',()=>controller.showHint(),'link',!m.canPlay || m.hint));
+      if (step===1) {
+        const detail=text(null,'muted');
+        detail.append(node('span','/'+w.pronunciation+'/','phonetic'),' · '+posNames[w.pos]);
+        prompt.append(detail,text(w.meaning));
+      }
+      if (step===2) {
+        prompt.append(text(m.hint?w.word:'발음을 듣고 뜻을 떠올려 보세요.'));
+        actions.append(button('뜻 보기',()=>controller.showHint(),'link',!m.canPlay || m.hint));
+      }
       if (step===7) prompt.append(text('소리에 집중해 보세요.'));
-      if (step===3 || step===5) {
+      if (step===3 || step===5 || step===REVERSE) {
         const choices=box('slide-choices');
         for (const o of q.options??[]) choices.append(button(o.label,()=>controller.choose(o.id),
           t.answer && o.id===w.id?'solution':'',!m.canSubmit));
@@ -183,8 +202,9 @@ export function mountSlides({main,selection,store,audio,wake,report,openScope}) 
     const info=m.failure || (m.readOnly?'다시 보기 · 채점하지 않습니다':m.paused?'멈춤':
       t.answer==='wrong'?'오답 · 복습에 추가했습니다':t.answer==='correct'?'정답입니다':
       m.hint?'힌트 표시 중':m.playing?'발음 재생 중':m.listening?'말씀해 주세요':
+      q.listening?(m.done?'들은 단어의 뜻을 고르세요':'다시 듣기를 눌러 먼저 들어 보세요'):
       m.done?'재생 완료':graded(step)?'답을 입력해 주세요':'듣기를 눌러 시작하세요');
-    const previous=step===3 && !m.readOnly && !t.answer && !m.failure && v.history.at(-1)?.answer;
+    const previous=(step===3 || s.step===MIXED) && !m.readOnly && !t.answer && !m.failure && v.history.at(-1)?.answer;
     const live=text((previous?'직전 '+(previous==='correct'?'정답':'오답')+' · ':'')+info,
       m.failure || t.answer==='wrong'?'bad':'good');
     live.setAttribute('role','status');

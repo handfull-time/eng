@@ -1,10 +1,11 @@
 import {createLoader} from './data-loader.js';
-import {createScopeManager,makeDays} from './learning-scope.js';
+import {createScopeManager,resolveScope,makeDays} from './learning-scope.js';
 import {plan} from './learning-session.js';
 import {openStore,defaults,validSetting} from './storage.js';
 import {exportBackup,previewRestore} from './backup.js';
 import {channel} from './channel.js';
-import {migrationFlow,storagePort} from './release.js';
+import {reviewPlan,reviewDate} from './review.js';
+import {storagePort} from './release.js';
 import {createSpeech} from './speech.js';
 import {createWakeLock} from './wake-lock.js';
 import {mountSlides,slideStats} from './slide-view.js';
@@ -14,13 +15,13 @@ import {modes,posNames,shuffle,statusOf,filterItems,summarize,rate,
 
 const $ = id => document.getElementById(id);
 const area={development:'개발',rehearsal:'리허설',production:'운영'}[channel];
-let port,inspection;
+let port;
 const main = $('main'), drawer = $('drawer'), range = $('scope');
 const loader = createLoader(), manager = createScopeManager(loader), audio = createSpeech();
 const wake=createWakeLock();
 let slideView;
 function closeSlides() {slideView?.dispose();slideView=null;}
-const pages = ['단어카드','슬라이드','퀴즈','단어장','설정','통계'];
+const pages = ['단어카드','슬라이드','퀴즈','단어장','설정','통계','오늘 복습'];
 const pageSize = 20;
 let page = 0, store, index, selection, generation = 0, voiceToken = 0, noticeTimer, loadToken = 0;
 let deck = [], cursor = 0, flipped = false, translated = false, reverse = false;
@@ -101,7 +102,6 @@ function sound(text,label) {
   return b;
 }
 function fatal(e) {
-  inspection?.abort();
   ++loadToken; ++generation;closeSlides();stop();manager.cancel();
   store=null;
   drawer.close();range.close();
@@ -140,7 +140,6 @@ function navigate(i) {
   window.scrollTo(0,0);
 }
 function render() {
-  inspection?.abort();
   const focus=document.activeElement;
   const focusLabel=main.contains(focus) && focus.getAttribute('aria-label');
   const oldCard=focus.closest?.('.study');
@@ -152,8 +151,8 @@ function render() {
   const s=selection.scope;
   $('range').textContent=s.type==='all'?'전체 교재':s.type==='ids'?'직접 선택 · '+s.count:
     index.book(s.bookIds[0]).title+' · '+(s.day?s.days[s.day-1].label:'전체');
-  $('range').disabled=!!quizId && page===2;
-  [card,slides,quiz,list,settings,statistics][page]();
+  $('range').disabled=!!quizId || page===6;
+  [card,slides,quiz,list,settings,statistics,reviewHome][page]();
   const target=cardButton>=0 ? main.querySelectorAll('.study button')[cardButton] :
     focusLabel && [...main.querySelectorAll('[aria-label]')].find(n=>n.getAttribute('aria-label')===focusLabel);
   if (target && !target.disabled) target.focus({preventScroll:true});
@@ -234,12 +233,14 @@ function card() {
   reveal.setAttribute('aria-label','단어와 뜻 전환');
   const translate=btn(translated?'예문 보기':'해석 보기',()=>{translated=!translated;render();},'link',translated);
   translate.setAttribute('aria-label','예문과 해석 전환');
+  const sentence=el('p',translated?w.translation:w.example,'sentence');
+  sentence.lang=translated?'ko':'en';
   const body=box('card',
     box('cardtop',star(id,render),el('span',posNames[w.pos],'tag'),sound(w.word,'단어 듣기')),
     face,ipa,
     reveal,
     box('example',box('exampleHead',el('span'),el('strong','EXAMPLE'),sound(w.example,'예문 듣기')),
-      el('p',translated?w.translation:w.example,'sentence'),
+      sentence,
       translate));
   const prev=btn('← 이전',()=>move(-1)),next=btn('다음 →',()=>move(1),'primary');
   prev.disabled=cursor===0;next.disabled=cursor===deck.length-1;
@@ -252,6 +253,7 @@ function card() {
     el('span',(cursor+1)+' / '+deck.length),shuffleBtn,
     btn(reverse?'한 → 영':'영 → 한',()=>{reverse=!reverse;flipped=translated=false;render();},'link')),
     body,box('controls',prev,mark('review','↻ 복습'),mark('known','✓ 암기 완료'),next)));
+  main.append(row(btn('오늘 복습 · '+currentPlan().due.length+'개',()=>navigate(6))));
 }
 document.addEventListener('keydown',event=>{
   if (!store || page!==0 || drawer.open || range.open || !deck.length ||
@@ -299,6 +301,41 @@ function list() {
   draw();
 }
 
+let cachedState,cachedDay,cachedPlan;
+/** Reuse the plan while paging through cards until a write or local midnight. */
+function currentPlan() {
+  const now=new Date();
+  if (cachedState!==store.state || cachedDay!==now.toDateString()) {
+    cachedPlan=reviewPlan(store.state,index.all,now);
+    cachedState=store.state;
+    cachedDay=now.toDateString();
+  }
+  return cachedPlan;
+}
+function reviewHome() {
+  if (quizId) return quiz();
+  $('range').textContent='전체 교재';
+  const {due,overdue,next,schedule}=currentPlan();
+  const count=Math.min(10,due.length);
+  function begin(mode) {
+    const ids=currentPlan().due.slice(0,10).map(r=>r.id);
+    if (!ids.length) return render();
+    const scope=resolveScope(index,{type:'ids',ids,size:selection.scope.size});
+    const started=startQuiz({index,scope},store,mode);
+    if (!started.id) return notify('보기가 부족합니다. 스펠링으로 복습해 주세요.');
+    quizId=started.id;
+    render();
+  }
+  const actions=row();
+  if (count) actions.append(btn('뜻 고르기 · '+count+'개',()=>begin('meaning'),'primary'),
+    btn('스펠링 · '+count+'개',()=>begin('spelling')));
+  panel('오늘 복습',el('h2',due.length?'복습할 단어 '+due.length+'개':'오늘 남은 복습이 없습니다'),
+    note('전체 교재 · 기한 지남 '+overdue+'개 · 일정 등록 '+schedule.size+'개'),
+    actions,note(next?'다음 예정일 '+reviewDate(next):'단어카드에서 ↻ 복습을 누르거나 슬라이드와 퀴즈로 학습하세요.'),
+    note('기한이 지난 단어부터 최대 10개씩 복습합니다. 복습일에 힌트 없이 맞히면 1일, 3일, 7일, 14일, 이후 30일 간격으로 다시 나옵니다. 틀리면 오늘 다시 복습합니다.'),
+    btn('단어카드로 이동',()=>navigate(0)));
+}
+
 function quiz() {
   const canListen=audio.support.tts;
   function launch(parent) {
@@ -340,13 +377,17 @@ function quiz() {
   const r=check.record,s=r.snapshot,review=quizId.includes('~');
   $('range').textContent=(s.bookIds.length===1 ? index.book(s.bookIds[0]).title : '여러 교재')+
     (s.day?' · DAY '+String(s.day).padStart(2,'0'):' · '+s.count+'개');
-  const heading=box('row between',note((review?'오답 복습':'첫 도전')+' · '+modes[s.mode]+' · '+s.count+'문제'),
+  const heading=box('row between',note((review?'오답 복습':page===6?'오늘 복습':'첫 도전')+' · '+modes[s.mode]+' · '+s.count+'문제'),
     btn('저장 후 나가기',exit));
   if (feedback) {
     const {item:w,outcome,given}=feedback;
     const label=outcome==='skip'?'건너뛰었습니다':outcome==='correct'?'정답입니다!':'다시 기억해 보세요';
-    panel(label,heading,box('info',row(el('strong',w.word+' /'+w.pronunciation+'/ · '+w.meaning),sound(w.word,'단어 듣기')),
+    const answer=el('strong',w.word+' ');
+    answer.append(el('span','/'+w.pronunciation+'/','phonetic'),' · '+w.meaning);
+    const {today,schedule}=currentPlan(), due=schedule.get(w.id)?.due;
+    panel(label,heading,box('info',row(answer,sound(w.word,'단어 듣기')),
       row(el('p',w.example),sound(w.example,'예문 듣기')),note(w.translation)),
+      note(due==null?'':due<=today?'오늘 다시 복습':'다음 복습 · '+reviewDate(due)),
       note((given?'내 답 · '+given:'')+(hinted?' · 힌트 사용':'')),
       btn(r.position===s.count?'결과 보기':'다음 문제',()=>{feedback=null;hinted=false;render();},'primary'));
     return;
@@ -367,7 +408,7 @@ function quiz() {
       nodes.push(el('h2','다시 볼 단어'),...r.retry.map(id=>note(index.item(id).word+' · '+index.item(id).meaning)),
         btn('오답만 다시 풀기',()=>launch(r),'primary'));
     }
-    panel('퀴즈 완료',...nodes,btn('퀴즈 선택',exit));
+    panel('퀴즈 완료',...nodes,btn(page===6?'오늘 복습으로 돌아가기':'퀴즈 선택',exit));
     return;
   }
   const w=index.item(s.order[r.position]), token=generation;
@@ -435,48 +476,11 @@ function backups() {
           p.commit({approve:v.mode==='replace'});location.reload();
         },'primary')));
   }
-  function prepare() {
-    ++previewToken;
-    const flow=migrationFlow(store);
-    download(flow.backup,'garden-legacy');
-    info.replaceChildren(note('구판 원문 파일이 저장됐는지 확인하세요. 손상되거나 충돌한 출처는 보류됩니다.'),
-      btn('현재 사본 저장',()=>download(exportBackup(store),'garden-before')),
-      btn('원문 저장 확인 후 미리보기',async()=>{
-        const key=++previewToken;
-        inspection?.abort();
-        inspection=new AbortController();
-        const {signal}=inspection;
-        let mapping;
-        try {
-          const response=await fetch(new URL('../../data/migrations/legacy-word-map.json',import.meta.url),
-            {signal,cache:'no-store',redirect:'error'});
-          if (!response.ok) throw Error();
-          mapping=await response.json();
-        } catch {
-          if(signal.aborted||key!==previewToken) return;
-          throw Error('이전 목록을 읽지 못했습니다. 연결과 파일을 확인하세요.');
-        }
-        if(signal.aborted||generation!==screen||key!==previewToken) return;
-        const p=flow.preview(mapping);
-        const status={absent:'원문 없음',already:'이전 완료',ready:'이전 가능',blocked:'보류',changed:'이전 후 변경 · 보류'};
-        const details=(label,values)=>values.length?' · '+label+' '+values.join(', '):'';
-        info.replaceChildren(...Object.entries(p.reports).map(([k,v])=>note(k+' · '+status[v.status]+' · '+v.items+'건'+
-          details('오류',v.errors)+details('미매핑',v.orphans)+details('충돌',v.conflicts)+
-          details('원문 보존',v.preserved)+details('설정 충돌',v.settingsConflicts))),
-          note('승인하면 이전 가능한 출처와 보류 원문을 함께 저장합니다. 구판은 유지됩니다.'),
-          btn('취소',()=>info.replaceChildren()));
-        if(channel!=='development' && Object.values(p.reports).some(v=>['ready','blocked','changed'].includes(v.status)))
-          info.append(btn('이전 승인',()=>{
-            if(!confirm(area+' 기록에 위 내용을 적용할까요?')) return;
-            p.commit(true);location.reload();
-          },'primary'));
-      }));
-  }
   return box('info',el('h2',area+' 기록 관리'),note('병합 시 현재 기록이 우선합니다. 교체 전 현재 사본을 저장하세요.'),
-    row(btn('백업 내보내기',()=>download(exportBackup(store),'garden-backup')),btn('구판 원문 백업',prepare)),
+    row(btn('백업 내보내기',()=>download(exportBackup(store),'garden-backup'))),
     row(file,method,btn('복원 미리보기',preview)),info,
     btn(area+' 기록 초기화',()=>{
-      if (confirm(area+' 학습 기록과 설정을 초기화할까요? 이전 표식과 보류 원문은 유지됩니다.')) {
+      if (confirm(area+' 학습 기록과 설정을 초기화할까요?')) {
         store.reset({approve:true});location.reload();
       }
     }));
@@ -518,12 +522,11 @@ let voiceList;
 audio.subscribe(({voices})=>{if (voices!==voiceList) {voiceList=voices;updateVoices(voices);}});
 
 function statistics() {
-  function group(label,ids,legacy) {
+  function group(label,ids) {
     const v=summarize(ids,store.state);
     const n=box('info',el('h2',label+' · '+v.total+'개'),
       el('p','즐겨찾기 '+v.favorite+' · 암기 '+v.known+' · 복습 '+v.review+' · 미분류 '+v.unknown),
       el('p','새 퀴즈 정답률 '+rate(v.correct,v.correct+v.wrong)+' · 건너뜀 '+v.skip));
-    if (legacy) n.append(note('구판 누계 '+legacy.correct+' / '+legacy.total+' · '+rate(legacy.correct,legacy.total)));
     return n;
   }
   function bookStats(b) {
@@ -533,13 +536,13 @@ function statistics() {
       if (detail.open && detail.childElementCount===1)
         detail.append(...makeDays(b,store.state.settings.size).map(d=>group(d.label,d.ids)));
     };
-    const n=group(b.title,b.words.map(w=>w.id),store.state.quizByBook[b.bookId]);
+    const n=group(b.title,b.words.map(w=>w.id));
     n.append(detail);
     return n;
   }
   panel('통계',group('현재 범위',selection.scope.ids),group('전체',index.all.map(w=>w.id)),
     ...index.books.map(bookStats),
-    slideStats(store),note('구판 슬라이드 기록 '+Object.keys(store.state.legacySlides).length+'건 · 신규 DAY 완료와 별도 보관'));
+    slideStats(store));
 }
 
 window.addEventListener('storage',e=>{
@@ -549,7 +552,6 @@ window.addEventListener('storage',e=>{
   }
 });
 window.addEventListener('pagehide',e=>{
-  inspection?.abort();
   slideView?.pause();stop();
   if (!e.persisted) {closeSlides();wake.dispose();audio.dispose();}
 });

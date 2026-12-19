@@ -1,18 +1,21 @@
 import {freeze, GardenError, nonblank, SIZES} from './config.js';
+import {activities,REVERSE,MIXED} from './slide-course.js';
 
 const modes = ['cards','list','slide','meaning','reverse','spelling','listening','mixed'];
 
 /** Compute eligibility independently of progress, skips or mistakes. */
 export function plan({index,scope}, mode, step = null) {
   if (!modes.includes(mode) || (mode === 'slide'
-      ? !Number.isInteger(step) || step < 1 || step > 7 : step !== null))
+      ? !activities.includes(step) : step !== null))
     throw new GardenError('SCOPE',{mode,step});
   const eligible = [], excluded = [];
   for (const id of scope.ids) {
     let reason = null;
     if (!index.item(id)) reason = 'MISSING_ID';
     else if (step === 5) reason = index.cloze(id).reason;
-    else if (step === 3 || mode === 'meaning' || mode === 'reverse')
+    else if (step === MIXED && !/^[a-z]+$/i.test(index.item(id).word) && index.cloze(id).reason)
+      reason = index.meaning(id).reason;
+    else if (step === 3 || step === REVERSE || mode === 'meaning' || mode === 'reverse')
       reason = index.meaning(id,{dayIds:scope.type === 'day' ? scope.ids : []}).reason;
     if (reason) excluded.push({id,reason});
     else eligible.push(id);

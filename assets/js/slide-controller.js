@@ -1,12 +1,13 @@
 import {slideAudio} from './speech.js';
-import {graded,slideQuestion,slideState,transition} from './slide-session.js';
+import {graded,slideExercise,slideState,transition} from './slide-session.js';
 
 /** Bind one validated session to the shared speech and screen services. */
 export function createSlideController({store,sessionId,audio,wake,timer=globalThis,
   render=()=>{},onError=()=>{}}) {
   const check=store.resume(sessionId);
   if (!check.valid) throw new Error(check.issues.map(i=>i.code).join(', '));
-  const s=check.record.snapshot, step=s.step;
+  const s=check.record.snapshot;
+  let step=s.step;
   let state,question,turn,item,historyIndex,chosen=[],hintTimer;
   let paused=false,hint=false,disposed=false,playing=false,listening=false,done=false;
   let failure='',blocked=false,revision=0,retryWrite;
@@ -17,7 +18,8 @@ export function createSlideController({store,sessionId,audio,wake,timer=globalTh
   function model() {
     return {state,step,turn,question,item,chosen:[...chosen],paused,hint,playing,listening,done,
       failure,blocked,readOnly:historyIndex!==null,canPlay:active() && allowed() && !listening,
-      canSubmit:active() && !turn?.answer && !listening && !blocked,saveFailed:!!retryWrite,
+      canSubmit:active() && !turn?.answer && !listening && !blocked && (!question?.listening || done),
+      saveFailed:!!retryWrite,
       canNext:historyIndex!==null || (active() && ready() && !playing),
       canPrevious:(historyIndex??state.history.length)>0 && !!state.current};
   }
@@ -60,6 +62,11 @@ export function createSlideController({store,sessionId,audio,wake,timer=globalTh
     }
     attempt();
   }
+  function prepareQuestion() {
+    item=store.index.item(turn.id);
+    question=slideExercise(store.index,s,turn);
+    step=question.step;
+  }
   function open() {
     reset();
     historyIndex=null;
@@ -67,8 +74,7 @@ export function createSlideController({store,sessionId,audio,wake,timer=globalTh
     const running=!!turn || state.phase==='review';
     if (wake.status().wanted!==running) wake.setWanted(running);
     if (!turn) {draw();return;}
-    item=store.index.item(turn.id);
-    question=slideQuestion(store.index,step,{...turn,size:s.size});
+    prepareQuestion();
     blocked=!!question.reason;
     if (blocked) failure=question.reason;
     if (settings().autoPlay && allowed() && !blocked) play();
@@ -183,8 +189,7 @@ export function createSlideController({store,sessionId,audio,wake,timer=globalTh
     reset();
     historyIndex=n;
     turn=state.history[n];
-    item=store.index.item(turn.id);
-    question=slideQuestion(store.index,step,{...turn,size:s.size});
+    prepareQuestion();
     draw();
   }
   function dispose() {

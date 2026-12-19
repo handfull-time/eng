@@ -2,9 +2,9 @@ import {createSession,plan} from './learning-session.js';
 import {makeDays} from './learning-scope.js';
 import {shuffle,rate} from './garden.js';
 import {freeze} from './config.js';
+import {REVERSE,MIXED} from './slide-course.js';
 
-export const steps = ['단어 익히기','뜻 기억하기','뜻 맞히기','스펠링 조합','예문 빈칸','영어로 말하기','귀로 복습'];
-export const graded = step => step >= 3 && step <= 6;
+export const graded = step => (step >= 3 && step <= 6) || step===REVERSE || step===MIXED;
 
 /** Build a fixed snapshot. The current books contain single English words. */
 export function startSlide(selection,store,step,random=Math.random) {
@@ -89,7 +89,7 @@ export function transition(base,sessionId,token,action,at) {
   if (!review && !answer && !['hint','failure','heard','skip'].includes(action)) return null;
   if (answer && (!graded(s.step) || turn.answer)) return null;
   if (action==='heard' && graded(s.step) && !turn.answer) return null;
-  if (action==='hint' && (![2,5].includes(s.step) || turn.answer)) return null;
+  if (action==='hint' && (![2,5,MIXED].includes(s.step) || turn.answer)) return null;
   const suffix=answer?'answer':action==='hint'?'hint:'+turn.hintCount:
     action==='failure'?'failure:'+turn.failureCount:action;
   const key=review ? token : token+':'+suffix;
@@ -110,12 +110,12 @@ export function transition(base,sessionId,token,action,at) {
 export function slideQuestion(index,step,turn) {
   const w=index.item(turn.id), random=seed(turn.token);
   let options=[],tiles=[];
-  if (step===3) {
+  if (step===3 || step===REVERSE) {
     const days=makeDays(index.book(index.owner(w.id)),turn.size);
     const dayIds=days.find(d=>d.ids.includes(w.id))?.ids;
     const result=index.meaning(w.id,{dayIds});
     if (result.reason) return {reason:result.reason};
-    options=shuffle([w,...result.choices],random).map(o=>({id:o.id,label:o.meaning}));
+    options=shuffle([w,...result.choices],random).map(o=>({id:o.id,label:step===REVERSE?o.word:o.meaning}));
   }
   if (step===4) {
     if (!/^[a-z]+$/i.test(w.word)) return {reason:'단일 영문 단어만 조합할 수 있습니다.'};
@@ -129,6 +129,27 @@ export function slideQuestion(index,step,turn) {
       .map(c=>({id:c.itemId,label:c.form}))],random);
   }
   return {options,tiles};
+}
+
+/** Shuffle formats in balanced groups. Keep the original format on retries and reload. */
+export function slideExercise(index,s,turn) {
+  let step=s.step, listening=false;
+  if (step===MIXED) {
+    const formats=[3,REVERSE,4,5,'listening'];
+    const i=s.order.indexOf(turn.id);
+    const block=shuffle(formats,seed(s.sessionId+':formats:'+Math.floor(i/formats.length)));
+    const type=block[i%formats.length];
+    listening=type==='listening';
+    step=listening?3:type;
+    if (step===5 && index.cloze(turn.id).reason) step=4;
+    if (step===4 && !/^[a-z]+$/i.test(index.item(turn.id).word))
+      step=index.cloze(turn.id).reason?3:5;
+    if ((step===3 || step===REVERSE) && index.meaning(turn.id).reason) {
+      listening=false;
+      step=/^[a-z]+$/i.test(index.item(turn.id).word)?4:5;
+    }
+  }
+  return {step,listening,...slideQuestion(index,step,{...turn,size:s.size})};
 }
 
 /** Only the newest attempt for each step counts towards a current scope badge. */

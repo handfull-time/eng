@@ -309,8 +309,8 @@ export function createSpeech({env = globalThis, doc = env.document, synth = env.
 
 /** Phase 08 calls this only for planned items. It owns advancement and grading. */
 export function slideAudio(controller, item, step, settings, {answered = false, recognition} = {}) {
-  if (![1,2,3,4,5,6,7].includes(step)) return Promise.resolve(result('INVALID'));
-  if (([4,5].includes(step) && !answered) || (step === 6 && !recognition?.graded))
+  if (![1,2,3,4,5,6,7,8].includes(step)) return Promise.resolve(result('INVALID'));
+  if (([4,5,8].includes(step) && !answered) || (step === 6 && !recognition?.graded))
     return Promise.resolve(result('DEFERRED'));
   if (step === 5) return controller.sequence([
     {text:item.cloze.answer,count:settings?.repeat ?? defaults.repeat},{text:item.example},

@@ -213,9 +213,16 @@ export function openStore({storage,index,clock = () => new Date().toISOString(),
       requireValid(index.item(id) && object(patch),id);
       return update(s => {
         const p = s.progressById[id] ??= blankProgress();
+        const wasReview = p.status === 'review';
         for (const [k,v] of Object.entries(patch)) {
           requireValid(Object.hasOwn(p,k),k);
           p[k] = v;
+        }
+        if (Object.hasOwn(patch,'status') && wasReview !== (patch.status === 'review')) {
+          const at = clock();
+          const action = wasReview ? 'cancel-review' : 'manual-review';
+          const key = [id,at,Object.keys(s.events).length,action].join(':');
+          s.events[key] = {id,outcome:'study',at,sessionId:null};
         }
         if (patch.status === 'known') p.error = false;
       });

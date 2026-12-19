@@ -1,6 +1,5 @@
 import {KEY,FOCUS,SLIDE,requireValid} from './storage.js';
 import {DEV_KEY,devStorage} from './garden.js';
-import {exportLegacy,previewMigration} from './migration.js';
 
 export const rehearsalPrefix='word-garden-rehearsal-10:';
 
@@ -18,20 +17,5 @@ export function storagePort(channel,storage) {
       requireValid(key===KEY,key,'READ_ONLY');
       storage.setItem(prefix+KEY,value);
     },
-  }};
-}
-
-/** Capture originals before preview. Only commit the exact preview the user reviewed. */
-export function migrationFlow(store) {
-  const backup=exportLegacy(store);
-  const originals=JSON.parse(backup).originals;
-  return {backup,preview(mapping){
-    const p=previewMigration(store,mapping);
-    const current=JSON.parse(p.backup).originals;
-    requireValid([FOCUS,SLIDE].every(k=>originals[k]===current[k]),'originals','STALE');
-    return {reports:p.reports,commit(approve=false){
-      requireValid(approve===true,'migration','APPROVAL');
-      return p.commit();
-    }};
   }};
 }
