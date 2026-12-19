@@ -107,7 +107,12 @@ export function question(index,record,canListen = true) {
     mode === 'listening' ? '듣고 단어를 입력하세요' : w.meaning};
 }
 
-/** Score and advance in one existing v1 storage transaction. */
+/** Locate a rejected choice even after leaving or reloading the session. */
+export function rejectedChoice(events,q) {
+  return q.options.find(o=>Object.hasOwn(events,q.token+':miss:'+o.id))?.id;
+}
+
+/** Persist the first choice miss without advancing or scoring it. */
 export function grade(store,sessionId,token,given,{skip=false,hint=false,canListen=true} = {}) {
   const base = store.state;
   const resumed = store.resume(sessionId);
@@ -119,6 +124,14 @@ export function grade(store,sessionId,token,given,{skip=false,hint=false,canList
   const value = given.trim();
   if (!skip && (!value || (q.options.length && !q.options.some(o=>o.id === value)))) return null;
   const correct = q.options.length ? value === id : value.toLowerCase() === item.word.toLowerCase();
+  if (!skip && q.options.length && !correct) {
+    const rejected = rejectedChoice(base.events,q);
+    if (rejected===value) return null;
+    if (!rejected) {
+      store.record(token+':miss:'+value,id,'study',sessionId);
+      return {outcome:'retry'};
+    }
+  }
   const outcome = skip ? 'skip' : correct ? 'correct' : 'wrong';
   const next = structuredClone(base), r = next.sessions[sessionId];
   hint ||= Object.hasOwn(base.events,token+':hint');

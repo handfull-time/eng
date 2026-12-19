@@ -11,7 +11,7 @@ import {createWakeLock} from './wake-lock.js';
 import {mountSlides,slideStats} from './slide-view.js';
 import {SIZES} from './config.js';
 import {modes,posNames,shuffle,statusOf,filterItems,summarize,rate,
-  voiceNote,startQuiz,grade,question,score} from './garden.js';
+  voiceNote,startQuiz,grade,question,score,rejectedChoice} from './garden.js';
 
 const $ = id => document.getElementById(id);
 const area={development:'개발',rehearsal:'리허설',production:'운영'}[channel];
@@ -44,10 +44,11 @@ function el(tag,text,cls) {
 function box(cls,...nodes) {const n=el('div',null,cls); n.append(...nodes); return n;}
 function row(...nodes) {return box('row',...nodes);}
 function note(text) {return el('p',text,'muted');}
-function notify(text) {
+function notify(text,warning=false) {
   clearTimeout(noticeTimer);
+  $('notice').classList.toggle('warning',warning);
   $('notice').textContent = text;
-  noticeTimer = setTimeout(()=> $('notice').textContent='',4500);
+  noticeTimer = setTimeout(()=> $('notice').textContent='',warning?1600:4500);
 }
 function protect(fn) {
   return async event => {
@@ -140,6 +141,7 @@ function navigate(i) {
   window.scrollTo(0,0);
 }
 function render() {
+  if ($('notice').classList.contains('warning')) $('notice').textContent='';
   const focus=document.activeElement;
   const focusLabel=main.contains(focus) && focus.getAttribute('aria-label');
   const oldCard=focus.closest?.('.study');
@@ -385,11 +387,12 @@ function quiz() {
     const answer=el('strong',w.word+' ');
     answer.append(el('span','/'+w.pronunciation+'/','phonetic'),' · '+w.meaning);
     const {today,schedule}=currentPlan(), due=schedule.get(w.id)?.due;
-    panel(label,heading,box('info',row(answer,sound(w.word,'단어 듣기')),
-      row(el('p',w.example),sound(w.example,'예문 듣기')),note(w.translation)),
+    panel(label,heading,box('info answer-grid',row(answer,sound(w.word,'단어 듣기')),
+      box('example-answer',row(el('p',w.example),sound(w.example,'예문 듣기')),note(w.translation))),
       note(due==null?'':due<=today?'오늘 다시 복습':'다음 복습 · '+reviewDate(due)),
       note((given?'내 답 · '+given:'')+(hinted?' · 힌트 사용':'')),
       btn(r.position===s.count?'결과 보기':'다음 문제',()=>{feedback=null;hinted=false;render();},'primary'));
+    main.lastElementChild.classList.add('result');
     return;
   }
   const q=question(index,r,canListen);
@@ -405,10 +408,11 @@ function quiz() {
     if (review && parent) nodes.push(el('h2','최초 결과'),summary(parent));
     nodes.push(el('h2',review?'복습 결과':'최초 결과'),summary(r));
     if (r.retry.length) {
-      nodes.push(el('h2','다시 볼 단어'),...r.retry.map(id=>note(index.item(id).word+' · '+index.item(id).meaning)),
+      nodes.push(el('h2','다시 볼 단어'),box('missed-words',...r.retry.map(id=>note(index.item(id).word+' · '+index.item(id).meaning))),
         btn('오답만 다시 풀기',()=>launch(r),'primary'));
     }
     panel('퀴즈 완료',...nodes,btn(page===6?'오늘 복습으로 돌아가기':'퀴즈 선택',exit));
+    main.lastElementChild.classList.add('result','summary');
     return;
   }
   const w=index.item(s.order[r.position]), token=generation;
@@ -417,6 +421,12 @@ function quiz() {
     if (token!==generation) return;
     const answer=grade(store,quizId,q.token,value,{skip,hint:hinted,canListen});
     if (!answer) return notify('답을 입력해 주세요.');
+    if (answer.outcome==='retry') {
+      render();
+      notify('오답입니다. 한 번 더 선택하세요.',true);
+      main.querySelector('.choices button:enabled')?.focus({preventScroll:true});
+      return;
+    }
     feedback=answer;render();
   }
   const actions=box('middle');
@@ -424,7 +434,16 @@ function quiz() {
     el('h2',q.prompt,'prompt')];
   if (['meaning','listening'].includes(q.mode)) nodes.push(box('middle',sound(w.word,'문제 듣기')));
   if (q.options.length) {
-    nodes.push(box('choices',...q.options.map(o=>btn(o.label,()=>submit(o.id)))));
+    const rejected=rejectedChoice(store.state.events,q);
+    nodes.push(box('choices',...q.options.map(o=>{
+      const choice=btn(o.label,()=>submit(o.id));
+      if (o.id===rejected) {
+        choice.disabled=true;
+        choice.classList.add('miss');
+        choice.setAttribute('aria-label',o.label+' · 오답');
+      }
+      return choice;
+    })));
   } else {
     const input=el('input');input.placeholder='영어로 입력';input.autocomplete='off';input.spellcheck=false;
     input.setAttribute('autocapitalize','off');input.setAttribute('aria-label','영어로 입력');
@@ -447,6 +466,7 @@ function quiz() {
   }
   actions.append(btn('건너뛰기',()=>submit('',true)));
   panel('퀴즈',...nodes,actions);
+  main.lastElementChild.classList.add('question');
   if (q.mode==='listening') play(w.word);
 }
 
@@ -485,6 +505,48 @@ function backups() {
       }
     }));
 }
+const fonts=[['garden','기본 · Pretendard + Lexend'],['simple','Pretendard'],['system','기기 기본 글꼴']];
+let settingsTab=0;
+
+/** Keep the device preference separate from versioned study backups. */
+function applyFont(value) {
+  document.body.dataset.font=fonts.some(([key])=>key===value)?value:'garden';
+}
+
+/** Activate a labelled settings panel and support keyboard tab navigation. */
+function settingsTabs(groups) {
+  const tabs=box('settings-tabs');
+  tabs.setAttribute('role','tablist');
+  tabs.setAttribute('aria-label','설정 분류');
+  function activate(i,focus=true) {
+    settingsTab=i;
+    groups.forEach(([,content],j)=>{
+      content.hidden=i!==j;
+      tabs.children[j].tabIndex=i===j?0:-1;
+      tabs.children[j].setAttribute('aria-selected',String(i===j));
+    });
+    if (focus) tabs.children[i].focus();
+  }
+  groups.forEach(([name,content],i)=>{
+    const tab=btn(name,()=>activate(i));
+    tab.id='tab-'+i;
+    content.id='settings-'+i;
+    tab.setAttribute('role','tab');
+    tab.setAttribute('aria-controls',content.id);
+    content.setAttribute('role','tabpanel');
+    content.setAttribute('aria-labelledby',tab.id);
+    tab.onkeydown=e=>{
+      const target={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:groups.length-1}[e.key];
+      if (!Number.isInteger(target)) return;
+      e.preventDefault();
+      activate((target+groups.length)%groups.length);
+    };
+    tabs.append(tab);
+  });
+  activate(settingsTab,false);
+  panel('설정',tabs,...groups.map(([,content])=>content));
+  main.lastElementChild.classList.add('settings');
+}
 function settings() {
   const s=store.state.settings;
   async function save(key,v) {
@@ -500,14 +562,26 @@ function settings() {
     return field(label,select(label,values.map(v=>[v,v+unit]),s[key],v=>save(key,+v)));
   }
   const five=[1,2,3,4,5];
-  panel('설정',btn('교재 및 학습 범위',scopeDialog),
-    box('fields',numbers('size','DAY 단어 수',SIZES,'개'),
+  const font=select('글꼴',fonts,document.body.dataset.font,value=>{
+    localStorage.setItem(port.key+':font',value);
+    applyFont(value);
+  });
+  const sample=index.all[0];
+  settingsTabs([
+    ['학습',box('config',box('fields',numbers('size','DAY 단어 수',SIZES,'개'),field('글꼴',font)),
+      box('info sample',el('strong',sample?.word),el('span',sample?.pronunciation?'/'+sample.pronunciation+'/':'','phonetic'),el('span',sample?.meaning)),
+      btn('교재 및 학습 범위',scopeDialog))],
+    ['음성',box('config',box('fields',
       field('영어 억양',select('영어 억양',[['en-US','미국 영어'],['en-GB','영국 영어']],s.accent,v=>save('accent',v))),
       field('영어 음성',voice),numbers('speed','재생 속도',[.6,.7,.8,.9,1,1.1,1.2],'×')),
-    info,btn('음성 테스트',()=>play('',true)),el('h2','슬라이드 설정'),note('음성 설정은 다음 재생부터, 순서 변경은 새 단계부터 적용됩니다. 자동 재생을 끄면 직접 듣고 다음을 누르세요.'),
-    box('fields',numbers('repeat','반복 횟수',five,'회'),numbers('gap','재생 간격',Array.from({length:19},(_,i)=>(i+2)/10),'초'),
+      info,btn('음성 테스트',()=>play('',true)))],
+    ['슬라이드 설정',box('config',box('fields',numbers('repeat','반복 횟수',five,'회'),
+      numbers('gap','재생 간격',Array.from({length:19},(_,i)=>(i+2)/10),'초'),
       numbers('hint','뜻 표시 시간',five,'초'),check('자동 재생',s.autoPlay,v=>save('autoPlay',v)),
-      check('무작위 학습 순서',s.random,v=>save('random',v))),backups());
+      check('무작위 학습 순서',s.random,v=>save('random',v))),
+      note('음성 설정은 다음 재생부터, 순서 변경은 새 단계부터 적용됩니다. 자동 재생을 끄면 직접 듣고 다음을 누르세요.'))],
+    ['기록',backups()]
+  ]);
   updateVoices(audio.status().voices);
 }
 function updateVoices(voices) {
@@ -519,14 +593,25 @@ function updateVoices(voices) {
   $('voiceInfo').textContent=voiceNote(voices,s);
 }
 let voiceList;
-audio.subscribe(({voices})=>{if (voices!==voiceList) {voiceList=voices;updateVoices(voices);}});
+audio.subscribe(({voices,state})=>{
+  main.classList.toggle('speaking',state==='speaking');
+  if (voices!==voiceList) {voiceList=voices;updateVoices(voices);}
+});
 
 function statistics() {
   function group(label,ids) {
     const v=summarize(ids,store.state);
-    const n=box('info',el('h2',label+' · '+v.total+'개'),
-      el('p','즐겨찾기 '+v.favorite+' · 암기 '+v.known+' · 복습 '+v.review+' · 미분류 '+v.unknown),
-      el('p','새 퀴즈 정답률 '+rate(v.correct,v.correct+v.wrong)+' · 건너뜀 '+v.skip));
+    const chart=box('distribution');
+    chart.setAttribute('aria-hidden','true');
+    for (const key of ['known','review','unknown']) {
+      const bar=el('span',null,key);
+      bar.style.flexGrow=String(v[key]);
+      chart.append(bar);
+    }
+    const n=box('info metrics',el('h2',label+' · '+v.total+'개'),chart,
+      box('legend',el('span','암기 '+v.known,'known'),el('span','복습 '+v.review,'review'),el('span','미분류 '+v.unknown,'unknown')),
+      el('p','즐겨찾기 '+v.favorite+' · 건너뜀 '+v.skip),
+      el('p','퀴즈 정답률 '+rate(v.correct,v.correct+v.wrong)+' · '+v.correct+' / '+(v.correct+v.wrong)));
     return n;
   }
   function bookStats(b) {
@@ -540,8 +625,8 @@ function statistics() {
     n.append(detail);
     return n;
   }
-  panel('통계',group('현재 범위',selection.scope.ids),group('전체',index.all.map(w=>w.id)),
-    ...index.books.map(bookStats),
+  panel('통계',box('stats-grid',group('현재 범위',selection.scope.ids),group('전체',index.all.map(w=>w.id)),
+    ...index.books.map(bookStats)),
     slideStats(store));
 }
 
@@ -561,6 +646,7 @@ async function init() {
     const books=await loader.list();
     index=await loader.loadAll();
     port=storagePort(channel,window.localStorage);
+    applyFont(localStorage.getItem(port.key+':font'));
     store=openStore({storage:port.storage,index});
     await changeScope({bookId:books[0].id,size:store.state.settings.size});
     $('menu').disabled=false;

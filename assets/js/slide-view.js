@@ -147,7 +147,7 @@ export function mountSlides({main,selection,store,audio,wake,report,openScope}) 
         if (nextId===6 && after)
           actions.append(button('말하기 생략 · '+names[after],()=>start(original,after)));
       }
-      show(box('panel',node('h1',title+' · '+phaseLabel(v)),text(label(s,index)),text(resultLine(v),'info'),
+      show(box('panel result slide-result',node('h1',title+' · '+phaseLabel(v)),text(label(s,index)),text(resultLine(v),'info'),
         text(m.failure || (v.phase==='review'?'오답만 다시 연습하거나 단계 목록으로 돌아갈 수 있습니다.':
           v.complete?'이 단계의 모든 출제 항목을 마쳤습니다.':'건너뛴 항목이 있어 완료로 집계하지 않습니다.')),actions));
       return;
@@ -161,6 +161,7 @@ export function mountSlides({main,selection,store,audio,wake,report,openScope}) 
     const word=step===CONTINUOUS?'♫':step===5?(t.answer?w.example:w.cloze.blank):
       audioPrompt?(m.hint?w.meaning:'♫'):[4,6,REVERSE].includes(step)?w.meaning:w.word;
     const heading=node('h2',m.paused?'일시정지':word,step===5?'sentence':'');
+    if (step===2 && !m.paused && word==='♫' && m.playing) heading.classList.add('playing-note');
     if (!m.paused && !audioPrompt && [1,3,5].includes(step)) heading.lang='en';
     prompt.append(heading);
     if (!m.paused) {
@@ -209,10 +210,11 @@ export function mountSlides({main,selection,store,audio,wake,report,openScope}) 
       m.failure || t.answer==='wrong'?'bad':'good');
     live.setAttribute('role','status');
     const nav=box('slide-nav',button('이전',()=>controller.previous(),'',!m.canPrevious),
-      button(m.paused?'재개':'일시정지',()=>m.paused?controller.resume():controller.pause(),'',m.readOnly || m.saveFailed),
+      button(m.paused?(step===2?'다시 시작':'재개'):'일시정지',()=>m.paused?controller.resume():controller.pause(),'',m.readOnly || m.saveFailed),
       button('다시 듣기',()=>controller.play(),'link',!m.canPlay),
       button('건너뛰기',()=>controller.skip(),'',m.readOnly || m.paused || m.hint || m.saveFailed),
       button('다음',()=>controller.next(),'primary',!m.canNext));
+    if (step===2) restart.textContent='단계 처음부터';
     const extra=box('row between',restart,lockButton());
     if (m.saveFailed) extra.prepend(button('다시 저장',()=>controller.retrySave(),'primary'));
     const footer=node('details');

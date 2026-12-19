@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Word Garden · 단어카드</title>
+  <link rel="stylesheet" href="./assets/css/tailwind.css">
+  <link rel="stylesheet" href="./assets/css/garden.css">
+  <script type="module" src="./assets/js/app.js"></script>
+</head>
+<body>
+<header>
+  <button id="menu" disabled aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer">☰</button>
+  <strong class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#2164db"/><path d="M20 31V20Q22 9 33 9Q34 22 20 22M20 26Q7 25 7 14Q20 13 20 26" fill="#adf4c1" stroke="#adf4c1" stroke-width="2.3"/></svg>Word Garden</strong>
+  <span id="title">단어카드</span>
+  <button id="range" disabled aria-haspopup="dialog">학습 범위</button>
+</header>
+<div id="rotate">가로로 돌리면 더 넓게 학습할 수 있어요.</div>
+<main id="main" tabindex="-1"><p>교재를 불러오는 중…</p></main>
+<dialog id="drawer" aria-label="학습 메뉴"></dialog>
+<dialog id="scope" aria-label="학습 범위"></dialog>
+<div id="notice" role="status"></div>
+</body>
+</html>

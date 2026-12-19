@@ -135,3 +135,77 @@ main{margin:0 auto}.card{grid-template-rows:auto 1fr auto auto;padding:3px}.trac
 .slide-body:has(.tiles){grid-template-columns:35fr 65fr}
 .slide-screen button{padding:3px 6px}
 }
+
+/* Fill the available viewport while keeping long lists scrollable. */
+body[data-font=simple]{--study:var(--ui)}
+body[data-font=system]{--ui:system-ui,sans-serif;--study:var(--ui)}
+body{display:flex;flex-direction:column}
+body>header{flex-shrink:0}
+main{flex:1;display:flex;flex-direction:column;width:min(97%,1280px);margin:clamp(5px,1.5vh,18px) auto}
+main>.panel{flex:1;min-width:0}
+main>.study{width:100%;max-width:1100px;flex:1;display:flex;flex-direction:column}
+.study>.card,.slide-screen>.slide-body{flex:1;align-content:center}
+.study+.row,.result .row{justify-content:center}
+.slide-screen,.result,.question,.settings{display:flex;flex-direction:column}
+.result,.question{justify-content:space-evenly;text-align:center;align-items:center}
+.result>*,.question>*{max-width:100%}
+.result>.info,.result>.row,.question>.row,.question>.choices{width:100%}
+.result .row.between{gap:1rem}
+.result>.primary{min-width:min(14rem,100%)}
+.result>.info{font-size:1.05rem}
+.answer-grid{display:grid;align-items:center;gap:12px}
+.answer-grid strong{font-size:1.3rem}
+.slide-result .info{padding:clamp(14px,4vh,38px)}
+.stage-row .primary{min-width:7rem}
+.question .choices button{min-height:clamp(48px,10vh,86px)}
+.choices button.miss:disabled{background:#fff1ee;border:2px solid #c6372c;color:#992f21;opacity:1;text-decoration:line-through}
+#notice.warning:not(:empty){background:#9d3023;bottom:max(12px,env(safe-area-inset-bottom));font-weight:700;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  .speaking .playing-note{animation:sway .45s ease-in-out infinite alternate;transform-origin:50% 80%;color:var(--blue)}
+  .miss{animation:shake .28s ease-out}
+}
+@keyframes sway{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+@keyframes shake{25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+.settings-tabs{display:grid;grid-template-columns:1fr 1fr 1.8fr 1fr;gap:5px}
+.missed-words{display:grid;width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:8px}
+.missed-words p{background:var(--soft);padding:9px;border-radius:12px}
+.settings-tabs button{padding-inline:4px;word-break:keep-all}
+.settings-tabs [aria-selected=true]{background:var(--blue);color:white}
+.settings [hidden]{display:none}
+.config:not([hidden]){display:flex;flex:1;flex-direction:column;justify-content:space-evenly;gap:14px}
+.config>button{align-self:center}
+.sample,.legend{display:flex;justify-content:center;align-items:center;gap:1em;flex-wrap:wrap}
+.sample strong{font-size:1.6rem}
+.stats-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));align-items:start}
+.metrics{min-width:0;font-variant-numeric:tabular-nums}
+.metrics .metrics{background:white;margin-top:10px}
+.distribution{display:flex;height:14px;border-radius:10px;overflow:hidden;margin-block:10px}
+.metrics .known{--color:#137e68}
+.metrics .review{--color:#dc7720}
+.metrics .unknown{--color:#a6b8ce}
+.distribution span,.legend span:before{background:var(--color)}
+.legend{justify-content:flex-start;gap:4px 14px;font-weight:650}
+.legend span:before{content:"";display:inline-block;width:.65em;height:.65em;border-radius:50%;margin-right:.35em}
+@media(orientation:landscape) and (min-width:560px){
+  .answer-grid{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+  .example-answer{border-left:1px solid #bacde6;padding-left:10px}
+  .config .fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .summary{display:block;align-content:center}
+  .summary>.row{margin-inline:auto}
+  .summary>button{margin-inline:5px}
+}
+@media(orientation:landscape) and (max-height:520px){
+  main{margin:4px auto}
+  .result,.question{padding:8px 12px}
+  .result>*+*,.question>*+*{margin-top:4px}
+  .answer-grid{padding:8px;line-height:1.45}
+  .result h1,.question h1{font-size:21px}
+  .study+.row button{padding:2px 14px}
+  .study>.card{min-height:auto}
+  .question .choices button{min-height:44px}
+  .settings .config{gap:8px}
+}
+@media(orientation:landscape) and (max-height:370px){
+  main{margin-block:0}
+}
