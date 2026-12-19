@@ -1,0 +1,144 @@
+import {createSession,plan} from './learning-session.js';
+import {makeDays} from './learning-scope.js';
+import {shuffle,rate} from './garden.js';
+import {freeze} from './config.js';
+
+export const steps = ['단어 익히기','뜻 기억하기','뜻 맞히기','스펠링 조합','예문 빈칸','영어로 말하기','귀로 복습'];
+export const graded = step => step >= 3 && step <= 6;
+
+/** Build a fixed snapshot. The current books contain single English words. */
+export function startSlide(selection,store,step,random=Math.random) {
+  const p=plan(selection,'slide',step);
+  if (!p.canStart) return null;
+  const order=store.state.settings.random ? shuffle(p.eligible,random) : p.eligible;
+  const snapshot=createSession(selection,{mode:'slide',step,order});
+  store.saveSession(snapshot);
+  return snapshot.sessionId;
+}
+
+function seed(key) {
+  let n=17;
+  for (const c of key) n=(Math.imul(n,31)+c.charCodeAt(0))>>>0;
+  return ()=>(n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296;
+}
+
+/** Replay v1 events in snapshot order. A grade and a completed audio barrier are distinct. */
+export function slideState(record,events) {
+  const s=record.snapshot;
+  const history=[], wrong=new Set(), skipped=new Set();
+  let correct=0, attempted=0, round=0, queue=s.order, hints=0, failures=0;
+  let firstDone=0, phase, current;
+  while (true) {
+    if (round && !events[s.sessionId+':round:'+round]) {
+      phase='review';
+      round--;
+      break;
+    }
+    const again=[];
+    for (const [i,id] of queue.entries()) {
+      const token=s.sessionId+':'+round+':'+id;
+      const answer=events[token+':answer']?.outcome;
+      const heard=!!events[token+':heard'];
+      const skip=!!events[token+':skip'];
+      let hintCount=0, failureCount=0;
+      while (events[token+':hint:'+hintCount]) hintCount++;
+      while (events[token+':failure:'+failureCount]) failureCount++;
+      hints+=hintCount;
+      failures+=failureCount;
+      if (!round && answer) {
+        attempted++;
+        if (answer==='correct') correct++;
+      }
+      if (answer==='wrong') wrong.add(id);
+      if (skip) skipped.add(id);
+      const turn={id,token,round,i,length:queue.length,answer,heard,skip,hintCount,failureCount};
+      if (!heard && !skip) {
+        current=turn;
+        phase=answer?'feedback':graded(s.step)?'answer':'ready';
+        break;
+      }
+      if (heard && answer==='correct') wrong.delete(id);
+      if (answer==='wrong') again.push(id);
+      if (!round) firstDone++;
+      history.push(turn);
+    }
+    if (current) break;
+    if (!again.length) {
+      phase=s.count && !wrong.size && !skipped.size ? 'complete':'incomplete';
+      break;
+    }
+    queue=again;
+    round++;
+  }
+  return freeze({snapshot:s,phase,current,history,round,firstDone,correct,attempted,hints,failures,
+    initialRate:graded(s.step)?rate(correct,attempted):null,
+    unresolved:wrong.size,resolved:record.completed.length,skipped:skipped.size,
+    excluded:s.excluded.length,complete:phase==='complete'});
+}
+
+/** Immutable event reducer. A duplicate or stale token never advances position. */
+export function transition(base,sessionId,token,action,at) {
+  const record=base.sessions[sessionId], s=record.snapshot;
+  const state=slideState(record,base.events);
+  const turn=state.current;
+  const review=action==='review';
+  if (review ? state.phase!=='review' || token!==sessionId+':round:'+(state.round+1)
+    : !turn || turn.token!==token) return null;
+  const id=review ? record.retry[0] : turn.id;
+  const answer=['correct','wrong'].includes(action);
+  if (!review && !answer && !['hint','failure','heard','skip'].includes(action)) return null;
+  if (answer && (!graded(s.step) || turn.answer)) return null;
+  if (action==='heard' && graded(s.step) && !turn.answer) return null;
+  if (action==='hint' && (![2,5].includes(s.step) || turn.answer)) return null;
+  const suffix=answer?'answer':action==='hint'?'hint:'+turn.hintCount:
+    action==='failure'?'failure:'+turn.failureCount:action;
+  const key=review ? token : token+':'+suffix;
+  if (Object.hasOwn(base.events,key)) return null;
+  const next=structuredClone(base), r=next.sessions[sessionId];
+  next.events[key]={id,sessionId,outcome:answer || action==='skip'?action:'study',at};
+  if (!review && !turn.round && (answer || action==='skip' || action==='heard'))
+    r.position=Math.max(r.position,turn.i+1);
+  if (action==='wrong' && !r.retry.includes(id)) r.retry.push(id);
+  if (action==='heard' && (!graded(s.step) || turn.answer==='correct')) {
+    r.retry=r.retry.filter(k=>k!==id);
+    if (!r.completed.includes(id)) r.completed.push(id);
+  }
+  return next;
+}
+
+/** Deterministic choices and independently addressable repeated letters. */
+export function slideQuestion(index,step,turn) {
+  const w=index.item(turn.id), random=seed(turn.token);
+  let options=[],tiles=[];
+  if (step===3) {
+    const days=makeDays(index.book(index.owner(w.id)),turn.size);
+    const dayIds=days.find(d=>d.ids.includes(w.id))?.ids;
+    const result=index.meaning(w.id,{dayIds});
+    if (result.reason) return {reason:result.reason};
+    options=shuffle([w,...result.choices],random).map(o=>({id:o.id,label:o.meaning}));
+  }
+  if (step===4) {
+    if (!/^[a-z]+$/i.test(w.word)) return {reason:'단일 영문 단어만 조합할 수 있습니다.'};
+    tiles=shuffle([...w.word].map((letter,id)=>({id,letter})),random);
+    if (tiles.map(t=>t.letter).join('')===w.word) tiles.push(tiles.shift());
+  }
+  if (step===5) {
+    const result=index.cloze(w.id);
+    if (result.reason) return {reason:result.reason};
+    options=shuffle([{id:w.id,label:result.answer},...result.choices.slice(0,3)
+      .map(c=>({id:c.itemId,label:c.form}))],random);
+  }
+  return {options,tiles};
+}
+
+/** Only the newest attempt for each step counts towards a current scope badge. */
+export function sameScope(s,scope) {
+  return s.size===scope.size && s.type===scope.type && s.day===scope.day &&
+    s.ids.length===scope.ids.length && s.ids.every((id,i)=>id===scope.ids[i]) &&
+    s.bookIds.every(id=>s.revisions[id]===scope.revisions[id]);
+}
+
+export function slideRecords(store) {
+  return Object.values(store.state.sessions).filter(r=>r.snapshot.mode==='slide').reverse()
+    .map(r=>({state:slideState(r,store.state.events),check:store.resume(r.snapshot.sessionId)}));
+}

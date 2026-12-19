@@ -1,0 +1,41 @@
+# Local release snapshots and learning record exports
+/backup/
+garden-backup*.json
+garden-before*.json
+garden-legacy*.json
+
+# Local development material outside the Pages release list
+/AGENTS.md
+/agentTalk/
+/docs/
+/staging/
+/tests/
+/tools/
+/data/schemas/
+/garden.html
+
+# Local settings, credentials and browser test output
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+/.codex/
+/.vscode/
+/.idea/
+/playwright-report/
+/test-results/
+/node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.log
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

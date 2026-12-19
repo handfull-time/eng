@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 600" preserveAspectRatio="none">
+<defs>
+ <g id="plant" fill="currentColor">
+  <path d="M86 199Q55 114 76 13" stroke="currentColor" stroke-width="5" fill="none"/>
+  <path d="M70 100Q32 66 77 0Q107 50 70 100M67 120Q-1 103 0 45Q61 50 67 120M68 150Q70 84 142 77Q135 137 68 150M80 186Q14 183 6 135Q54 126 80 186"/>
+ </g>
+ <g id="flower"><path d="M0 0Q14 32 8 65" stroke="#68b7ac" stroke-width="4" fill="none"/><path d="M0 0C-36 -26 -19 -39 0 -7C18 -37 32 -15 6 0C38 7 25 28 3 7C-7 41 -27 22 -6 5C-43 12 -32 -15 0 0" fill="white"/><circle r="7" fill="#ffc85b"/></g>
+</defs>
+<path d="M0 313Q191 294 412 487L870 550Q1269 296 1440 323V600H0" fill="#c7e6fb"/>
+<path d="M0 416Q160 353 458 520Q1060 612 1440 381V600H0" fill="#b5e2df"/>
+<path d="M0 464Q324 604 820 580Q1244 480 1440 477V600H0" fill="#94d7ca"/>
+<use href="#plant" transform="translate(-18 381) rotate(-9) scale(1.3)" color="#63bcae"/>
+<use href="#plant" transform="translate(1450 352) scale(-1.4 1.35)" color="#66bfb6"/>
+<use href="#plant" transform="translate(168 454) rotate(18) scale(.85)" color="#79cabc"/>
+<use href="#plant" transform="translate(1170 490) rotate(-20) scale(.8)" color="#7fcabd"/>
+<use href="#flower" x="154" y="527"/><use href="#flower" x="1260" y="509"/>
+<use href="#flower" transform="translate(1214 549) scale(.65)"/>
+<path d="M0 554Q146 512 441 600H0M1440 540Q1250 529 1036 600H1440" fill="#50afaa"/>
+</svg>

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "books": [
+    {
+      "id": "book001",
+      "title": "BOOK 01",
+      "description": "기존 영단어 학습장",
+      "file": "./books/book-001.json",
+      "order": 1,
+      "enabled": true,
+      "revision": "1"
+    },
+    {
+      "id": "book002",
+      "title": "BOOK 02",
+      "description": "슬라이드 영단어 학습장",
+      "file": "./books/book-002.json",
+      "order": 2,
+      "enabled": true,
+      "revision": "1"
+    }
+  ]
+}

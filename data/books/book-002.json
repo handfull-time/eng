@@ -1,0 +1,1458 @@
+{
+  "schemaVersion": "1.0.0",
+  "bookId": "book002",
+  "title": "BOOK 02",
+  "revision": "1",
+  "words": [
+    {
+      "id": "book002-0001",
+      "order": 1,
+      "pos": "verb",
+      "word": "analyze",
+      "pronunciation": "ˈæn.əl.aɪz",
+      "meaning": "분석하다",
+      "example": "We will analyze the test results to find our mistakes.",
+      "translation": "우리는 실수를 찾기 위해 시험 결과를 분석할 것이다.",
+      "cloze": {
+        "blank": "We will ____ the test results to find our mistakes.",
+        "answer": "analyze",
+        "distractors": [
+          {
+            "itemId": "book002-0011",
+            "form": "acquire"
+          },
+          {
+            "itemId": "book002-0022",
+            "form": "persuade"
+          },
+          {
+            "itemId": "book002-0025",
+            "form": "apologize"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0002",
+      "order": 2,
+      "pos": "noun",
+      "word": "evidence",
+      "pronunciation": "ˈev.ə.dəns",
+      "meaning": "증거",
+      "example": "The photo is evidence that he was there.",
+      "translation": "그 사진은 그가 그곳에 있었다는 증거이다.",
+      "cloze": {
+        "blank": "The photo is ____ that he was there.",
+        "answer": "evidence",
+        "distractors": [
+          {
+            "itemId": "book002-0024",
+            "form": "conflict"
+          },
+          {
+            "itemId": "book002-0040",
+            "form": "impact"
+          },
+          {
+            "itemId": "book002-0017",
+            "form": "potential"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0003",
+      "order": 3,
+      "pos": "adjective",
+      "word": "accurate",
+      "pronunciation": "ˈæk.jɚ.ət",
+      "meaning": "정확한",
+      "example": "Is the time on this clock accurate?",
+      "translation": "이 시계의 시간은 정확하니?",
+      "cloze": {
+        "blank": "Is the time on this clock ____?",
+        "answer": "accurate",
+        "distractors": [
+          {
+            "itemId": "book002-0015",
+            "form": "determined"
+          },
+          {
+            "itemId": "book002-0026",
+            "form": "considerate"
+          },
+          {
+            "itemId": "book002-0033",
+            "form": "sustainable"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0004",
+      "order": 4,
+      "pos": "verb",
+      "word": "distinguish",
+      "pronunciation": "dɪˈstɪŋ.ɡwɪʃ",
+      "meaning": "구별하다",
+      "example": "Can you distinguish a bee from a fly?",
+      "translation": "벌과 파리를 구별할 수 있니?",
+      "cloze": {
+        "blank": "Can you ____ a bee from a fly?",
+        "answer": "distinguish",
+        "distractors": [
+          {
+            "itemId": "book002-0011",
+            "form": "acquire"
+          },
+          {
+            "itemId": "book002-0022",
+            "form": "persuade"
+          },
+          {
+            "itemId": "book002-0019",
+            "form": "maintain"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0005",
+      "order": 5,
+      "pos": "verb",
+      "word": "assume",
+      "pronunciation": "əˈsuːm",
+      "meaning": "가정하다, 추정하다",
+      "example": "Don't assume that everyone likes the same music.",
+      "translation": "모두가 같은 음악을 좋아한다고 가정하지 마.",
+      "cloze": {
+        "blank": "Don't ____ that everyone likes the same music.",
+        "answer": "assume",
+        "distractors": [
+          {
+            "itemId": "book002-0023",
+            "form": "cooperate"
+          },
+          {
+            "itemId": "book002-0012",
+            "form": "concentrate"
+          },
+          {
+            "itemId": "book002-0025",
+            "form": "apologize"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0006",
+      "order": 6,
+      "pos": "adjective",
+      "word": "reliable",
+      "pronunciation": "rɪˈlaɪ.ə.bəl",
+      "meaning": "믿을 수 있는",
+      "example": "A reliable friend keeps their promises.",
+      "translation": "믿을 수 있는 친구는 약속을 지킨다.",
+      "cloze": {
+        "blank": "A ____ friend keeps their promises.",
+        "answer": "reliable",
+        "distractors": [
+          {
+            "itemId": "book002-0003",
+            "form": "accurate"
+          },
+          {
+            "itemId": "book002-0033",
+            "form": "sustainable"
+          },
+          {
+            "itemId": "book001-0013",
+            "form": "aware"
+          }
+        ],
+        "reviewed": false
+      }
+    },
+    {
+      "id": "book002-0007",
+      "order": 7,
+      "pos": "verb",
+      "word": "interpret",
+      "pronunciation": "ɪnˈtɝː.prət",
+      "meaning": "해석하다",
+      "example": "How do you interpret the last line of this poem?",
+      "translation": "너는 이 시의 마지막 줄을 어떻게 해석하니?",
+      "cloze": {
+        "blank": "How do you ____ the last line of this poem?",
+        "answer": "interpret",
+        "distractors": [
+          {
+            "itemId": "book002-0014",
+            "form": "overcome"
+          },
+          {
+            "itemId": "book002-0011",
+            "form": "acquire"
+          },
+          {
+            "itemId": "book002-0022",
+            "form": "persuade"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0008",
+      "order": 8,
+      "pos": "noun",
+      "word": "perspective",
+      "pronunciation": "pɚˈspek.tɪv",
+      "meaning": "관점",
+      "example": "Try to see things from your friend's perspective.",
+      "translation": "친구의 관점에서 상황을 보려고 노력해 봐.",
+      "cloze": {
+        "blank": "Try to see things from your friend's ____.",
+        "answer": "perspective",
+        "distractors": [
+          {
+            "itemId": "book002-0020",
+            "form": "achievement"
+          },
+          {
+            "itemId": "book002-0002",
+            "form": "evidence"
+          },
+          {
+            "itemId": "book002-0016",
+            "form": "opportunity"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0009",
+      "order": 9,
+      "pos": "verb",
+      "word": "conclude",
+      "pronunciation": "kənˈkluːd",
+      "meaning": "결론을 내리다",
+      "example": "We can conclude from the test that the water is safe.",
+      "translation": "우리는 검사 결과를 통해 물이 안전하다고 결론 내릴 수 있다.",
+      "cloze": {
+        "blank": "We can ____ from the test that the water is safe.",
+        "answer": "conclude",
+        "distractors": [
+          {
+            "itemId": "book002-0023",
+            "form": "cooperate"
+          },
+          {
+            "itemId": "book002-0012",
+            "form": "concentrate"
+          },
+          {
+            "itemId": "book002-0025",
+            "form": "apologize"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0010",
+      "order": 10,
+      "pos": "adjective",
+      "word": "significant",
+      "pronunciation": "sɪɡˈnɪf.ə.kənt",
+      "meaning": "중요한, 상당한",
+      "example": "There was a significant change in his test scores.",
+      "translation": "그의 시험 점수에 상당한 변화가 있었다.",
+      "cloze": {
+        "blank": "There was a ____ change in his test scores.",
+        "answer": "significant",
+        "distractors": [
+          {
+            "itemId": "book002-0026",
+            "form": "considerate"
+          },
+          {
+            "itemId": "book002-0015",
+            "form": "determined"
+          },
+          {
+            "itemId": "book001-0015",
+            "form": "capable"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0011",
+      "order": 11,
+      "pos": "verb",
+      "word": "acquire",
+      "pronunciation": "əˈkwaɪɚ",
+      "meaning": "습득하다, 얻다",
+      "example": "You can acquire new skills by practicing every day.",
+      "translation": "매일 연습하면 새로운 기술을 습득할 수 있다.",
+      "cloze": {
+        "blank": "You can ____ new skills by practicing every day.",
+        "answer": "acquire",
+        "distractors": [
+          {
+            "itemId": "book002-0022",
+            "form": "persuade"
+          },
+          {
+            "itemId": "book002-0025",
+            "form": "apologize"
+          },
+          {
+            "itemId": "book002-0023",
+            "form": "cooperate"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0012",
+      "order": 12,
+      "pos": "verb",
+      "word": "concentrate",
+      "pronunciation": "ˈkɑːn.sən.treɪt",
+      "meaning": "집중하다",
+      "example": "Please concentrate on your work for ten minutes.",
+      "translation": "10분 동안 네 할 일에 집중해 줘.",
+      "cloze": {
+        "blank": "Please ____ on your work for ten minutes.",
+        "answer": "concentrate",
+        "distractors": [
+          {
+            "itemId": "book002-0005",
+            "form": "assume"
+          },
+          {
+            "itemId": "book002-0011",
+            "form": "acquire"
+          },
+          {
+            "itemId": "book002-0022",
+            "form": "persuade"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0013",
+      "order": 13,
+      "pos": "noun",
+      "word": "strategy",
+      "pronunciation": "ˈstræt̬.ə.dʒi",
+      "meaning": "전략",
+      "example": "Our team needs a strategy to win the game.",
+      "translation": "우리 팀은 경기에서 이길 전략이 필요하다.",
+      "cloze": {
+        "blank": "Our team needs a ____ to win the game.",
+        "answer": "strategy",
+        "distractors": [
+          {
+            "itemId": "book002-0049",
+            "form": "consequence"
+          },
+          {
+            "itemId": "book002-0037",
+            "form": "habitat"
+          },
+          {
+            "itemId": "book002-0044",
+            "form": "function"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0014",
+      "order": 14,
+      "pos": "verb",
+      "word": "overcome",
+      "pronunciation": "ˌoʊ.vɚˈkʌm",
+      "meaning": "극복하다",
+      "example": "She worked hard to overcome her fear of dogs.",
+      "translation": "그녀는 개에 대한 두려움을 극복하기 위해 열심히 노력했다.",
+      "cloze": {
+        "blank": "She worked hard to ____ her fear of dogs.",
+        "answer": "overcome",
+        "distractors": [
+          {
+            "itemId": "book002-0022",
+            "form": "persuade"
+          },
+          {
+            "itemId": "book002-0011",
+            "form": "acquire"
+          },
+          {
+            "itemId": "book002-0023",
+            "form": "cooperate"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0015",
+      "order": 15,
+      "pos": "adjective",
+      "word": "determined",
+      "pronunciation": "dɪˈtɝː.mɪnd",
+      "meaning": "결심이 굳은",
+      "example": "He is determined to finish the race.",
+      "translation": "그는 경주를 끝내겠다는 결심이 굳다.",
+      "cloze": {
+        "blank": "He is ____ to finish the race.",
+        "answer": "determined",
+        "distractors": [
+          {
+            "itemId": "book002-0003",
+            "form": "accurate"
+          },
+          {
+            "itemId": "book002-0006",
+            "form": "reliable"
+          },
+          {
+            "itemId": "book002-0010",
+            "form": "significant"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0016",
+      "order": 16,
+      "pos": "noun",
+      "word": "opportunity",
+      "pronunciation": "ˌɑː.pɚˈtuː.nə.t̬i",
+      "meaning": "기회",
+      "example": "This trip is a great opportunity to make new friends.",
+      "translation": "이번 여행은 새 친구를 사귈 좋은 기회이다.",
+      "cloze": {
+        "blank": "This trip is a great ____ to make new friends.",
+        "answer": "opportunity",
+        "distractors": [
+          {
+            "itemId": "book002-0043",
+            "form": "device"
+          },
+          {
+            "itemId": "book002-0024",
+            "form": "conflict"
+          },
+          {
+            "itemId": "book002-0008",
+            "form": "perspective"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0017",
+      "order": 17,
+      "pos": "noun",
+      "word": "potential",
+      "pronunciation": "poʊˈten.ʃəl",
+      "meaning": "잠재력, 가능성",
+      "example": "Every child has the potential to learn new things.",
+      "translation": "모든 아이는 새로운 것을 배울 잠재력이 있다.",
+      "cloze": {
+        "blank": "Every child has the ____ to learn new things.",
+        "answer": "potential",
+        "distractors": [
+          {
+            "itemId": "book002-0024",
+            "form": "conflict"
+          },
+          {
+            "itemId": "book002-0043",
+            "form": "device"
+          },
+          {
+            "itemId": "book002-0037",
+            "form": "habitat"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0018",
+      "order": 18,
+      "pos": "adverb",
+      "word": "gradually",
+      "pronunciation": "ˈɡrædʒ.u.ə.li",
+      "meaning": "점차, 서서히",
+      "example": "The sky gradually became dark.",
+      "translation": "하늘이 점차 어두워졌다.",
+      "cloze": {
+        "blank": "The sky ____ became dark.",
+        "answer": "gradually",
+        "distractors": [
+          {
+            "itemId": "book002-0003",
+            "form": "accurate"
+          },
+          {
+            "itemId": "book002-0010",
+            "form": "significant"
+          },
+          {
+            "itemId": "book002-0015",
+            "form": "determined"
+          }
+        ],
+        "reviewed": false
+      }
+    },
+    {
+      "id": "book002-0019",
+      "order": 19,
+      "pos": "verb",
+      "word": "maintain",
+      "pronunciation": "meɪnˈteɪn",
+      "meaning": "유지하다",
+      "example": "We exercise to maintain good health.",
+      "translation": "우리는 건강을 유지하기 위해 운동한다.",
+      "cloze": {
+        "blank": "We exercise to ____ good health.",
+        "answer": "maintain",
+        "distractors": [
+          {
+            "itemId": "book002-0022",
+            "form": "persuade"
+          },
+          {
+            "itemId": "book002-0004",
+            "form": "distinguish"
+          },
+          {
+            "itemId": "book002-0025",
+            "form": "apologize"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0020",
+      "order": 20,
+      "pos": "noun",
+      "word": "achievement",
+      "pronunciation": "əˈtʃiːv.mənt",
+      "meaning": "성취, 업적",
+      "example": "Winning the race was a great achievement!",
+      "translation": "경주에서 이긴 것은 대단한 성취였다!",
+      "cloze": {
+        "blank": "Winning the race was a great ____!",
+        "answer": "achievement",
+        "distractors": [
+          {
+            "itemId": "book002-0024",
+            "form": "conflict"
+          },
+          {
+            "itemId": "book002-0043",
+            "form": "device"
+          },
+          {
+            "itemId": "book002-0037",
+            "form": "habitat"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0021",
+      "order": 21,
+      "pos": "verb",
+      "word": "communicate",
+      "pronunciation": "kəˈmjuː.nə.keɪt",
+      "meaning": "의사소통하다",
+      "example": "We use words to communicate with others.",
+      "translation": "우리는 다른 사람들과 의사소통하기 위해 말을 사용한다.",
+      "cloze": {
+        "blank": "We use words to ____ with others.",
+        "answer": "communicate",
+        "distractors": [
+          {
+            "itemId": "book002-0011",
+            "form": "acquire"
+          },
+          {
+            "itemId": "book002-0004",
+            "form": "distinguish"
+          },
+          {
+            "itemId": "book002-0019",
+            "form": "maintain"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0022",
+      "order": 22,
+      "pos": "verb",
+      "word": "persuade",
+      "pronunciation": "pɚˈsweɪd",
+      "meaning": "설득하다",
+      "example": "Can you persuade him to change his mind?",
+      "translation": "그가 마음을 바꾸도록 설득할 수 있니?",
+      "cloze": {
+        "blank": "Can you ____ him to change his mind?",
+        "answer": "persuade",
+        "distractors": [
+          {
+            "itemId": "book002-0001",
+            "form": "analyze"
+          },
+          {
+            "itemId": "book002-0019",
+            "form": "maintain"
+          },
+          {
+            "itemId": "book002-0012",
+            "form": "concentrate"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0023",
+      "order": 23,
+      "pos": "verb",
+      "word": "cooperate",
+      "pronunciation": "koʊˈɑː.pə.reɪt",
+      "meaning": "협력하다",
+      "example": "We must cooperate to finish our group project.",
+      "translation": "우리는 모둠 과제를 끝내기 위해 협력해야 한다.",
+      "cloze": {
+        "blank": "We must ____ to finish our group project.",
+        "answer": "cooperate",
+        "distractors": [
+          {
+            "itemId": "book002-0005",
+            "form": "assume"
+          },
+          {
+            "itemId": "book002-0011",
+            "form": "acquire"
+          },
+          {
+            "itemId": "book002-0004",
+            "form": "distinguish"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0024",
+      "order": 24,
+      "pos": "noun",
+      "word": "conflict",
+      "pronunciation": "ˈkɑːn.flɪkt",
+      "meaning": "갈등, 충돌",
+      "example": "The two friends talked to end their conflict.",
+      "translation": "두 친구는 갈등을 끝내기 위해 대화했다.",
+      "cloze": {
+        "blank": "The two friends talked to end their ____.",
+        "answer": "conflict",
+        "distractors": [
+          {
+            "itemId": "book002-0020",
+            "form": "achievement"
+          },
+          {
+            "itemId": "book002-0016",
+            "form": "opportunity"
+          },
+          {
+            "itemId": "book002-0002",
+            "form": "evidence"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0025",
+      "order": 25,
+      "pos": "verb",
+      "word": "apologize",
+      "pronunciation": "əˈpɑː.lə.dʒaɪz",
+      "meaning": "사과하다",
+      "example": "You should apologize for being rude.",
+      "translation": "무례하게 행동한 것에 대해 사과해야 한다.",
+      "cloze": {
+        "blank": "You should ____ for being rude.",
+        "answer": "apologize",
+        "distractors": [
+          {
+            "itemId": "book002-0019",
+            "form": "maintain"
+          },
+          {
+            "itemId": "book002-0011",
+            "form": "acquire"
+          },
+          {
+            "itemId": "book002-0004",
+            "form": "distinguish"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0026",
+      "order": 26,
+      "pos": "adjective",
+      "word": "considerate",
+      "pronunciation": "kənˈsɪd.ɚ.ət",
+      "meaning": "사려 깊은, 배려하는",
+      "example": "It was considerate of you to carry her bag.",
+      "translation": "그녀의 가방을 들어 준 것은 배려 깊은 행동이었다.",
+      "cloze": {
+        "blank": "It was ____ of you to carry her bag.",
+        "answer": "considerate",
+        "distractors": [
+          {
+            "itemId": "book002-0003",
+            "form": "accurate"
+          },
+          {
+            "itemId": "book002-0033",
+            "form": "sustainable"
+          },
+          {
+            "itemId": "book002-0010",
+            "form": "significant"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0027",
+      "order": 27,
+      "pos": "noun",
+      "word": "responsibility",
+      "pronunciation": "rɪˌspɑːn.səˈbɪl.ə.t̬i",
+      "meaning": "책임",
+      "example": "Taking care of my dog is my responsibility.",
+      "translation": "내 개를 돌보는 것은 내 책임이다.",
+      "cloze": {
+        "blank": "Taking care of my dog is my ____.",
+        "answer": "responsibility",
+        "distractors": [
+          {
+            "itemId": "book002-0037",
+            "form": "habitat"
+          },
+          {
+            "itemId": "book002-0043",
+            "form": "device"
+          },
+          {
+            "itemId": "book002-0040",
+            "form": "impact"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0028",
+      "order": 28,
+      "pos": "verb",
+      "word": "contribute",
+      "pronunciation": "kənˈtrɪb.juːt",
+      "meaning": "기여하다",
+      "example": "We can contribute to the school fair by selling cookies.",
+      "translation": "우리는 쿠키를 팔아 학교 행사에 기여할 수 있다.",
+      "cloze": {
+        "blank": "We can ____ to the school fair by selling cookies.",
+        "answer": "contribute",
+        "distractors": [
+          {
+            "itemId": "book002-0038",
+            "form": "threaten"
+          },
+          {
+            "itemId": "book002-0046",
+            "form": "predict"
+          },
+          {
+            "itemId": "book002-0022",
+            "form": "persuade"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0029",
+      "order": 29,
+      "pos": "verb",
+      "word": "encourage",
+      "pronunciation": "ɪnˈkɝː.ɪdʒ",
+      "meaning": "격려하다",
+      "example": "My friends encourage me when I want to give up.",
+      "translation": "내가 포기하고 싶을 때 친구들은 나를 격려한다.",
+      "cloze": {
+        "blank": "My friends ____ me when I want to give up.",
+        "answer": "encourage",
+        "distractors": [
+          {
+            "itemId": "book002-0031",
+            "form": "preserve"
+          },
+          {
+            "itemId": "book002-0034",
+            "form": "reduce"
+          },
+          {
+            "itemId": "book002-0041",
+            "form": "investigate"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0030",
+      "order": 30,
+      "pos": "verb",
+      "word": "appreciate",
+      "pronunciation": "əˈpriː.ʃi.eɪt",
+      "meaning": "감사히 여기다, 진가를 알아보다",
+      "example": "I really appreciate your kind words.",
+      "translation": "네 따뜻한 말에 정말 감사해.",
+      "cloze": {
+        "blank": "I really ____ your kind words.",
+        "answer": "appreciate",
+        "distractors": [
+          {
+            "itemId": "book002-0036",
+            "form": "prevent"
+          },
+          {
+            "itemId": "book002-0034",
+            "form": "reduce"
+          },
+          {
+            "itemId": "book002-0038",
+            "form": "threaten"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0031",
+      "order": 31,
+      "pos": "verb",
+      "word": "preserve",
+      "pronunciation": "prɪˈzɝːv",
+      "meaning": "보존하다",
+      "example": "We must preserve old books for the future.",
+      "translation": "우리는 미래를 위해 오래된 책을 보존해야 한다.",
+      "cloze": {
+        "blank": "We must ____ old books for the future.",
+        "answer": "preserve",
+        "distractors": [
+          {
+            "itemId": "book002-0034",
+            "form": "reduce"
+          },
+          {
+            "itemId": "book002-0045",
+            "form": "respond"
+          },
+          {
+            "itemId": "book002-0046",
+            "form": "predict"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0032",
+      "order": 32,
+      "pos": "noun",
+      "word": "resource",
+      "pronunciation": "ˈriː.sɔːrs",
+      "meaning": "자원",
+      "example": "Clean water is an important natural resource.",
+      "translation": "깨끗한 물은 중요한 천연자원이다.",
+      "cloze": {
+        "blank": "Clean water is an important natural ____.",
+        "answer": "resource",
+        "distractors": [
+          {
+            "itemId": "book002-0043",
+            "form": "device"
+          },
+          {
+            "itemId": "book002-0049",
+            "form": "consequence"
+          },
+          {
+            "itemId": "book002-0044",
+            "form": "function"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0033",
+      "order": 33,
+      "pos": "adjective",
+      "word": "sustainable",
+      "pronunciation": "səˈsteɪ.nə.bəl",
+      "meaning": "지속 가능한",
+      "example": "Wind power is a sustainable way to make electricity.",
+      "translation": "풍력은 전기를 만드는 지속 가능한 방법이다.",
+      "cloze": {
+        "blank": "Wind power is a ____ way to make electricity.",
+        "answer": "sustainable",
+        "distractors": [
+          {
+            "itemId": "book002-0026",
+            "form": "considerate"
+          },
+          {
+            "itemId": "book002-0015",
+            "form": "determined"
+          },
+          {
+            "itemId": "book001-0015",
+            "form": "capable"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0034",
+      "order": 34,
+      "pos": "verb",
+      "word": "reduce",
+      "pronunciation": "rɪˈduːs",
+      "meaning": "줄이다",
+      "example": "Let's reduce the amount of trash we make.",
+      "translation": "우리가 만드는 쓰레기의 양을 줄이자.",
+      "cloze": {
+        "blank": "Let's ____ the amount of trash we make.",
+        "answer": "reduce",
+        "distractors": [
+          {
+            "itemId": "book002-0022",
+            "form": "persuade"
+          },
+          {
+            "itemId": "book002-0025",
+            "form": "apologize"
+          },
+          {
+            "itemId": "book002-0039",
+            "form": "adapt"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0035",
+      "order": 35,
+      "pos": "noun",
+      "word": "alternative",
+      "pronunciation": "ɑːlˈtɝː.nə.t̬ɪv",
+      "meaning": "대안, 다른 선택지",
+      "example": "Walking is a good alternative to taking the bus.",
+      "translation": "걷는 것은 버스를 타는 것의 좋은 대안이다.",
+      "cloze": {
+        "blank": "Walking is a good ____ to taking the bus.",
+        "answer": "alternative",
+        "distractors": [
+          {
+            "itemId": "book002-0037",
+            "form": "habitat"
+          },
+          {
+            "itemId": "book002-0043",
+            "form": "device"
+          },
+          {
+            "itemId": "book002-0027",
+            "form": "responsibility"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0036",
+      "order": 36,
+      "pos": "verb",
+      "word": "prevent",
+      "pronunciation": "prɪˈvent",
+      "meaning": "예방하다, 막다",
+      "example": "Wear a helmet to prevent head injuries.",
+      "translation": "머리 부상을 예방하기 위해 헬멧을 써라.",
+      "cloze": {
+        "blank": "Wear a helmet to ____ head injuries.",
+        "answer": "prevent",
+        "distractors": [
+          {
+            "itemId": "book002-0029",
+            "form": "encourage"
+          },
+          {
+            "itemId": "book002-0046",
+            "form": "predict"
+          },
+          {
+            "itemId": "book002-0030",
+            "form": "appreciate"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0037",
+      "order": 37,
+      "pos": "noun",
+      "word": "habitat",
+      "pronunciation": "ˈhæb.ə.tæt",
+      "meaning": "서식지",
+      "example": "The forest is a natural habitat for many birds.",
+      "translation": "숲은 많은 새들의 자연 서식지이다.",
+      "cloze": {
+        "blank": "The forest is a natural ____ for many birds.",
+        "answer": "habitat",
+        "distractors": [
+          {
+            "itemId": "book002-0043",
+            "form": "device"
+          },
+          {
+            "itemId": "book002-0044",
+            "form": "function"
+          },
+          {
+            "itemId": "book002-0027",
+            "form": "responsibility"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0038",
+      "order": 38,
+      "pos": "verb",
+      "word": "threaten",
+      "pronunciation": "ˈθret.ən",
+      "meaning": "위협하다",
+      "example": "Large fires can threaten the lives of animals.",
+      "translation": "큰 화재는 동물들의 생명을 위협할 수 있다.",
+      "cloze": {
+        "blank": "Large fires can ____ the lives of animals.",
+        "answer": "threaten",
+        "distractors": [
+          {
+            "itemId": "book002-0030",
+            "form": "appreciate"
+          },
+          {
+            "itemId": "book002-0031",
+            "form": "preserve"
+          },
+          {
+            "itemId": "book002-0045",
+            "form": "respond"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0039",
+      "order": 39,
+      "pos": "verb",
+      "word": "adapt",
+      "pronunciation": "əˈdæpt",
+      "meaning": "적응하다",
+      "example": "Animals must adapt to cold weather.",
+      "translation": "동물들은 추운 날씨에 적응해야 한다.",
+      "cloze": {
+        "blank": "Animals must ____ to cold weather.",
+        "answer": "adapt",
+        "distractors": [
+          {
+            "itemId": "book002-0031",
+            "form": "preserve"
+          },
+          {
+            "itemId": "book002-0036",
+            "form": "prevent"
+          },
+          {
+            "itemId": "book002-0034",
+            "form": "reduce"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0040",
+      "order": 40,
+      "pos": "noun",
+      "word": "impact",
+      "pronunciation": "ˈɪm.pækt",
+      "meaning": "영향",
+      "example": "Music can have a positive impact on our mood.",
+      "translation": "음악은 우리의 기분에 긍정적인 영향을 줄 수 있다.",
+      "cloze": {
+        "blank": "Music can have a positive ____ on our mood.",
+        "answer": "impact",
+        "distractors": [
+          {
+            "itemId": "book002-0043",
+            "form": "device"
+          },
+          {
+            "itemId": "book002-0037",
+            "form": "habitat"
+          },
+          {
+            "itemId": "book002-0027",
+            "form": "responsibility"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0041",
+      "order": 41,
+      "pos": "verb",
+      "word": "investigate",
+      "pronunciation": "ɪnˈves.tə.ɡeɪt",
+      "meaning": "조사하다",
+      "example": "The police will investigate who broke the window.",
+      "translation": "경찰은 누가 창문을 깼는지 조사할 것이다.",
+      "cloze": {
+        "blank": "The police will ____ who broke the window.",
+        "answer": "investigate",
+        "distractors": [
+          {
+            "itemId": "book002-0031",
+            "form": "preserve"
+          },
+          {
+            "itemId": "book002-0034",
+            "form": "reduce"
+          },
+          {
+            "itemId": "book002-0039",
+            "form": "adapt"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0042",
+      "order": 42,
+      "pos": "adjective",
+      "word": "efficient",
+      "pronunciation": "ɪˈfɪʃ.ənt",
+      "meaning": "효율적인",
+      "example": "This lamp is efficient because it uses little energy.",
+      "translation": "이 램프는 에너지를 적게 사용하므로 효율적이다.",
+      "cloze": {
+        "blank": "This lamp is ____ because it uses little energy.",
+        "answer": "efficient",
+        "distractors": [
+          {
+            "itemId": "book002-0026",
+            "form": "considerate"
+          },
+          {
+            "itemId": "book002-0003",
+            "form": "accurate"
+          },
+          {
+            "itemId": "book002-0015",
+            "form": "determined"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0043",
+      "order": 43,
+      "pos": "noun",
+      "word": "device",
+      "pronunciation": "dɪˈvaɪs",
+      "meaning": "장치, 기기",
+      "example": "A phone is a device we use to call people.",
+      "translation": "전화기는 사람들에게 전화를 걸 때 사용하는 기기이다.",
+      "cloze": {
+        "blank": "A phone is a ____ we use to call people.",
+        "answer": "device",
+        "distractors": [
+          {
+            "itemId": "book002-0037",
+            "form": "habitat"
+          },
+          {
+            "itemId": "book002-0049",
+            "form": "consequence"
+          },
+          {
+            "itemId": "book002-0027",
+            "form": "responsibility"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0044",
+      "order": 44,
+      "pos": "noun",
+      "word": "function",
+      "pronunciation": "ˈfʌŋk.ʃən",
+      "meaning": "기능",
+      "example": "The main function of a clock is to show the time.",
+      "translation": "시계의 주요 기능은 시간을 보여 주는 것이다.",
+      "cloze": {
+        "blank": "The main ____ of a clock is to show the time.",
+        "answer": "function",
+        "distractors": [
+          {
+            "itemId": "book002-0037",
+            "form": "habitat"
+          },
+          {
+            "itemId": "book002-0043",
+            "form": "device"
+          },
+          {
+            "itemId": "book002-0032",
+            "form": "resource"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0045",
+      "order": 45,
+      "pos": "verb",
+      "word": "respond",
+      "pronunciation": "rɪˈspɑːnd",
+      "meaning": "응답하다, 반응하다",
+      "example": "Please respond to my message soon.",
+      "translation": "내 메시지에 곧 답해 줘.",
+      "cloze": {
+        "blank": "Please ____ to my message soon.",
+        "answer": "respond",
+        "distractors": [
+          {
+            "itemId": "book002-0036",
+            "form": "prevent"
+          },
+          {
+            "itemId": "book002-0034",
+            "form": "reduce"
+          },
+          {
+            "itemId": "book002-0031",
+            "form": "preserve"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0046",
+      "order": 46,
+      "pos": "verb",
+      "word": "predict",
+      "pronunciation": "prɪˈdɪkt",
+      "meaning": "예측하다",
+      "example": "Can you predict when the rain will stop?",
+      "translation": "비가 언제 그칠지 예측할 수 있니?",
+      "cloze": {
+        "blank": "Can you ____ when the rain will stop?",
+        "answer": "predict",
+        "distractors": [
+          {
+            "itemId": "book002-0030",
+            "form": "appreciate"
+          },
+          {
+            "itemId": "book002-0036",
+            "form": "prevent"
+          },
+          {
+            "itemId": "book002-0029",
+            "form": "encourage"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0047",
+      "order": 47,
+      "pos": "noun",
+      "word": "solution",
+      "pronunciation": "səˈluː.ʃən",
+      "meaning": "해결책",
+      "example": "We found a solution to the math problem.",
+      "translation": "우리는 수학 문제의 해결책을 찾았다.",
+      "cloze": {
+        "blank": "We found a ____ to the math problem.",
+        "answer": "solution",
+        "distractors": [
+          {
+            "itemId": "book002-0043",
+            "form": "device"
+          },
+          {
+            "itemId": "book002-0037",
+            "form": "habitat"
+          },
+          {
+            "itemId": "book002-0040",
+            "form": "impact"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0048",
+      "order": 48,
+      "pos": "verb",
+      "word": "require",
+      "pronunciation": "rɪˈkwaɪr",
+      "meaning": "필요로 하다, 요구하다",
+      "example": "Some jobs require special skills.",
+      "translation": "어떤 직업은 특별한 기술을 필요로 한다.",
+      "cloze": {
+        "blank": "Some jobs ____ special skills.",
+        "answer": "require",
+        "distractors": [
+          {
+            "itemId": "book002-0045",
+            "form": "respond"
+          },
+          {
+            "itemId": "book002-0046",
+            "form": "predict"
+          },
+          {
+            "itemId": "book002-0041",
+            "form": "investigate"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0049",
+      "order": 49,
+      "pos": "noun",
+      "word": "consequence",
+      "pronunciation": "ˈkɑːn.sə.kwəns",
+      "meaning": "결과",
+      "example": "Being late was a consequence of missing the bus.",
+      "translation": "늦은 것은 버스를 놓친 결과였다.",
+      "cloze": {
+        "blank": "Being late was a ____ of missing the bus.",
+        "answer": "consequence",
+        "distractors": [
+          {
+            "itemId": "book002-0037",
+            "form": "habitat"
+          },
+          {
+            "itemId": "book002-0043",
+            "form": "device"
+          },
+          {
+            "itemId": "book002-0032",
+            "form": "resource"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book002-0050",
+      "order": 50,
+      "pos": "verb",
+      "word": "evaluate",
+      "pronunciation": "ɪˈvæl.ju.eɪt",
+      "meaning": "평가하다",
+      "example": "Our teacher will evaluate our work and give us a grade.",
+      "translation": "선생님은 우리의 과제를 평가하고 점수를 주실 것이다.",
+      "cloze": {
+        "blank": "Our teacher will ____ our work and give us a grade.",
+        "answer": "evaluate",
+        "distractors": [
+          {
+            "itemId": "book002-0022",
+            "form": "persuade"
+          },
+          {
+            "itemId": "book002-0036",
+            "form": "prevent"
+          },
+          {
+            "itemId": "book002-0045",
+            "form": "respond"
+          }
+        ],
+        "reviewed": true
+      }
+    }
+  ]
+}
