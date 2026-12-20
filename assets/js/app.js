@@ -256,11 +256,13 @@ function card() {
     return btn(label,()=>{store.mark(id,{status:active?null:status,error:false});render();},'',active);
   }
   const shuffleBtn=btn('⇄ 섞기',()=>{deck=shuffle(deck);cursor=0;flipped=translated=false;render();},'link');
-  main.append(box('study',box('track',el('span',index.book(index.owner(id)).title),track,
+  const toolbar=box('track',el('span',index.book(index.owner(id)).title),track,
     el('span',(cursor+1)+' / '+deck.length),shuffleBtn,
-    btn(reverse?'한 → 영':'영 → 한',()=>{reverse=!reverse;flipped=translated=false;render();},'link')),
+    btn(reverse?'한 → 영':'영 → 한',()=>{reverse=!reverse;flipped=translated=false;render();},'link'));
+  const today=btn('오늘 복습 · '+currentPlan().due.length+'개',()=>navigate(6));
+  toolbar.append(today);
+  main.append(box('study',toolbar,
     body,box('controls',prev,mark('review','↻ 복습'),mark('known','✓ 암기 완료'),next)));
-  main.append(row(btn('오늘 복습 · '+currentPlan().due.length+'개',()=>navigate(6))));
 }
 document.addEventListener('keydown',event=>{
   if (!store || page!==0 || drawer.open || range.open || !deck.length ||
@@ -341,6 +343,7 @@ function reviewHome() {
     actions,note(next?'다음 예정일 '+reviewDate(next):'단어카드에서 ↻ 복습을 누르거나 슬라이드와 퀴즈로 학습하세요.'),
     note('기한이 지난 단어부터 최대 10개씩 복습합니다. 복습일에 힌트 없이 맞히면 1일, 3일, 7일, 14일, 이후 30일 간격으로 다시 나옵니다. 틀리면 오늘 다시 복습합니다.'),
     btn('단어카드로 이동',()=>navigate(0)));
+  main.lastElementChild.classList.add('review-home');
 }
 
 function quiz() {
@@ -441,7 +444,8 @@ function quiz() {
   const actions=box('middle');
   const nodes=[heading,note((r.position+1)+' / '+s.count+' · '+modes[q.mode]),
     el('h2',q.prompt,'prompt')];
-  if (['meaning','listening'].includes(q.mode)) nodes.push(box('middle',sound(w.word,'문제 듣기')));
+  if (q.mode==='meaning') actions.append(sound(w.word,'문제 듣기'));
+  if (q.mode==='listening') nodes.push(box('middle',sound(w.word,'문제 듣기')));
   if (q.options.length) {
     const rejected=rejectedChoice(store.state.events,q);
     nodes.push(box('choices',...q.options.map(o=>{

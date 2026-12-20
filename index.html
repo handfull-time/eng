@@ -50,8 +50,26 @@
     @media(max-height:380px){header p{display:none}header{margin-bottom:6px}footer{margin-top:6px}}
     @media(max-width:540px){nav{grid-template-columns:1fr;gap:14px}.card{gap:6px}.symbol{font-size:30px}}
     @media(max-height:460px) and (orientation:landscape){
-      body{padding-block:10px}header p{margin:0 0 10px}nav{grid-template-columns:1fr 1fr;gap:12px}
+      body{padding-block:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-bottom))}header p{margin:0 0 10px}nav{grid-template-columns:1fr 1fr;gap:12px}
       section,.card{padding:12px;gap:4px}.symbol{font-size:24px}h2{font-size:1.3rem}.action{margin-top:4px;padding:10px}
+    }
+    @media(max-height:380px) and (orientation:landscape){
+      h1{font-size:26px}
+      .card,section{grid-template-columns:auto 1fr;gap:3px 10px;padding:6px 14px}
+      .card p,section p,.action{grid-column:1/-1}
+      .card h2,section h2{justify-self:start}
+      .symbol{justify-self:end}
+      dialog{padding:14px;max-height:92dvh}
+    }
+    @media(orientation:portrait) and (max-height:710px){
+      body{padding-block:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-bottom))}
+      header p{margin:2px 0 10px}
+      .card,section{grid-template-columns:auto 1fr;gap:5px 12px;padding:12px}
+      .card p,section p,.action{grid-column:1/-1}
+      .action{margin-top:2px;padding:10px}
+      .card h2,section h2{justify-self:start}
+      .symbol{font-size:24px}
+      footer{margin-top:8px}
     }
   </style>
 </head>
