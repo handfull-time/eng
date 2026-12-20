@@ -4,6 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Word Garden | 영어 단어와 한자성어</title>
+  <meta name="theme-color" content="#185bce">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/favicon.ico" sizes="16x16 32x32">
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/icons/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
+  <script type="module" src="./assets/js/pwa.js"></script>
   <style>
     @font-face{font-family:Pretendard;src:url("./assets/css/fonts/PretendardVariable.woff2") format("woff2");font-weight:100 900;font-display:swap}
     *{box-sizing:border-box}
@@ -27,6 +35,19 @@
     section{display:none;max-width:460px;margin:auto}
     section:target{display:grid}
     section:target+nav{display:none}
+    button{border:1px solid #c0d6ed;border-radius:13px;min-height:44px;padding:8px 16px;font:inherit;font-weight:650;color:#17478a;background:white;cursor:pointer}
+    button:disabled{opacity:.6}
+    footer,.actions{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+    footer button{box-shadow:0 3px 10px #14335a0c}
+    #connection{background:#f3faff;color:#214870;padding:5px 10px;border-radius:12px;font-size:.9rem}
+    dialog{width:min(450px,94%);max-height:90dvh;color:inherit;border:0;border-radius:22px;padding:22px;text-align:left}
+    dialog::backdrop{background:#0c2a5090}
+    dialog h2{font-size:1.25rem}dialog p,dialog details{margin-top:10px}
+    dialog summary{cursor:pointer;font-weight:650}
+    .actions{justify-content:flex-end}
+    #apply,#install{background:#185bce;color:white}
+    #update{background:#eef6ff;border-radius:14px;padding:12px;margin-top:12px}
+    @media(max-height:380px){header p{display:none}header{margin-bottom:6px}footer{margin-top:6px}}
     @media(max-width:540px){nav{grid-template-columns:1fr;gap:14px}.card{gap:6px}.symbol{font-size:30px}}
     @media(max-height:460px) and (orientation:landscape){
       body{padding-block:10px}header p{margin:0 0 10px}nav{grid-template-columns:1fr 1fr;gap:12px}
@@ -60,6 +81,31 @@
         <span class="action">준비 중</span>
       </a>
     </nav>
+    <footer>
+      <span id="connection" role="status">연결 확인 중</span>
+      <button id="manage" aria-haspopup="dialog">앱 설치 및 관리</button>
+    </footer>
+    <dialog id="app-info" aria-labelledby="app-heading">
+      <h2 id="app-heading">Word Garden <small id="version"></small></h2>
+      <p id="storage-state" role="status"></p>
+      <details><summary>오프라인 교재</summary>
+        <div id="books"></div>
+        <p>학습에 필요한 교재는 모두 자동 저장합니다. 음성 기능은 기기에 따라 인터넷 연결이 필요할 수 있습니다.</p>
+      </details>
+      <p id="guide">브라우저 메뉴에서 앱 설치 또는 홈 화면에 추가를 선택하세요. iPhone과 iPad에서는 공유 메뉴를 이용하세요.</p>
+      <p>설치 전 학습 기록은 영어 단어의 설정 → 기록에서 백업해 두세요. 설치한 앱에서는 별도로 복원해야 할 수 있습니다.</p>
+      <div id="update" hidden>
+        <strong>새 버전이 준비됐습니다.</strong>
+        <p>다른 창의 학습을 마친 뒤 업데이트하세요. 이 화면만 새로고침합니다.</p>
+        <div class="actions"><button id="later">나중에</button><button id="apply">업데이트</button></div>
+      </div>
+      <p id="message" role="status"></p>
+      <div class="actions">
+        <button id="install" hidden>앱 설치</button>
+        <button id="check">업데이트 확인</button>
+        <button id="close-info">닫기</button>
+      </div>
+    </dialog>
   </main>
 </body>
 </html>

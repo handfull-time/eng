@@ -123,6 +123,9 @@ function dialogTitle(dialog,title) {
 $('menu').onclick=()=>{
   slideView?.pause();stop();
   drawer.replaceChildren(dialogTitle(drawer,'Word Garden'));
+  const home=el('a','첫 화면으로','home-link');
+  home.href='./index.html';
+  drawer.append(home);
   pages.forEach((name,i)=>{
     const b=btn(name,()=>{drawer.close();navigate(i);});
     if (page===i) b.setAttribute('aria-current','page');

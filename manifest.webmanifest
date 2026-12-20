@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Word Garden",
+  "short_name": "Word Garden",
+  "lang": "ko",
+  "description": "영어 단어와 한자성어를 공부하는 나만의 학습장",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#e5f2ff",
+  "theme_color": "#185bce",
+  "icons": [
+    {"src": "./assets/icons/garden-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "./assets/icons/garden-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "./assets/icons/garden-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
