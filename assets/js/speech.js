@@ -111,11 +111,11 @@ export function createSpeech({env = globalThis, doc = env.document, synth = env.
     publish('waiting');
   }
   function speak(job) {
-    const text = job.queue[job.i], s = job.settings;
+    const {text,lang} = job.queue[job.i], s = job.settings;
     try {
       const u = job.utterance = new Utterance(text);
-      u.voice = job.voice;
-      u.lang = job.voice?.lang || s.accent;
+      if(lang!=='ko-KR') u.voice = job.voice;
+      u.lang = lang==='ko-KR' ? lang : job.voice?.lang || s.accent;
       u.rate = s.speed;
       const active = () => playJob === job && job.utterance === u;
       u.onend = () => {
@@ -153,8 +153,8 @@ export function createSpeech({env = globalThis, doc = env.document, synth = env.
     const voice = choose(s);
     const applied = {voice:voice && describe(voice),lang:voice?.lang || s.accent,
       fallback:!voice || locale(voice.lang) !== locale(s.accent) || !!s.voiceURI && s.voiceURI !== voice.voiceURI};
-    last = {segments:segments.map(({text,count}) => ({text,count})),settings:s};
-    const queue = segments.flatMap(part => Array(part.count ?? 1).fill(part.text));
+    last = {segments:segments.map(({text,count,lang}) => ({text,count,lang})),settings:s};
+    const queue = last.segments.flatMap(part => Array(part.count ?? 1).fill(part));
     return new Promise(resolve => {
       playJob = {resolve,queue,voice,settings:s,applied,i:0};
       speak(playJob);
@@ -308,7 +308,12 @@ export function createSpeech({env = globalThis, doc = env.document, synth = env.
 }
 
 /** Phase 08 calls this only for planned items. It owns advancement and grading. */
-export function slideAudio(controller, item, step, settings, {answered = false, recognition} = {}) {
+export function slideAudio(controller, item, step, settings, {answered = false, recognition, bilingual=false} = {}) {
+  if(step===7 && bilingual) return controller.sequence([
+    {text:item.word},{text:item.meaning,lang:'ko-KR'},
+    ...(settings.repeat>1?[{text:item.word,count:settings.repeat-1}]:[]),
+    {text:item.example},{text:item.translation,lang:'ko-KR'}
+  ],settings);
   if (![1,2,3,4,5,6,7,8].includes(step)) return Promise.resolve(result('INVALID'));
   if (([4,5,8].includes(step) && !answered) || (step === 6 && !recognition?.graded))
     return Promise.resolve(result('DEFERRED'));

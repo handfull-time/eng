@@ -1,4 +1,5 @@
 import {plan} from './learning-session.js';
+import {gestures} from './gestures.js';
 import {posNames} from './garden.js';
 import {graded,startSlide,slideRecords,sameScope} from './slide-session.js';
 import {course,activities,names,stageTitle,nextActivity,REVERSE,MIXED,CONTINUOUS} from './slide-course.js';
@@ -47,7 +48,8 @@ export function slideStats(store) {
 }
 
 /** Mount one slide route. The app owns shared audio and lock lifetimes. */
-export function mountSlides({main,selection,store,audio,wake,report,openScope}) {
+export function mountSlides({main,selection,store,audio,wake,report,openScope,resumeId,onLaunch,mode='normal',continuous=false}) {
+  const availableStep=step=>mode==='silent'?![2,6,CONTINUOUS].includes(step):mode!=='listen' || step!==6;
   let controller,disposed=false,lockLabel;
   const {scope,index}=selection;
   const lockStatus=state=>{
@@ -101,6 +103,11 @@ export function mountSlides({main,selection,store,audio,wake,report,openScope}) 
           (step===6?' · 선택 학습':step===MIXED?' · 5가지 유형 혼합':'')+
           (latest?' · '+(latest.check.valid?phaseLabel(latest.state):'검증 필요'):''),'muted'));
       line.dataset.activity=step;
+      if(!availableStep(step)){
+        line.append(text('현재 모드에서 생략','muted'));
+        list.append(line);
+        return;
+      }
       if (latest?.check.valid && (latest.state.current || latest.state.phase==='review'))
         line.append(button('이어하기',()=>launch(latest.state.snapshot.sessionId),'link'));
       line.append(button(p.canStart?'시작':'시작 불가',()=>start(selection,step),'primary',!p.canStart));
@@ -111,7 +118,7 @@ export function mountSlides({main,selection,store,audio,wake,report,openScope}) 
     for (const {state:v,check} of records) {
       const s=v.snapshot;
       const item=box('info',text(label(s,index)+' · '+stageTitle(s.step)+' · '+phaseLabel(v)),text(resultLine(v),'muted'));
-      if (!check.valid) item.append(text('재개 불가 · '+check.issues.map(i=>i.code).join(', ')+' · 기록을 보존했습니다. 위에서 새로 시작하세요.','bad'));
+      if (!check.valid) item.append(text('다시 시작 불가 · '+check.issues.map(i=>i.code).join(', ')+' · 기록을 보존했습니다. 위에서 새로 시작하세요.','bad'));
       else if (v.current || v.phase==='review') item.append(button('저장된 단계 열기',()=>launch(s.sessionId)));
       history.append(item);
     }
@@ -123,8 +130,14 @@ export function mountSlides({main,selection,store,audio,wake,report,openScope}) 
     if (id) launch(id);
   }
   function launch(id) {
+    if(!availableStep(store.state.sessions[id]?.snapshot.step)){
+      menu();
+      main.firstElementChild.prepend(text('이 단계는 일반 모드에서 이어갈 수 있어요.','info'));
+      return;
+    }
     close();
-    controller=createSlideController({store,audio,wake,sessionId:id,render:draw,onError:report});
+    controller=createSlideController({store,audio,wake,sessionId:id,mode,render:draw,onError:report});
+    onLaunch?.(id);
   }
   function draw(m) {
     if (disposed) return;
@@ -141,7 +154,7 @@ export function mountSlides({main,selection,store,audio,wake,report,openScope}) 
       if (m.saveFailed) actions.append(button('다시 저장',()=>controller.retrySave(),'primary'));
       else if (v.phase==='review') actions.append(button('복습 시작',()=>controller.review(),'primary'),lockButton());
       else if (nextActivity(s.step)) {
-        const available=course.slice(course.indexOf(s.step)+1).filter(id=>plan(original,'slide',id).canStart);
+        const available=course.slice(course.indexOf(s.step)+1).filter(id=>availableStep(id) && plan(original,'slide',id).canStart);
         const [nextId,after]=available;
         if (nextId) actions.append(button('다음 단계 · '+names[nextId],()=>start(original,nextId),'primary'));
         if (nextId===6 && after)
@@ -149,7 +162,7 @@ export function mountSlides({main,selection,store,audio,wake,report,openScope}) 
       }
       show(box('panel result slide-result',node('h1',title+' · '+phaseLabel(v)),text(label(s,index)),text(resultLine(v),'info'),
         text(m.failure || (v.phase==='review'?'오답만 다시 연습하거나 단계 목록으로 돌아갈 수 있습니다.':
-          v.complete?'이 단계의 모든 출제 항목을 마쳤습니다.':'건너뛴 항목이 있어 완료로 집계하지 않습니다.')),actions));
+          v.complete?'단계를 마쳤어요. 정원을 잘 가꾸고 있어요!':'건너뛴 단어는 다음에 다시 연습해요.')),actions));
       return;
     }
     const format=s.step===MIXED?(q.listening?'듣고 뜻 선택':names[step]):'첫 학습';
@@ -204,13 +217,14 @@ export function mountSlides({main,selection,store,audio,wake,report,openScope}) 
       t.answer==='wrong'?'오답 · 복습에 추가했습니다':t.answer==='correct'?'정답입니다':
       m.hint?'힌트 표시 중':m.playing?'발음 재생 중':m.listening?'말씀해 주세요':
       q.listening?(m.done?'들은 단어의 뜻을 고르세요':'다시 듣기를 눌러 먼저 들어 보세요'):
+      mode==='silent'?(graded(step)?'답을 입력해 주세요':'읽고 다음을 누르세요'):
       m.done?'재생 완료':graded(step)?'답을 입력해 주세요':'듣기를 눌러 시작하세요');
     const previous=(step===3 || s.step===MIXED) && !m.readOnly && !t.answer && !m.failure && v.history.at(-1)?.answer;
     const live=text((previous?'직전 '+(previous==='correct'?'정답':'오답')+' · ':'')+info,
       m.failure || t.answer==='wrong'?'bad':'good');
     live.setAttribute('role','status');
     const nav=box('slide-nav',button('이전',()=>controller.previous(),'',!m.canPrevious),
-      button(m.paused?(step===2?'다시 시작':'재개'):'일시정지',()=>m.paused?controller.resume():controller.pause(),'',m.readOnly || m.saveFailed),
+      button(m.paused?(step===2?'다시 시작':'다시 시작'):'일시정지',()=>m.paused?controller.resume():controller.pause(),'',m.readOnly || m.saveFailed),
       button('다시 듣기',()=>controller.play(),'link',!m.canPlay),
       button('건너뛰기',()=>controller.skip(),'',m.readOnly || m.paused || m.hint || m.saveFailed),
       button('다음',()=>controller.next(),'primary',!m.canNext));
@@ -220,6 +234,10 @@ export function mountSlides({main,selection,store,audio,wake,report,openScope}) 
     const footer=node('details');
     footer.append(node('summary',label(s,index)+' · '+v.firstDone+'/'+s.count+' 진행'),text(resultLine(v)));
     show(box('panel slide-screen',head,box('slide-body',prompt,actions),live,nav,extra,footer));
+    gestures(main.firstElementChild,{
+      move:delta=>{if(delta===1 && m.canNext && (t.answer || !graded(step))) nav.lastElementChild.click();},
+      hold:m.canPlay && !m.playing?()=>controller.play():null
+    });
   }
   function key(e) {
     if (!controller || document.querySelector('dialog[open]') || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -232,8 +250,10 @@ export function mountSlides({main,selection,store,audio,wake,report,openScope}) 
   function visibility() {if (document.hidden) controller?.pause(true);}
   document.addEventListener('keydown',key);
   document.addEventListener('visibilitychange',visibility);
-  menu();
-  return {pause:()=>controller?.pause(true),dispose(){
+  if (continuous) start(selection,CONTINUOUS);
+  else if (resumeId) launch(resumeId);
+  else menu();
+  return {current:()=>controller?.model().state.snapshot.sessionId,pause:()=>controller?.pause(true),dispose(){
     disposed=true;close();unsubscribe();
     document.removeEventListener('keydown',key);
     document.removeEventListener('visibilitychange',visibility);

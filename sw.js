@@ -5,14 +5,16 @@ const scope=self.registration.scope;
 const prefix=cachePrefix(scope);
 const name=prefix+APP_VERSION;
 const shell=[
-  'index.html','garden.html','manifest.webmanifest','assets/css/external-guide.css',
+  'assets/css/plants.svg',
+  'assets/js/gestures.js',
+  'index.html','garden.html','manifest.webmanifest','assets/css/design.css','assets/css/external-guide.css',
   ...['favicon.ico','favicon.svg','favicon-16x16.png','favicon-32x32.png','apple-touch-icon.png']
     .map(file=>'assets/icons/'+file),
   ...['180','192','512','maskable'].map(size=>'assets/icons/garden-'+size+'.png'),
-  ...['garden.css','tailwind.css','landscape.svg','fonts/LexendVariable.woff2',
+  ...['garden.css','dashboard.css','tailwind.css','landscape.svg','fonts/LexendVariable.woff2',
     'fonts/PretendardVariable.woff2','fonts/CharisSIL-Regular.woff2'].map(file=>'assets/css/'+file),
-  ...['app','backup','channel','config','data-loader','garden','learning-scope','learning-session',
-    'pwa','pwa-version','quiz-effects','release','review','slide-controller','slide-course',
+  ...['analytics','app','auto-study','backup','channel','config','continuation','dashboard','data-loader','garden','learning-scope','learning-session',
+    'pwa','pwa-version','quiz-effects','reading','release','review','slide-controller','slide-course',
     'slide-session','slide-view','speech','storage','vocabulary','wake-lock'].map(file=>'assets/js/'+file+'.js')
 ];
 

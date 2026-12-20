@@ -24,6 +24,7 @@
   <meta name="twitter:image:alt" content="Word Garden — 듣고 말하며 익히는 영어 단어">
   <meta name="theme-color" content="#185bce">
   <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./assets/css/design.css">
   <link rel="stylesheet" href="./assets/css/external-guide.css">
   <link rel="icon" href="./assets/icons/favicon.ico" sizes="16x16 32x32">
   <link rel="icon" type="image/png" sizes="16x16" href="./assets/icons/favicon-16x16.png">
@@ -31,45 +32,44 @@
   <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/icons/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
   <script type="module" src="./assets/js/pwa.js"></script>
+  <script type="module" src="./assets/js/dashboard.js"></script>
   <style>
-    @font-face{font-family:Pretendard;src:url("./assets/css/fonts/PretendardVariable.woff2") format("woff2");font-weight:100 900;font-display:swap}
     *{box-sizing:border-box}
-    body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px max(18px,env(safe-area-inset-left)) 24px max(18px,env(safe-area-inset-right));background:url("./assets/css/landscape.svg") center bottom/100% min(64vh,610px) no-repeat,linear-gradient(#e5f2ff,#f8fcff);color:#142f56;font:1rem/1.5 Pretendard,system-ui,sans-serif}
+    body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px max(18px,env(safe-area-inset-left)) 24px max(18px,env(safe-area-inset-right));background:url("./assets/css/landscape.svg") center bottom/100% min(64vh,610px) no-repeat,linear-gradient(#e5f2ff,#f8fcff);color:var(--ink);font:1rem/1.5 var(--ui)}
     main{width:min(850px,100%);text-align:center}
     h1,h2,p{margin:0}
-    h1{display:flex;justify-content:center;align-items:center;gap:12px;font-size:clamp(28px,5vw,44px);letter-spacing:-.045em}
+    h1{display:flex;justify-content:center;align-items:center;gap:var(--space-3);font-size:clamp(28px,5vw,44px);letter-spacing:-.045em}
     svg{width:1.1em}
-    header p{margin:6px 0 26px;color:#415e7f;font-size:1.1rem}
-    nav{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    header p{margin:6px 0 26px;color:var(--muted);font-size:1.1rem}
+    nav{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
     a{text-decoration:none;color:inherit}
-    a:focus-visible{outline:3px solid #185bc4;outline-offset:4px}
-    .card,section{--accent:#185bce;--tint:#eaf3ff;display:grid;justify-items:center;align-items:center;gap:12px;background:white;padding:clamp(22px,4vw,38px);border:1px solid #d5e6f7;border-radius:26px;box-shadow:0 12px 35px #193f7212}
-    .hanja,section{--accent:#126b58;--tint:#e2f7ef}
+    .card,section{--accent:var(--blue);--tint:var(--soft);display:grid;justify-items:center;align-items:center;gap:var(--space-3);background:var(--surface);padding:clamp(var(--space-6),4vw,var(--space-8));border:1px solid var(--line);border-radius:var(--radius-panel);box-shadow:var(--shadow-panel)}
+    .hanja,section{--accent:var(--success);--tint:var(--success-soft)}
     .card:hover{border-color:var(--accent)}
     .symbol{display:grid;place-items:center;width:1.85em;aspect-ratio:1;border-radius:32%;background:var(--tint);color:var(--accent);font:bold 38px Georgia,serif}
     h2{font-size:1.65rem;letter-spacing:-.04em}
-    p{color:#48617c;word-break:keep-all}
-    .action{width:100%;background:var(--accent);color:white;padding:13px;border-radius:14px;font-weight:700;margin-top:10px}
+    p{color:var(--muted);word-break:keep-all}
+    .action{width:100%;background:var(--accent);color:white;padding:var(--space-3);min-height:var(--touch-primary);display:grid;place-items:center;border-radius:var(--radius-control);font-weight:700;margin-top:10px}
     .hanja .action{background:var(--tint);color:var(--accent)}
     section{display:none;max-width:460px;margin:auto}
     section:target{display:grid}
     section:target+nav{display:none}
-    button{border:1px solid #c0d6ed;border-radius:13px;min-height:44px;padding:8px 16px;font:inherit;font-weight:650;color:#17478a;background:white;cursor:pointer}
+    button{border:1px solid #c0d6ed;border-radius:var(--radius-control);min-height:var(--touch);padding:var(--space-2) var(--space-4);font:inherit;font-weight:650;color:#17478a;background:var(--surface);cursor:pointer}
     button:disabled{opacity:.6}
-    footer,.actions{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+    footer,.actions{display:flex;justify-content:center;align-items:center;gap:var(--space-2);flex-wrap:wrap;margin-top:14px}
     footer button{box-shadow:0 3px 10px #14335a0c}
     #connection{background:#f3faff;color:#214870;padding:5px 10px;border-radius:12px;font-size:.9rem}
-    dialog{width:min(450px,94%);max-height:90dvh;color:inherit;border:0;border-radius:22px;padding:22px;text-align:left}
+    dialog{width:min(450px,94%);max-height:90dvh;color:inherit;border:0;border-radius:var(--radius-panel);padding:var(--space-6);text-align:left}
     dialog::backdrop{background:#0c2a5090}
     dialog h2{font-size:1.25rem}dialog p,dialog details{margin-top:10px}
     dialog summary{cursor:pointer;font-weight:650}
     .actions{justify-content:flex-end}
-    #apply,#install{background:#185bce;color:white}
+    #apply,#install{background:var(--blue);color:white}
     #update{background:#eef6ff;border-radius:14px;padding:12px;margin-top:12px}
     @media(max-height:380px){header p{display:none}header{margin-bottom:6px}footer{margin-top:6px}}
     @media(max-width:540px){nav{grid-template-columns:1fr;gap:14px}.card{gap:6px}.symbol{font-size:30px}}
     @media(max-height:460px) and (orientation:landscape){
-      body{padding-block:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-bottom))}header p{margin:0 0 10px}nav{grid-template-columns:1fr 1fr;gap:12px}
+      body{padding-block:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-bottom))}header p{margin:0 0 10px}nav{grid-template-columns:1fr 1fr;gap:var(--space-3)}
       section,.card{padding:12px;gap:4px}.symbol{font-size:24px}h2{font-size:1.3rem}.action{margin-top:4px;padding:10px}
     }
     @media(max-height:380px) and (orientation:landscape){
@@ -91,13 +91,28 @@
       footer{margin-top:8px}
     }
   </style>
+  <link rel="stylesheet" href="./assets/css/dashboard.css">
 </head>
 <body>
   <main>
     <header>
       <h1><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#2164db"/><path d="M20 31V20Q22 9 33 9Q34 22 20 22M20 26Q7 25 7 14Q20 13 20 26" fill="#adf4c1" stroke="#adf4c1" stroke-width="2.3"/></svg>Word Garden</h1>
       <p>오늘은 무엇을 공부할까요?</p>
+      <span id="streak" hidden></span>
     </header>
+    <div id="dashboard" hidden>
+      <a id="continue" href="./garden.html#continue">
+        <span id="last-scope"></span>
+        <strong id="activity"></strong>
+        <span class="progress-line"><progress id="location" aria-label="현재 학습 위치" hidden></progress><span id="position"></span></span>
+        <span class="go">이어서 학습하기</span>
+      </a>
+      <a id="daily" href="./garden.html#review">
+        <span>오늘 복습</span>
+        <strong id="due-count"></strong>
+        <span id="upcoming"></span>
+      </a>
+    </div>
     <section id="hanja" tabindex="-1" aria-labelledby="coming">
       <span class="symbol" aria-hidden="true">字</span>
       <h2 id="coming">한자성어</h2>
@@ -105,7 +120,7 @@
       <a class="action" href="./index.html">첫 화면으로 돌아가기</a>
     </section>
     <nav aria-label="학습 선택">
-      <a class="card" href="./garden.html">
+      <a class="card" href="./garden.html#study">
         <span class="symbol" aria-hidden="true">Aa</span>
         <h2>영어 단어</h2>
         <p>단어카드 · 슬라이드 · 퀴즈 · 복습</p>
@@ -119,6 +134,7 @@
       </a>
     </nav>
     <footer>
+      <a id="choose" href="./garden.html#scope">교재 선택</a>
       <span id="connection" role="status">연결 확인 중</span>
       <button id="manage" aria-haspopup="dialog">앱 설치 및 관리</button>
     </footer>

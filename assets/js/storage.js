@@ -2,6 +2,8 @@ import {DEFAULT_SIZE, SIZES, freeze, nonblank} from './config.js';
 import {validateSession} from './learning-session.js';
 
 export const KEY = 'word-garden-unified-v1';
+// Data shape, independent of the storage namespace, write revision and app release.
+export const DATA_VERSION=1;
 export const FOCUS = 'word-garden-ubm-001-050-v1';
 export const SLIDE = 'word-garden-slide-50-20261217-v1';
 export const defaults = freeze({size:DEFAULT_SIZE, accent:'en-US', speed:0.9, voiceURI:'',
@@ -45,7 +47,7 @@ export function validSetting(key, v) {
 }
 
 export function initial() {
-  return {schemaVersion:1, revision:0, updatedAt:null, settings:{...defaults}, origins:{},
+  return {schemaVersion:DATA_VERSION, revision:0, updatedAt:null, settings:{...defaults}, origins:{},
     progressById:{}, events:{}, quizByBook:{}, sessions:{}, legacySlides:{}, imports:{}, pending:{}};
 }
 
@@ -101,7 +103,7 @@ export function checkProgress(record, index, live = true) {
 /** Validate archive structure separately from current catalog compatibility. */
 export function validateState(state, index, live = true) {
   requireValid(object(state),'root');
-  requireValid(state.schemaVersion === 1,state.schemaVersion,'VERSION');
+  requireValid(state.schemaVersion === DATA_VERSION,state.schemaVersion,'VERSION');
   exact(state,Object.keys(initial()));
   requireValid(count(state.revision) && (state.revision === 0 ? state.updatedAt === null :
     timestamp(state.updatedAt)), 'revision/time');

@@ -1,0 +1,69 @@
+/* Word Garden · shared foundations for the home and study pages */
+@font-face{font-family:Pretendard;src:url(fonts/PretendardVariable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --ui:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-6:24px;
+  --space-8:32px;
+  --radius-control:12px;
+  --radius-panel:24px;
+  --radius-inset:16px;
+  --touch:48px;
+  --touch-primary:56px;
+  --ink:#142f56;
+  --muted:#415e7f;
+  --line:#d5e3f4;
+  --surface:#fff;
+  --blue:#185bce;
+  --blue-hover:#104dae;
+  --soft:#edf5ff;
+  --success:#116552;
+  --success-soft:#e4f8ef;
+  --review:#924009;
+  --review-soft:#fff3df;
+  --danger:#a32a39;
+  --danger-soft:#fff1ee;
+  --award:#69349e;
+  --shadow-panel:0 10px 32px #14335a12,0 2px 4px #14335a08;
+}
+@media (max-height:760px), (max-width:520px){
+  :root{--touch:44px;--touch-primary:44px}
+}
+:focus-visible{outline:3px solid var(--blue-hover);outline-offset:2px;box-shadow:0 0 0 2px white}
+button,select,a,summary{touch-action:manipulation}
+button:enabled:active{filter:brightness(.94)}
+@media (prefers-reduced-motion:reduce){
+  button,a{transition:none!important}
+}
+:root[data-theme=paper]{
+  --canvas:#f5ecd8;--surface:#fffaeb;--soft:#efe4ca;--line:#bca984;
+  --ink:#382d21;--muted:#62513d;--blue:#74431b;--blue-hover:#563210;--on-fill:#fff;
+}
+:root[data-theme=dark]{
+  color-scheme:dark;--canvas:#101b2c;--surface:#192a40;--soft:#243c58;--line:#607897;
+  --ink:#f1f6ff;--muted:#c1d2e7;--blue:#91c7ff;--blue-hover:#b5dcff;--on-fill:#07172a;
+  --success:#82e5ba;--success-soft:#153d36;--review:#ffd097;--review-soft:#49321d;
+  --danger:#ffabb3;--danger-soft:#502531;
+}
+:root[data-theme=contrast]{
+  color-scheme:dark;--canvas:#000;--surface:#000;--soft:#141414;--line:#fff;
+  --ink:#fff;--muted:#fff;--blue:#ffef54;--blue-hover:#fff;--on-fill:#000;
+  --success:#7affba;--success-soft:#002715;--review:#ffcb78;--review-soft:#281800;
+  --danger:#ffb2bd;--danger-soft:#300016;
+}
+:root[data-theme]:not([data-theme=light]) body{background:var(--canvas)}
+:root[data-theme]:not([data-theme=light]) :is(dialog,#choose,#dashboard a:not(#continue):not(.due),.go){background:var(--surface);color:var(--ink)}
+:root[data-theme]:not([data-theme=light]) :is(.action,#dashboard #continue){background:var(--blue);color:var(--on-fill)}
+:root[data-theme]:not([data-theme=light]) #dashboard a{border:1px solid var(--line)}
+:root[data-theme]:not([data-theme=light]) :is(#manage,#later,#check,#update,#connection,#external-guide button){background:var(--soft);color:var(--ink);border-color:var(--line)}
+:root[data-theme]:not([data-theme=light]) :is(#install,#apply,#external-guide a){background:var(--blue);color:var(--on-fill)}
+:root[data-theme]:not([data-theme=light]) #close-info{color:var(--ink);border-color:var(--line)}
+:root[data-theme]:not([data-theme=light]) :focus-visible{outline-color:var(--blue);box-shadow:0 0 0 2px var(--canvas)}
+:root[data-size=large]{font-size:115%;--scale:1.15}
+:root[data-size=largest]{font-size:130%;--scale:1.3}
+:root[data-spacing=relaxed]{--leading:1.8}
+:root[data-spacing=wide]{--leading:2.1}
+:root:is([data-spacing=relaxed],[data-spacing=wide]) body :is(p,.info,.sentence,.phonetic,.sample-example,.entry,.prompt,.choices button,.slide-choices button,.slide-prompt h2){line-height:var(--leading)}

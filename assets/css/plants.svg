@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 90">
+ <defs>
+  <ellipse id="soil" cx="50" cy="76" rx="32" ry="7" fill="#bddfbd"/>
+  <g id="leaves">
+   <path fill="#23996c" d="M50 60Q27 62 25 42Q46 40 50 60"/>
+   <path fill="#70be4d" d="M50 59Q50 39 75 36Q73 58 50 59"/>
+  </g>
+  <g id="stem">
+   <path d="M50 74V29" stroke="#188560" stroke-width="5" stroke-linecap="round"/>
+   <use href="#leaves"/>
+  </g>
+ </defs>
+ <use href="#soil"/><use href="#soil" x="100"/><use href="#soil" x="200"/>
+ <use href="#soil" x="300"/><use href="#soil" x="400"/><use href="#soil" x="500"/>
+ <ellipse cx="50" cy="66" rx="10" ry="14" transform="rotate(40 50 66)" fill="#a86335"/>
+ <path d="M46 64L51 59" stroke="#ffd592" stroke-width="4" stroke-linecap="round"/>
+ <path d="M150 75V55" stroke="#188560" stroke-width="5"/><use href="#leaves" x="100"/>
+ <use href="#stem" x="200"/><use href="#leaves" x="200" y="-24"/>
+ <use href="#stem" x="300"/><path fill="#ff8565" d="M350 36Q329 30 350 9Q371 30 350 36"/>
+ <use href="#stem" x="400"/>
+ <g fill="#f96187"><circle cx="450" cy="14" r="10"/><circle cx="437" cy="23" r="10"/>
+ <circle cx="463" cy="23" r="10"/><circle cx="442" cy="36" r="10"/><circle cx="458" cy="36" r="10"/></g>
+ <circle cx="450" cy="25" r="10" fill="#ffd25d"/>
+ <path d="M550 76V35" stroke="#935331" stroke-width="10"/>
+ <g fill="#16976a"><circle cx="533" cy="40" r="20"/><circle cx="567" cy="40" r="20"/></g>
+ <circle cx="550" cy="28" r="25" fill="#56ba62"/>
+ <g fill="#ffcf56"><circle cx="530" cy="39" r="5"/><circle cx="552" cy="18" r="5"/><circle cx="566" cy="42" r="5"/></g>
+</svg>

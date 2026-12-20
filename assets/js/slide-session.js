@@ -38,7 +38,7 @@ export function slideState(record,events) {
     for (const [i,id] of queue.entries()) {
       const token=s.sessionId+':'+round+':'+id;
       const answer=events[token+':answer']?.outcome;
-      const heard=!!events[token+':heard'];
+      const heard=!!(events[token+':heard'] || events[token+':viewed']);
       const skip=!!events[token+':skip'];
       let hintCount=0, failureCount=0;
       while (events[token+':hint:'+hintCount]) hintCount++;
@@ -86,9 +86,11 @@ export function transition(base,sessionId,token,action,at) {
     : !turn || turn.token!==token) return null;
   const id=review ? record.retry[0] : turn.id;
   const answer=['correct','wrong'].includes(action);
-  if (!review && !answer && !['hint','failure','heard','skip'].includes(action)) return null;
+  if (!review && !answer && !['hint','failure','heard','viewed','skip'].includes(action)) return null;
+  const finished=action==='heard' || action==='viewed';
   if (answer && (!graded(s.step) || turn.answer)) return null;
-  if (action==='heard' && graded(s.step) && !turn.answer) return null;
+  if (finished && graded(s.step) && !turn.answer) return null;
+  if (action==='viewed' && [2,6,7].includes(s.step)) return null;
   if (action==='hint' && (![2,5,MIXED].includes(s.step) || turn.answer)) return null;
   const suffix=answer?'answer':action==='hint'?'hint:'+turn.hintCount:
     action==='failure'?'failure:'+turn.failureCount:action;
@@ -96,10 +98,10 @@ export function transition(base,sessionId,token,action,at) {
   if (Object.hasOwn(base.events,key)) return null;
   const next=structuredClone(base), r=next.sessions[sessionId];
   next.events[key]={id,sessionId,outcome:answer || action==='skip'?action:'study',at};
-  if (!review && !turn.round && (answer || action==='skip' || action==='heard'))
+  if (!review && !turn.round && (answer || action==='skip' || finished))
     r.position=Math.max(r.position,turn.i+1);
   if (action==='wrong' && !r.retry.includes(id)) r.retry.push(id);
-  if (action==='heard' && (!graded(s.step) || turn.answer==='correct')) {
+  if (finished && (!graded(s.step) || turn.answer==='correct')) {
     r.retry=r.retry.filter(k=>k!==id);
     if (!r.completed.includes(id)) r.completed.push(id);
   }

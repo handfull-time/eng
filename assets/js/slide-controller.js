@@ -2,7 +2,7 @@ import {slideAudio} from './speech.js';
 import {graded,slideExercise,slideState,transition} from './slide-session.js';
 
 /** Bind one validated session to the shared speech and screen services. */
-export function createSlideController({store,sessionId,audio,wake,timer=globalThis,
+export function createSlideController({store,sessionId,audio,wake,timer=globalThis,mode='normal',
   render=()=>{},onError=()=>{}}) {
   const check=store.resume(sessionId);
   if (!check.valid) throw new Error(check.issues.map(i=>i.code).join(', '));
@@ -11,9 +11,10 @@ export function createSlideController({store,sessionId,audio,wake,timer=globalTh
   let state,question,turn,item,historyIndex,chosen=[],hintTimer;
   let paused=false,hint=false,disposed=false,playing=false,listening=false,done=false;
   let failure='',blocked=false,revision=0,retryWrite;
-  const settings=()=>store.state.settings;
+  const silent=mode==='silent';
+  const settings=()=>mode==='normal'?store.state.settings:{...store.state.settings,autoPlay:!silent};
   const active=()=>!disposed && !paused && !hint && !retryWrite && historyIndex===null && !!state.current;
-  const allowed=()=>step<=3 || step===7 || !!turn?.answer;
+  const allowed=()=>!silent && (step<=3 || step===7 || !!turn?.answer);
   const ready=()=>done && (!graded(step) || !!turn?.answer);
   function model() {
     return {state,step,turn,question,item,chosen:[...chosen],paused,hint,playing,listening,done,
@@ -65,6 +66,7 @@ export function createSlideController({store,sessionId,audio,wake,timer=globalTh
   function prepareQuestion() {
     item=store.index.item(turn.id);
     question=slideExercise(store.index,s,turn);
+    if(silent && question.listening) question={...question,listening:false};
     step=question.step;
   }
   function open() {
@@ -75,13 +77,14 @@ export function createSlideController({store,sessionId,audio,wake,timer=globalTh
     if (wake.status().wanted!==running) wake.setWanted(running);
     if (!turn) {draw();return;}
     prepareQuestion();
+    if(silent) done=true;
     blocked=!!question.reason;
     if (blocked) failure=question.reason;
     if (settings().autoPlay && allowed() && !blocked) play();
     else draw();
   }
   function advance() {
-    if (active() && ready() && !playing) write('heard',open);
+    if (active() && ready() && !playing) write(silent?'viewed':'heard',open);
   }
   function barrier() {
     if (active() && ready() && settings().autoPlay) advance();
@@ -99,7 +102,7 @@ export function createSlideController({store,sessionId,audio,wake,timer=globalTh
     const ticket=++revision;
     failure='';done=false;playing=true;
     const promise=slideAudio(audio,item,step,settings(),{
-      answered:!!turn.answer,recognition:step===6 && turn.answer?{graded:true}:undefined});
+      bilingual:mode==='listen',answered:!!turn.answer,recognition:step===6 && turn.answer?{graded:true}:undefined});
     draw();
     const result=await promise;
     if (disposed || ticket!==revision) return;
@@ -138,7 +141,7 @@ export function createSlideController({store,sessionId,audio,wake,timer=globalTh
     else draw();
   }
   async function listen(event) {
-    if (step!==6 || !model().canSubmit || event?.type!=='click' || !event.isTrusted) return;
+    if (mode!=='normal' || step!==6 || !model().canSubmit || event?.type!=='click' || !event.isTrusted) return;
     const ticket=++revision;
     listening=true;failure='';
     const pending=audio.listen(event,item.word,settings());
