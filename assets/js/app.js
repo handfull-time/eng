@@ -1,4 +1,5 @@
 import {createLoader} from './data-loader.js';
+import {showEffect,clearEffect} from './quiz-effects.js';
 import {createScopeManager,resolveScope,makeDays} from './learning-scope.js';
 import {plan} from './learning-session.js';
 import {openStore,defaults,validSetting} from './storage.js';
@@ -25,7 +26,7 @@ const pages = ['단어카드','슬라이드','퀴즈','단어장','설정','통�
 const pageSize = 20;
 let page = 0, store, index, selection, generation = 0, voiceToken = 0, noticeTimer, loadToken = 0;
 let deck = [], cursor = 0, flipped = false, translated = false, reverse = false;
-let listPage = 0, filters = {}, hidden = false;
+let listPage = 0, filters = {}, hidden = true;
 let quizId, feedback, hinted = false, quizMode = 'meaning', limit = 10;
 const message = {QUOTA:'저장 공간이 부족합니다. 백업 후 공간을 확보하세요.',
   ACCESS:'저장소 접근이 차단됐습니다. 브라우저 설정을 확인하세요.',
@@ -44,11 +45,10 @@ function el(tag,text,cls) {
 function box(cls,...nodes) {const n=el('div',null,cls); n.append(...nodes); return n;}
 function row(...nodes) {return box('row',...nodes);}
 function note(text) {return el('p',text,'muted');}
-function notify(text,warning=false) {
+function notify(text) {
   clearTimeout(noticeTimer);
-  $('notice').classList.toggle('warning',warning);
   $('notice').textContent = text;
-  noticeTimer = setTimeout(()=> $('notice').textContent='',warning?1600:4500);
+  noticeTimer = setTimeout(()=> $('notice').textContent='',4500);
 }
 function protect(fn) {
   return async event => {
@@ -81,8 +81,11 @@ function check(label,value,action) {
   c.onchange=protect(()=>action(c.checked));
   return field(label,c);
 }
-function panel(title,...children) {main.append(box('panel',el('h1',title),...children));}
-function stop() {voiceToken++;audio.cancel();}
+function panel(title,...children) {
+  if (title) children.unshift(el('h1',title));
+  main.append(box('panel',...children));
+}
+function stop() {clearEffect();voiceToken++;audio.cancel();}
 async function play(text,test=false) {
   const ticket=++voiceToken;
   const r=await (test ? audio.test(store.state.settings) : audio.once(text,store.state.settings));
@@ -141,7 +144,6 @@ function navigate(i) {
   window.scrollTo(0,0);
 }
 function render() {
-  if ($('notice').classList.contains('warning')) $('notice').textContent='';
   const focus=document.activeElement;
   const focusLabel=main.contains(focus) && focus.getAttribute('aria-label');
   const oldCard=focus.closest?.('.study');
@@ -298,7 +300,7 @@ function list() {
   }
   panel('단어장',row(query,select('품사',[['','모든 품사'],...Object.entries(posNames)],filters.pos??'',v=>filter('pos',v)),
     select('상태',[['','전체 상태'],['favorite','즐겨찾기'],['known','암기'],['unknown','미암기'],['review','복습']],filters.flag??'',v=>filter('flag',v)),
-    btn('필터 초기화',()=>{filters={};listPage=0;hidden=false;render();})),
+    btn('필터 초기화',()=>{filters={};listPage=0;hidden=true;render();})),
     check('뜻 숨기기',hidden,v=>{hidden=v;draw();}),results);
   draw();
 }
@@ -383,7 +385,7 @@ function quiz() {
     btn('저장 후 나가기',exit));
   if (feedback) {
     const {item:w,outcome,given}=feedback;
-    const label=outcome==='skip'?'건너뛰었습니다':outcome==='correct'?'정답입니다!':'다시 기억해 보세요';
+    const label=outcome==='skip'?'건너뛰었습니다':null;
     const answer=el('strong',w.word+' ');
     answer.append(el('span','/'+w.pronunciation+'/','phonetic'),' · '+w.meaning);
     const {today,schedule}=currentPlan(), due=schedule.get(w.id)?.due;
@@ -391,7 +393,10 @@ function quiz() {
       box('example-answer',row(el('p',w.example),sound(w.example,'예문 듣기')),note(w.translation))),
       note(due==null?'':due<=today?'오늘 다시 복습':'다음 복습 · '+reviewDate(due)),
       note((given?'내 답 · '+given:'')+(hinted?' · 힌트 사용':'')),
-      btn(r.position===s.count?'결과 보기':'다음 문제',()=>{feedback=null;hinted=false;render();},'primary'));
+      btn(r.position===s.count?'결과 보기':'다음 문제',()=>{
+        feedback=null;hinted=false;render();
+        if (s.count>0 && r.position===s.count && score(r).correct===s.count) showEffect('perfect');
+      },'primary'));
     main.lastElementChild.classList.add('result');
     return;
   }
@@ -423,11 +428,12 @@ function quiz() {
     if (!answer) return notify('답을 입력해 주세요.');
     if (answer.outcome==='retry') {
       render();
-      notify('오답입니다. 한 번 더 선택하세요.',true);
+      showEffect('retry');
       main.querySelector('.choices button:enabled')?.focus({preventScroll:true});
       return;
     }
     feedback=answer;render();
+    if (!skip) showEffect(answer.outcome);
   }
   const actions=box('middle');
   const nodes=[heading,note((r.position+1)+' / '+s.count+' · '+modes[q.mode]),
