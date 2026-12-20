@@ -5,7 +5,7 @@ const scope=self.registration.scope;
 const prefix=cachePrefix(scope);
 const name=prefix+APP_VERSION;
 const shell=[
-  'index.html','garden.html','manifest.webmanifest',
+  'index.html','garden.html','manifest.webmanifest','assets/css/external-guide.css',
   ...['favicon.ico','favicon.svg','favicon-16x16.png','favicon-32x32.png','apple-touch-icon.png']
     .map(file=>'assets/icons/'+file),
   ...['180','192','512','maskable'].map(size=>'assets/icons/garden-'+size+'.png'),

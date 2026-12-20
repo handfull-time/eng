@@ -1,0 +1,16 @@
+#external-guide{margin:auto;width:min(440px,92vw);max-height:90dvh;padding:20px;border:0;border-radius:20px;background:#fff;color:#142f56;overflow:auto;text-align:left;word-break:keep-all}
+#external-guide::backdrop{background:#10284899}
+#external-guide h2{font-size:1.25rem}
+#external-guide>*+*{margin-top:10px}
+#external-guide p{font-size:.97rem;line-height:1.45}
+#external-guide p:empty{display:none}
+#external-guide :is(a,button,input){display:block;width:100%;min-height:44px;padding:10px;border-radius:12px;text-align:center;font-size:1rem;font-weight:650;line-height:1.4;cursor:pointer}
+#external-guide a{background:#185bce;color:white;text-decoration:none;font-weight:700}
+#external-guide button{background:#edf5ff;color:#164f99;border:0}
+#external-guide button:last-of-type{background:white;color:#496485}
+@media(orientation:landscape) and (max-height:440px){
+  #external-guide[open]{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;width:min(630px,94vw);padding:12px 16px}
+  #external-guide>*{grid-column:1/-1;margin:0}
+  #external-guide button{grid-column:auto}
+  #external-guide p{font-size:.9rem}
+}

@@ -56,7 +56,7 @@ function offerUpdate() {
   $('update').hidden=false;
   $('message').textContent='';
   $('manage').textContent='업데이트 가능';
-  if (!home.open && !document.hidden) home.showModal();
+  if (!home.open && !document.hidden && !document.querySelector('#external-guide')) home.showModal();
 }
 function track(worker) {
   if (!worker || !home) return;
@@ -138,4 +138,58 @@ async function register() {
 window.addEventListener('online',connection);
 window.addEventListener('offline',connection);
 connection();
-if (window.top===window.self) register();
+if (window.top===window.self) {
+  if (/KAKAOTALK/i.test(navigator.userAgent)) showBrowserGuide();
+  register();
+}
+
+/** Use only the two known study entry points, never a caller-supplied redirect. */
+function showBrowserGuide() {
+  const key='word-garden:in-app:'+root.pathname;
+  try { if (sessionStorage.getItem(key)==='continue') return; } catch {}
+  const url=new URL(home?'./':'garden.html',root);
+  const android=/Android/i.test(navigator.userAgent);
+  const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const dialog=document.createElement('dialog');
+  dialog.id='external-guide';
+  dialog.setAttribute('aria-labelledby','external-title');
+  function add(tag,text) {
+    const node=document.createElement(tag);
+    node.textContent=text;
+    dialog.append(node);
+    return node;
+  }
+  add('h2',ios?'Safari에서 열어 주세요':'Chrome에서 열어 주세요').id='external-title';
+  add('p','카카오톡 안에서는 영어 발음 듣기와 말하기 연습이 작동하지 않을 수 있어요.');
+  if (android) {
+    const link=add('a','Chrome으로 열기');
+    link.href='intent://'+url.host+url.pathname+'#Intent;scheme='+url.protocol.slice(0,-1)+
+      ';package=com.android.chrome;end';
+  }
+  add('p',ios?'상단 주소나 공유 메뉴에서 외부 브라우저로 열기를 선택하세요.':
+    '열리지 않으면 카카오톡 메뉴에서 다른 브라우저로 열기를 선택하세요.');
+  const copy=add('button','주소 복사');
+  const status=add('p','');
+  status.setAttribute('role','status');
+  copy.onclick=async()=>{
+    try {
+      await navigator.clipboard.writeText(url.href);
+      status.textContent='주소를 복사했습니다. '+(ios?'Safari':'Chrome')+' 주소창에 붙여넣으세요.';
+    } catch {
+      status.textContent='아래 주소를 길게 눌러 복사하세요.';
+      const field=dialog.querySelector('input') || add('input','');
+      field.value=url.href;
+      field.readOnly=true;
+      field.setAttribute('aria-label','학습 주소');
+      field.focus();
+      field.select();
+    }
+  };
+  add('button','카카오톡에서 계속하기').onclick=()=>dialog.close();
+  dialog.onclose=()=>{
+    try {sessionStorage.setItem(key,'continue');} catch {}
+    dialog.remove();
+  };
+  document.body.append(dialog);
+  dialog.showModal();
+}
