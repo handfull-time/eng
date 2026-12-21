@@ -48,7 +48,7 @@ export function slideStats(store) {
 }
 
 /** Mount one slide route. The app owns shared audio and lock lifetimes. */
-export function mountSlides({main,selection,store,audio,wake,report,openScope,resumeId,onLaunch,mode='normal',continuous=false}) {
+export function mountSlides({main,selection,store,audio,wake,report,resumeId,onLaunch,mode='normal',continuous=false}) {
   const availableStep=step=>mode==='silent'?![2,6,CONTINUOUS].includes(step):mode!=='listen' || step!==6;
   let controller,disposed=false,lockLabel;
   const {scope,index}=selection;
@@ -122,7 +122,7 @@ export function mountSlides({main,selection,store,audio,wake,report,openScope,re
       else if (v.current || v.phase==='review') item.append(button('저장된 단계 열기',()=>launch(s.sessionId)));
       history.append(item);
     }
-    show(box('panel',box('row between',node('h1','슬라이드'),button('범위 변경',openScope)),
+    show(box('panel',node('h1','슬라이드'),
       text(label(scope,index)+' · '+scope.count+'개 · '+complete+'/'+course.length+'단계 완료'),list,history));
   }
   function start(source,step) {

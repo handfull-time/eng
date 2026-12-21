@@ -325,8 +325,10 @@ function card() {
     box('example',box('exampleHead',el('span'),el('strong','EXAMPLE'),sound(w.example,'예문 듣기')),
       sentence,
       translate));
-  const prev=btn('← 이전',()=>move(-1)),next=btn('다음 →',()=>move(1),'primary');
-  prev.disabled=cursor===0;next.disabled=cursor===deck.length-1;
+  const prev=btn('← 이전',()=>move(-1));
+  const last=cursor===deck.length-1;
+  const next=btn(last?'완료':'다음 →',()=>last?navigate(1):move(1),'primary');
+  prev.disabled=cursor===0;
   function mark(status,label) {
     const active=statusOf(p)===status;
     return btn(label,()=>{store.mark(id,{status:active?null:status,error:false});rememberCard(true);render();},'mark-'+status,active);
@@ -350,7 +352,7 @@ document.addEventListener('keydown',event=>{
   if (!store || page!==0 || drawer.open || range.open || !deck.length ||
     event.altKey || event.ctrlKey || event.metaKey || event.target.closest?.('input,select')) return;
   if (event.key==='ArrowLeft') move(-1);
-  if (event.key==='ArrowRight') move(1);
+  if (event.key==='ArrowRight' && !event.repeat) main.querySelector('.controls .primary')?.click();
   if (event.code==='Space' && !event.target.closest?.('button')) {event.preventDefault();flipped=!flipped;render();}
 });
 function slides() {
@@ -358,7 +360,7 @@ function slides() {
   slideResume=null;
   const autoStart=continuous;
   continuous=false;
-  slideView=mountSlides({main,selection,store,audio,wake,mode:studyMode,continuous:autoStart,openScope:scopeDialog,resumeId,onLaunch:rememberSession,
+  slideView=mountSlides({main,selection,store,audio,wake,mode:studyMode,continuous:autoStart,resumeId,onLaunch:rememberSession,
     report:e=>['STALE','UNVERIFIED'].includes(e.code)?fatal(e):notify(describe(e))});
 }
 
