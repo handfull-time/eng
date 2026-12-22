@@ -80,8 +80,8 @@
             "form": "attempt"
           },
           {
-            "itemId": "book001-0025",
-            "form": "confirm"
+            "itemId": "book001-0035",
+            "form": "depend"
           },
           {
             "itemId": "book001-0030",
@@ -213,7 +213,7 @@
       "pos": "noun",
       "word": "approach",
       "pronunciation": "əˈproʊtʃ",
-      "meaning": "접근하다, 접근법",
+      "meaning": "접근법, 접근",
       "example": "We need a different approach to this problem.",
       "translation": "우리는 이 문제에 대한 다른 접근법이 필요하다.",
       "cloze": {
@@ -300,7 +300,7 @@
       "pos": "verb",
       "word": "attempt",
       "pronunciation": "əˈtempt",
-      "meaning": "시도하다, 시도",
+      "meaning": "시도하다",
       "example": "They will attempt to solve the puzzle.",
       "translation": "그들은 그 수수께끼를 풀려고 시도할 것이다.",
       "cloze": {
@@ -461,8 +461,8 @@
             "form": "device"
           },
           {
-            "itemId": "book002-0032",
-            "form": "resource"
+            "itemId": "book002-0044",
+            "form": "function"
           }
         ],
         "reviewed": true
@@ -1352,8 +1352,8 @@
         "answer": "evidence",
         "distractors": [
           {
-            "itemId": "book002-0017",
-            "form": "potential"
+            "itemId": "book002-0037",
+            "form": "habitat"
           },
           {
             "itemId": "book002-0024",

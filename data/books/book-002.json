@@ -18,8 +18,8 @@
         "answer": "analyze",
         "distractors": [
           {
-            "itemId": "book002-0011",
-            "form": "acquire"
+            "itemId": "book001-0031",
+            "form": "cooperate"
           },
           {
             "itemId": "book002-0022",
@@ -486,8 +486,8 @@
             "form": "conflict"
           },
           {
-            "itemId": "book002-0043",
-            "form": "device"
+            "itemId": "book001-0026",
+            "form": "consequence"
           },
           {
             "itemId": "book002-0037",
@@ -1360,8 +1360,8 @@
             "form": "habitat"
           },
           {
-            "itemId": "book002-0040",
-            "form": "impact"
+            "itemId": "book002-0024",
+            "form": "conflict"
           }
         ],
         "reviewed": true

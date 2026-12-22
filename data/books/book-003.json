@@ -917,8 +917,8 @@
         "answer": "expense",
         "distractors": [
           {
-            "itemId": "book003-0055",
-            "form": "obstacle"
+            "itemId": "book003-0002",
+            "form": "hypothesis"
           },
           {
             "itemId": "book003-0042",
@@ -1265,8 +1265,8 @@
         "answer": "delay",
         "distractors": [
           {
-            "itemId": "book003-0035",
-            "form": "discount"
+            "itemId": "book003-0026",
+            "form": "reputation"
           },
           {
             "itemId": "book003-0021",
@@ -1675,8 +1675,8 @@
             "form": "distribute"
           },
           {
-            "itemId": "book003-0004",
-            "form": "measure"
+            "itemId": "book003-0033",
+            "form": "purchase"
           },
           {
             "itemId": "book003-0039",
