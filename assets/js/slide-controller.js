@@ -3,12 +3,12 @@ import {graded,slideExercise,slideState,transition} from './slide-session.js';
 
 /** Bind one validated session to the shared speech and screen services. */
 export function createSlideController({store,sessionId,audio,wake,timer=globalThis,mode='normal',
-  render=()=>{},onError=()=>{}}) {
+  render=()=>{},onError=()=>{},onGrade=()=>{},pace={}}) {
   const check=store.resume(sessionId);
   if (!check.valid) throw new Error(check.issues.map(i=>i.code).join(', '));
   const s=check.record.snapshot;
   let step=s.step;
-  let state,question,turn,item,historyIndex,chosen=[],hintTimer;
+  let state,question,turn,item,historyIndex,chosen=[],hintTimer,picked,feedbackTimer,holding=false;
   let paused=false,hint=false,disposed=false,playing=false,listening=false,done=false;
   let failure='',blocked=false,revision=0,retryWrite;
   const silent=mode==='silent';
@@ -17,7 +17,7 @@ export function createSlideController({store,sessionId,audio,wake,timer=globalTh
   const allowed=()=>!silent && (step<=3 || step===7 || !!turn?.answer);
   const ready=()=>done && (!graded(step) || !!turn?.answer);
   function model() {
-    return {state,step,turn,question,item,chosen:[...chosen],paused,hint,playing,listening,done,
+    return {state,step,turn,question,item,chosen:[...chosen],picked,paused,hint,playing,listening,done,
       failure,blocked,readOnly:historyIndex!==null,canPlay:active() && allowed() && !listening,
       canSubmit:active() && !turn?.answer && !listening && !blocked && (!question?.listening || done),
       saveFailed:!!retryWrite,
@@ -25,9 +25,31 @@ export function createSlideController({store,sessionId,audio,wake,timer=globalTh
       canPrevious:(historyIndex??state.history.length)>0 && !!state.current};
   }
   function draw() {if (!disposed) render(model());}
+  /** 채점 표시 대기를 취소한다. */
+  function endHold() {
+    if (feedbackTimer!==undefined) timer.clearTimeout(feedbackTimer);
+    feedbackTimer=undefined;
+    holding=false;
+  }
+  /**
+   * 채점 결과를 보여 준 뒤 이어서 실행한다. 멈춤이나 이동이 있으면 취소된다.
+   * @param {number|undefined} ms 대기 시간. 없으면 즉시 실행한다.
+   * @param {Function} after 이어서 실행할 작업
+   */
+  function holdFeedback(ms,after) {
+    if (!ms) return after();
+    holding=true;
+    draw();
+    feedbackTimer=timer.setTimeout(()=>{
+      endHold();
+      if (!disposed && !paused) after();
+    },ms);
+  }
   function reset() {
     revision++;
     timer.clearTimeout(hintTimer);
+    endHold();
+    picked=null;
     audio.cancel();
     playing=listening=hint=paused=done=blocked=false;
     failure='';
@@ -87,7 +109,7 @@ export function createSlideController({store,sessionId,audio,wake,timer=globalTh
     if (active() && ready() && !playing) write(silent?'viewed':'heard',open);
   }
   function barrier() {
-    if (active() && ready() && settings().autoPlay) advance();
+    if (active() && ready() && settings().autoPlay && !holding) advance();
     else draw();
   }
   function fail(result) {
@@ -100,6 +122,7 @@ export function createSlideController({store,sessionId,audio,wake,timer=globalTh
   async function play() {
     if (!active() || !allowed() || listening || blocked) return;
     const ticket=++revision;
+    endHold();
     failure='';done=false;playing=true;
     const promise=slideAudio(audio,item,step,settings(),{
       bilingual:mode==='listen',answered:!!turn.answer,recognition:step===6 && turn.answer?{graded:true}:undefined});
@@ -114,16 +137,16 @@ export function createSlideController({store,sessionId,audio,wake,timer=globalTh
   function submit(correct) {
     if (!model().canSubmit) return;
     write(correct?'correct':'wrong',()=>{
-      if (step===3) {
-        if (done || playing || failure) barrier();
-        else if (settings().autoPlay) play();
-        else draw();
-      } else if (settings().autoPlay) play();
-      else draw();
+      onGrade(correct,state);
+      if (!settings().autoPlay) return draw();
+      if (step===3 && (done || playing || failure)) holdFeedback(correct?pace.correct:pace.wrong,barrier);
+      else holdFeedback(pace.speech,play);
     });
   }
   function choose(id) {
-    if (question?.options?.some(o=>o.id===id)) submit(id===turn.id);
+    if (!model().canSubmit || !question?.options?.some(o=>o.id===id)) return;
+    picked=id;
+    submit(id===turn.id);
   }
   function tile(key) {
     if (step!==4 || !model().canSubmit) return;
@@ -170,6 +193,7 @@ export function createSlideController({store,sessionId,audio,wake,timer=globalTh
   function pause(hard=false) {
     if (disposed || !state.current || historyIndex!==null || retryWrite) return;
     paused=true;
+    endHold();
     if (hard || listening) {
       revision++;audio.cancel();playing=listening=false;
       timer.clearTimeout(hintTimer);hint=false;

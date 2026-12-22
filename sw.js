@@ -13,7 +13,7 @@ const shell=[
   ...['180','192','512','maskable'].map(size=>'assets/icons/garden-'+size+'.png'),
   ...['garden.css','dashboard.css','tailwind.css','landscape.svg','fonts/LexendVariable.woff2',
     'fonts/PretendardVariable.woff2','fonts/CharisSIL-Regular.woff2'].map(file=>'assets/css/'+file),
-  ...['analytics','app','auto-study','backup','channel','config','continuation','dashboard','data-loader','garden','learning-scope','learning-session',
+  ...['analytics','app','auto-study','backup','channel','chime','config','continuation','dashboard','data-loader','feedback','garden','learning-scope','learning-session',
     'pwa','pwa-version','quiz-effects','reading','release','review','slide-controller','slide-course',
     'slide-session','slide-view','speech','storage','vocabulary','wake-lock'].map(file=>'assets/js/'+file+'.js')
 ];

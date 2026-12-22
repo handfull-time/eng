@@ -5,6 +5,8 @@ import {analyze,forecast} from './analytics.js';
 import {stageTitle} from './slide-course.js';
 import {autoSettings,canAdvance,createAdvance,delays} from './auto-study.js';
 import {showEffect,clearEffect} from './quiz-effects.js';
+import {effectLevels,effectSettings,milestone,pace,quizCombo,verdictText} from './feedback.js';
+import {playChime} from './chime.js';
 import {createScopeManager,resolveScope,makeDays} from './learning-scope.js';
 import {plan} from './learning-session.js';
 import {openStore,defaults,validSetting} from './storage.js';
@@ -24,7 +26,7 @@ const $ = id => document.getElementById(id);
 const area={development:'개발',rehearsal:'리허설',production:'운영'}[channel];
 let port,reading,guard;
 let bookmarks,slideResume;
-let automatic=autoSettings(),advance,lastCard;
+let automatic=autoSettings(),effects=effectSettings(),advance,lastCard;
 const main = $('main'), drawer = $('drawer'), range = $('scope');
 const loader = createLoader(), manager = createScopeManager(loader), audio = createSpeech();
 const wake=createWakeLock();
@@ -125,6 +127,28 @@ function panel(title,...children) {
 function stop() {
   advance?.dispose();advance=null;
   clearEffect();voiceToken++;audio.cancel();
+}
+/**
+ * 정답과 오답의 효과음을 낸다. 무음 모드와 효과음 끄기에서는 생략한다.
+ * @param {boolean} correct 정답 여부
+ * @param {{count:number,gained:boolean}} value 콤보 상태
+ */
+function gradeSound(correct,value) {
+  if (!effects.sound || studyMode==='silent') return;
+  playChime(correct,value);
+}
+/**
+ * 정답일 때 콤보에 맞는 화면 효과를 낸다. 오답은 띠와 보기 표시로만 알린다.
+ * @param {boolean} correct 정답 여부
+ * @param {{count:number,gained:boolean}} value 콤보 상태
+ */
+function gradeEffect(correct,value) {
+  if (!correct) return;
+  showEffect(milestone(value) ?? 'correct',{level:effects.level,count:value.count});
+}
+/** 효과 세기에 따라 채점 표시의 움직임을 CSS에 알린다. */
+function applyEffects() {
+  document.body.dataset.effects=effects.level;
 }
 /** Manual playback, a menu or a hidden page must never skip the explanation. */
 function pauseAdvance() {
@@ -361,6 +385,8 @@ function slides() {
   const autoStart=continuous;
   continuous=false;
   slideView=mountSlides({main,selection,store,audio,wake,mode:studyMode,continuous:autoStart,resumeId,onLaunch:rememberSession,
+    showCombo:()=>effects.level!=='off',
+    onGrade(correct,value){gradeSound(correct,value);gradeEffect(correct,value);},
     report:e=>['STALE','UNVERIFIED'].includes(e.code)?fatal(e):notify(describe(e))});
 }
 
@@ -518,11 +544,15 @@ function quiz() {
     const {today,schedule}=currentPlan(), due=schedule.get(w.id)?.due;
     const next=btn(r.position===s.count?'결과 보기':'다음 문제',()=>{
       feedback=null;hinted=false;render();
-      if (s.count>0 && r.position===s.count && score(r).correct===s.count) showEffect('perfect');
+      if (s.count>0 && r.position===s.count && score(r).correct===s.count) showEffect('perfect',{level:effects.level});
     },'primary');
+    const verdict=el('p',outcome==='skip'?'':verdictText(outcome,feedback.solution,
+      effects.level==='off'?0:quizCombo(r,store.state.events).count),'verdict '+outcome);
+    verdict.hidden=outcome==='skip';
+    verdict.setAttribute('role','status');
     panel(label,heading,box('info answer-grid',row(answer,sound(w.word,'단어 듣기')),
       box('example-answer',row(el('p',w.example),sound(w.example,'예문 듣기')),note(w.translation))),
-      note(due==null?'':due<=today?'오늘 다시 복습':'다음 복습 · '+reviewDate(due)),
+      verdict,note(due==null?'':due<=today?'오늘 다시 복습':'다음 복습 · '+reviewDate(due)),
       note((given?'내 답 · '+given:'')+(hinted?' · 힌트 사용':'')),next);
     main.lastElementChild.classList.add('result');
     gestures(main.lastElementChild,{move:d=>{if(d>0) next.click();},hold:target=>{
@@ -555,17 +585,48 @@ function quiz() {
   const w=index.item(s.order[r.position]), token=generation;
   hinted=!!store.state.events[q.token+':hint'];
   function submit(value,skip=false) {
-    if (token!==generation) return;
+    if (token!==generation || feedback) return;
     const answer=grade(store,quizId,q.token,value,{skip,hint:hinted,canListen});
     if (!answer) return notify('답을 입력해 주세요.');
     if (answer.outcome==='retry') {
       render();
-      showEffect('retry');
+      gradeSound(false);
+      if (effects.level==='off') notify('오답입니다. 한 번 더 선택하세요.');
+      else showEffect('retry',{level:effects.level});
       main.querySelector('.choices button:enabled')?.focus({preventScroll:true});
       return;
     }
-    feedback={...answer,assisted:hinted || !!rejectedChoice(store.state.events,q)};render();
-    if (!skip) showEffect(answer.outcome);
+    feedback={...answer,assisted:hinted || !!rejectedChoice(store.state.events,q),
+      solution:q.mode==='meaning'?w.meaning:w.word};
+    if (skip) return render();
+    const correct=answer.outcome==='correct';
+    const chain=quizCombo(store.state.sessions[quizId],store.state.events);
+    markAnswer(value,correct);
+    gradeSound(correct,chain);
+    setTimeout(()=>{
+      if (token!==generation) return;
+      render();
+      if (!drawer.open && !document.hidden) gradeEffect(correct,chain);
+    },pace.mark);
+  }
+  /**
+   * 설명으로 넘어가기 전에 고른 보기나 입력칸에 결과를 표시한다.
+   * @param {string} value 고른 보기 ID 또는 입력값
+   * @param {boolean} correct 정답 여부
+   */
+  function markAnswer(value,correct) {
+    const screen=main.querySelector('.question');
+    screen.classList.add('fresh');
+    for (const control of screen.querySelectorAll('.choices button,form button,form input,.middle button')) control.disabled=true;
+    if (!q.options.length) {
+      screen.querySelector('form input').classList.add(correct?'solution':'miss');
+      return;
+    }
+    [...screen.querySelectorAll('.choices button')].forEach((choice,i)=>{
+      const id=q.options[i].id;
+      if (id===w.id) choice.classList.add('solution');
+      else if (id===value) choice.classList.add('miss');
+    });
   }
   const actions=box('middle');
   const visual=q.mode==='listening' && studyMode==='silent';
@@ -731,13 +792,23 @@ function automaticPanel() {
     automatic=next;
     delay.disabled=!next.advance;
   }
+  function saveEffect(key,value) {
+    const next=effectSettings({...effects,[key]:value});
+    try { localStorage.setItem(port.key+':effects',JSON.stringify(next)); }
+    catch { render();return notify('효과 설정을 저장하지 못했습니다. 저장 공간을 확인하세요.'); }
+    effects=next;
+    applyEffects();
+    if (key==='sound' && value) gradeSound(true,{count:1,gained:true});
+  }
   return box('config auto-config',
     box('fields',
       check('정답 후 자동 진행',automatic.advance,v=>save('advance',v)),
       field('정답 대기 시간',delay),
       check('정답 단어 자동 발음',automatic.readAnswer,v=>save('readAnswer',v)),
-      check('단어카드 자동 발음',automatic.readCard,v=>save('readCard',v))),
-    note('퀴즈와 오늘 복습에서 첫 시도에 맞히면 자동으로 넘어갑니다. 자동 발음을 켜면 재생 후 대기합니다. 힌트나 재도전 후에는 직접 넘어가세요.'));
+      check('단어카드 자동 발음',automatic.readCard,v=>save('readCard',v)),
+      field('정답 효과',select('정답 효과',effectLevels,effects.level,v=>saveEffect('level',v))),
+      check('효과음',effects.sound,v=>saveEffect('sound',v))),
+    note('퀴즈에서 첫 시도에 맞히면 자동으로 넘어갑니다. 힌트나 재도전 후에는 직접 넘어가세요. 효과를 꺼도 정답·오답 표시는 남습니다.'));
 }
 function settings() {
   const s=store.state.settings;
@@ -781,7 +852,7 @@ function settings() {
       numbers('hint','뜻 표시 시간',five,'초'),check('자동 재생',s.autoPlay,v=>save('autoPlay',v)),
       check('무작위 학습 순서',s.random,v=>save('random',v))),
       note('음성 설정은 다음 재생부터, 순서 변경은 새 단계부터 적용됩니다. 자동 재생을 끄면 직접 듣고 다음을 누르세요.'))],
-    ['자동',automaticPanel()],
+    ['자동·효과',automaticPanel()],
     ['기록',backups()]
   ]);
   updateVoices(audio.status().voices);
@@ -969,6 +1040,9 @@ async function init() {
     reading??=bindReading(localStorage,port.key);
     try { automatic=autoSettings(JSON.parse(localStorage.getItem(port.key+':auto'))); }
     catch { automatic=autoSettings(); }
+    try { effects=effectSettings(JSON.parse(localStorage.getItem(port.key+':effects'))); }
+    catch { effects=effectSettings(); }
+    applyEffects();
     applyFont(localStorage.getItem(port.key+':font'));
     store=openStore({storage:port.storage,index});
     guard=backupGuard(store,localStorage,port.key);

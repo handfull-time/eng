@@ -4,6 +4,8 @@ import {posNames} from './garden.js';
 import {graded,startSlide,slideRecords,sameScope} from './slide-session.js';
 import {course,activities,names,stageTitle,nextActivity,REVERSE,MIXED,CONTINUOUS} from './slide-course.js';
 import {createSlideController} from './slide-controller.js';
+import {pace,slideCombo,verdictText} from './feedback.js';
+import {clearEffect} from './quiz-effects.js';
 
 function node(tag,text,cls) {
   const n=document.createElement(tag);
@@ -48,9 +50,9 @@ export function slideStats(store) {
 }
 
 /** Mount one slide route. The app owns shared audio and lock lifetimes. */
-export function mountSlides({main,selection,store,audio,wake,report,resumeId,onLaunch,mode='normal',continuous=false}) {
+export function mountSlides({main,selection,store,audio,wake,report,resumeId,onLaunch,onGrade,showCombo=()=>true,mode='normal',continuous=false}) {
   const availableStep=step=>mode==='silent'?![2,6,CONTINUOUS].includes(step):mode!=='listen' || step!==6;
-  let controller,disposed=false,lockLabel;
+  let controller,disposed=false,lockLabel,fresh=false,shownToken;
   const {scope,index}=selection;
   const lockStatus=state=>{
     if (!lockLabel) return;
@@ -76,6 +78,7 @@ export function mountSlides({main,selection,store,audio,wake,report,resumeId,onL
   }
   function close() {
     controller?.dispose();
+    clearEffect();
     controller=null;lockLabel=null;
   }
   function show(root) {
@@ -136,12 +139,15 @@ export function mountSlides({main,selection,store,audio,wake,report,resumeId,onL
       return;
     }
     close();
-    controller=createSlideController({store,audio,wake,sessionId:id,mode,render:draw,onError:report});
+    controller=createSlideController({store,audio,wake,sessionId:id,mode,pace,render:draw,onError:report,
+      onGrade(correct,state){fresh=true;onGrade?.(correct,slideCombo(state));}});
     onLaunch?.(id);
   }
   function draw(m) {
     if (disposed) return;
     const {state:v,step,turn:t,item:w,question:q}=m;
+    if (shownToken!==t?.token) clearEffect();
+    shownToken=t?.token;
     const s=v.snapshot;
     const original={index,scope:{...s,days:[]}};
     const restart=button('다시 시작',()=>{
@@ -191,7 +197,7 @@ export function mountSlides({main,selection,store,audio,wake,report,resumeId,onL
       if (step===3 || step===5 || step===REVERSE) {
         const choices=box('slide-choices');
         for (const o of q.options??[]) choices.append(button(o.label,()=>controller.choose(o.id),
-          t.answer && o.id===w.id?'solution':'',!m.canSubmit));
+          !t.answer?'':o.id===w.id?'solution':o.id===m.picked?'miss':'',!m.canSubmit));
         actions.append(choices);
         if (step===5) {
           if (m.hint || t.answer) prompt.append(text(w.translation,'muted'));
@@ -214,7 +220,7 @@ export function mountSlides({main,selection,store,audio,wake,report,resumeId,onL
       }
     }
     const info=m.failure || (m.readOnly?'다시 보기 · 채점하지 않습니다':m.paused?'멈춤':
-      t.answer==='wrong'?'오답 · 복습에 추가했습니다':t.answer==='correct'?'정답입니다':
+      t.answer?verdictText(t.answer,step===3?w.meaning:step===5?w.cloze.answer:w.word,showCombo()?slideCombo(v).count:0):
       m.hint?'힌트 표시 중':m.playing?'발음 재생 중':m.listening?'말씀해 주세요':
       q.listening?(m.done?'들은 단어의 뜻을 고르세요':'다시 듣기를 눌러 먼저 들어 보세요'):
       mode==='silent'?(graded(step)?'답을 입력해 주세요':'읽고 다음을 누르세요'):
@@ -223,6 +229,7 @@ export function mountSlides({main,selection,store,audio,wake,report,resumeId,onL
     const live=text((previous?'직전 '+(previous==='correct'?'정답':'오답')+' · ':'')+info,
       m.failure || t.answer==='wrong'?'bad':'good');
     live.setAttribute('role','status');
+    if (t.answer && !m.failure && !m.readOnly && !m.paused) live.classList.add('verdict',t.answer);
     const nav=box('slide-nav',button('이전',()=>controller.previous(),'',!m.canPrevious),
       button(m.paused?(step===2?'다시 시작':'다시 시작'):'일시정지',()=>m.paused?controller.resume():controller.pause(),'',m.readOnly || m.saveFailed),
       button('다시 듣기',()=>controller.play(),'link',!m.canPlay),
@@ -233,7 +240,10 @@ export function mountSlides({main,selection,store,audio,wake,report,resumeId,onL
     if (m.saveFailed) extra.prepend(button('다시 저장',()=>controller.retrySave(),'primary'));
     const footer=node('details');
     footer.append(node('summary',label(s,index)+' · '+v.firstDone+'/'+s.count+' 진행'),text(resultLine(v)));
-    show(box('panel slide-screen',head,box('slide-body',prompt,actions),live,nav,extra,footer));
+    const screen=box('panel slide-screen',head,box('slide-body',prompt,actions),live,nav,extra,footer);
+    if (fresh) screen.classList.add('fresh');
+    fresh=false;
+    show(screen);
     gestures(main.firstElementChild,{
       move:delta=>{if(delta===1 && m.canNext && (t.answer || !graded(step))) nav.lastElementChild.click();},
       hold:m.canPlay && !m.playing?()=>controller.play():null

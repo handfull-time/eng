@@ -1,5 +1,5 @@
 const colors=['#ffbf26','#ff5384','#00bdaa','#6653ff','#ff7334','#1598ff'];
-const duration={correct:860,wrong:800,retry:880,perfect:3400};
+const duration={correct:860,sprout:900,bloom:1200,retry:1100,perfect:3400};
 let active;
 
 /** Cancel the previous effect on navigation or a quick second answer. */
@@ -40,44 +40,57 @@ function burst(ctx,x,y,r,t,color,launch) {
   ctx.globalAlpha=1;
 }
 
-/** Branching bolts without a full-screen flash. */
-function lightning(ctx,w,h,t) {
-  const size=Math.min(w*.23,h*.34);
-  ctx.shadowColor='#5947e5';
-  ctx.shadowBlur=9;
-  ctx.globalAlpha=Math.min(1,(1-t)*2);
-  for (const side of [-1,1]) {
+/**
+ * 잎이나 꽃잎이 가운데에서 퍼져 떨어지는 모습을 그린다.
+ * @param {CanvasRenderingContext2D} ctx 캔버스
+ * @param {number} w 너비
+ * @param {number} h 높이
+ * @param {number} t 0~1 진행률
+ * @param {boolean} bloom 꽃잎이면 true, 새싹 잎이면 false
+ */
+function petals(ctx,w,h,t,bloom) {
+  const count=bloom?46:16;
+  const reach=Math.min(w*.48,bloom?460:200);
+  const tones=bloom?['#ff8fb1','#ffb7cd','#ffd25d','#f96187']:['#23996c','#70be4d'];
+  const spread=1-(1-t)**2;
+  ctx.globalAlpha=Math.min(1,(1-t)*2.5);
+  for (let i=0;i<count;i++) {
+    const angle=i*2.4;
+    const distance=reach*(.35+.65*((i*7)%count)/count)*spread;
     ctx.save();
-    ctx.translate(w/2+side*Math.min(w*.31,184),h/2);
-    ctx.scale(side*size,size);
+    ctx.translate(w/2+Math.cos(angle)*distance,h*.45+Math.sin(angle)*distance*.6+h*.2*t*t);
+    ctx.rotate(angle+t*4);
+    ctx.fillStyle=tones[i%tones.length];
     ctx.beginPath();
-    ctx.moveTo(.28,-1);
-    ctx.lineTo(-.05,-.32);
-    ctx.lineTo(.17,-.39);
-    ctx.lineTo(-.21,.23);
-    ctx.lineTo(.08,.1);
-    ctx.lineTo(-.28,.95);
-    ctx.moveTo(.04,-.18);
-    ctx.lineTo(.4,.06);
-    ctx.lineTo(.34,.14);
-    ctx.lineTo(.55,.42);
-    for (const [width,color] of [[6,'#6049df'],[3,'#fff5a3']]) {
-      ctx.strokeStyle=color;
-      ctx.lineWidth=width/size;
-      ctx.stroke();
-    }
+    ctx.ellipse(0,0,bloom?10:8,bloom?6:4,0,0,Math.PI*2);
+    ctx.fill();
     ctx.restore();
   }
+  ctx.globalAlpha=1;
 }
 
-/** Nonblocking feedback. Reduced motion keeps just the short label. */
-export function showEffect(kind) {
+/**
+ * 조작을 막지 않는 짧은 효과. 동작 줄이기와 간단하게에서는 글자만 보여 준다.
+ * @param {string} kind correct, sprout, bloom, retry, perfect
+ * @param {{level?:string,count?:number}} [options] 효과 세기와 콤보 수
+ */
+export function showEffect(kind,{level='full',count=0}={}) {
   clearEffect();
+  if (level==='off') return;
+  if (level==='simple' && !['retry','perfect'].includes(kind)) return;
+  const plant={sprout:'20%',bloom:'80%'}[kind];
   const layer=document.createElement('div');
   layer.className='quiz-effect '+kind;
   layer.setAttribute('role','status');
   const badge=document.createElement('strong');
-  badge.textContent=kind==='perfect'?'100% 만점!':kind==='correct'?'정답':'오답';
+  badge.textContent=plant?count+'연속!':kind==='perfect'?'100% 만점!':kind==='retry'?'오답':'정답';
+  if (plant) {
+    const art=document.createElement('span');
+    art.className='plant-art';
+    art.style.backgroundPositionX=plant;
+    art.setAttribute('aria-hidden','true');
+    badge.prepend(art);
+  }
   layer.append(badge);
   if (kind==='retry') {
     const hint=document.createElement('small');
@@ -88,7 +101,7 @@ export function showEffect(kind) {
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ms=reduced?Math.min(900,duration[kind]):duration[kind];
   active={layer,timer:setTimeout(clearEffect,ms)};
-  if (reduced) return;
+  if (reduced || level!=='full' || kind==='retry') return;
   const canvas=document.createElement('canvas');
   canvas.setAttribute('aria-hidden','true');
   layer.prepend(canvas);
@@ -115,7 +128,7 @@ export function showEffect(kind) {
       for (let i=0;i<4;i++) {
         burst(ctx,w*(i%2?.75:.25),h*(i<2?.4:.59),radius,(elapsed-i*52)/700,colors[i],false);
       }
-    } else lightning(ctx,w,h,elapsed/ms);
+    } else petals(ctx,w,h,Math.min(1,elapsed/ms),kind==='bloom');
     if (elapsed<ms) active.frame=requestAnimationFrame(draw);
   }
   active.frame=requestAnimationFrame(draw);
