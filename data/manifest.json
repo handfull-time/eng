@@ -18,6 +18,15 @@
       "order": 2,
       "enabled": true,
       "revision": "1"
+    },
+    {
+      "id": "book003",
+      "title": "BOOK 03",
+      "description": "주제별 영단어 학습장",
+      "file": "./books/book-003.json",
+      "order": 3,
+      "enabled": true,
+      "revision": "1"
     }
   ]
 }

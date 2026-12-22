@@ -1,0 +1,1748 @@
+{
+  "schemaVersion": "1.0.0",
+  "bookId": "book003",
+  "title": "BOOK 03",
+  "revision": "1",
+  "words": [
+    {
+      "id": "book003-0001",
+      "order": 1,
+      "pos": "adjective",
+      "word": "curious",
+      "pronunciation": "ˈkjʊr.i.əs",
+      "meaning": "궁금해하는, 호기심이 많은",
+      "example": "I am curious about how birds fly.",
+      "translation": "나는 새가 어떻게 나는지 궁금하다.",
+      "cloze": {
+        "blank": "I am ____ about how birds fly.",
+        "answer": "curious",
+        "distractors": [
+          {
+            "itemId": "book003-0027",
+            "form": "permanent"
+          },
+          {
+            "itemId": "book003-0046",
+            "form": "severe"
+          },
+          {
+            "itemId": "book003-0023",
+            "form": "anonymous"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0002",
+      "order": 2,
+      "pos": "noun",
+      "word": "hypothesis",
+      "pronunciation": "haɪˈpɑː.θə.sɪs",
+      "meaning": "가설",
+      "example": "Our hypothesis is that plants grow faster in sunlight.",
+      "translation": "우리의 가설은 식물이 햇빛을 받으면 더 빨리 자란다는 것이다.",
+      "cloze": {
+        "blank": "Our ____ is that plants grow faster in sunlight.",
+        "answer": "hypothesis",
+        "distractors": [
+          {
+            "itemId": "book003-0032",
+            "form": "expense"
+          },
+          {
+            "itemId": "book003-0042",
+            "form": "departure"
+          },
+          {
+            "itemId": "book003-0035",
+            "form": "discount"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0003",
+      "order": 3,
+      "pos": "noun",
+      "word": "variable",
+      "pronunciation": "ˈver.i.ə.bəl",
+      "meaning": "변수",
+      "example": "In our test, the temperature is a variable because it can change.",
+      "translation": "우리 실험에서 온도는 변할 수 있기 때문에 변수이다.",
+      "cloze": {
+        "blank": "In our test, the temperature is a ____ because it can change.",
+        "answer": "variable",
+        "distractors": [
+          {
+            "itemId": "book003-0019",
+            "form": "charity"
+          },
+          {
+            "itemId": "book003-0041",
+            "form": "destination"
+          },
+          {
+            "itemId": "book003-0035",
+            "form": "discount"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0004",
+      "order": 4,
+      "pos": "verb",
+      "word": "measure",
+      "pronunciation": "ˈmeʒ.ɚ",
+      "meaning": "측정하다",
+      "example": "Use a ruler to measure the length of your pencil.",
+      "translation": "자로 네 연필의 길이를 측정해 봐.",
+      "cloze": {
+        "blank": "Use a ruler to ____ the length of your pencil.",
+        "answer": "measure",
+        "distractors": [
+          {
+            "itemId": "book003-0017",
+            "form": "defend"
+          },
+          {
+            "itemId": "book003-0039",
+            "form": "consume"
+          },
+          {
+            "itemId": "book003-0020",
+            "form": "distribute"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0005",
+      "order": 5,
+      "pos": "noun",
+      "word": "method",
+      "pronunciation": "ˈmeθ.əd",
+      "meaning": "방법",
+      "example": "What is the best method for learning new words?",
+      "translation": "새 단어를 배우는 가장 좋은 방법은 무엇이니?",
+      "cloze": {
+        "blank": "What is the best ____ for learning new words?",
+        "answer": "method",
+        "distractors": [
+          {
+            "itemId": "book003-0013",
+            "form": "prejudice"
+          },
+          {
+            "itemId": "book003-0042",
+            "form": "departure"
+          },
+          {
+            "itemId": "book003-0026",
+            "form": "reputation"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0006",
+      "order": 6,
+      "pos": "verb",
+      "word": "conduct",
+      "pronunciation": "kənˈdʌkt",
+      "meaning": "수행하다, 실시하다",
+      "example": "We will conduct a science experiment to test our idea.",
+      "translation": "우리는 우리의 생각을 확인하기 위해 과학 실험을 실시할 것이다.",
+      "cloze": {
+        "blank": "We will ____ a science experiment to test our idea.",
+        "answer": "conduct",
+        "distractors": [
+          {
+            "itemId": "book003-0033",
+            "form": "purchase"
+          },
+          {
+            "itemId": "book003-0017",
+            "form": "defend"
+          },
+          {
+            "itemId": "book003-0039",
+            "form": "consume"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0007",
+      "order": 7,
+      "pos": "noun",
+      "word": "outcome",
+      "pronunciation": "ˈaʊt.kʌm",
+      "meaning": "결과",
+      "example": "The final score shows the outcome of the game.",
+      "translation": "최종 점수는 경기의 결과를 보여 준다.",
+      "cloze": {
+        "blank": "The final score shows the ____ of the game.",
+        "answer": "outcome",
+        "distractors": [
+          {
+            "itemId": "book003-0021",
+            "form": "privacy"
+          },
+          {
+            "itemId": "book003-0032",
+            "form": "expense"
+          },
+          {
+            "itemId": "book003-0047",
+            "form": "shelter"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0008",
+      "order": 8,
+      "pos": "adjective",
+      "word": "consistent",
+      "pronunciation": "kənˈsɪs.tənt",
+      "meaning": "일관된, 한결같은",
+      "example": "Her test scores are consistent: she gets about 90 every time.",
+      "translation": "그녀의 시험 점수는 한결같다. 매번 90점 정도를 받는다.",
+      "cloze": {
+        "blank": "Her test scores are ____: she gets about 90 every time.",
+        "answer": "consistent",
+        "distractors": [
+          {
+            "itemId": "book003-0023",
+            "form": "anonymous"
+          },
+          {
+            "itemId": "book003-0038",
+            "form": "scarce"
+          },
+          {
+            "itemId": "book003-0029",
+            "form": "inappropriate"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0009",
+      "order": 9,
+      "pos": "verb",
+      "word": "estimate",
+      "pronunciation": "ˈes.tə.meɪt",
+      "meaning": "추정하다, 어림잡다",
+      "example": "Can you estimate the cost of the trip without a calculator?",
+      "translation": "계산기 없이 여행 비용을 어림잡을 수 있니?",
+      "cloze": {
+        "blank": "Can you ____ the cost of the trip without a calculator?",
+        "answer": "estimate",
+        "distractors": [
+          {
+            "itemId": "book003-0030",
+            "form": "expose"
+          },
+          {
+            "itemId": "book003-0017",
+            "form": "defend"
+          },
+          {
+            "itemId": "book003-0020",
+            "form": "distribute"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0010",
+      "order": 10,
+      "pos": "verb",
+      "word": "indicate",
+      "pronunciation": "ˈɪn.dɪ.keɪt",
+      "meaning": "나타내다, 가리키다",
+      "example": "Dark clouds often indicate that rain is coming.",
+      "translation": "먹구름은 종종 비가 올 것임을 나타낸다.",
+      "cloze": {
+        "blank": "Dark clouds often ____ that rain is coming.",
+        "answer": "indicate",
+        "distractors": [
+          {
+            "itemId": "book003-0033",
+            "form": "purchase"
+          },
+          {
+            "itemId": "book003-0039",
+            "form": "consume"
+          },
+          {
+            "itemId": "book003-0051",
+            "form": "hesitate"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0011",
+      "order": 11,
+      "pos": "noun",
+      "word": "equality",
+      "pronunciation": "iˈkwɑː.lə.t̬i",
+      "meaning": "평등",
+      "example": "Our school teaches us to value equality and give everyone the same rights.",
+      "translation": "우리 학교는 우리에게 평등을 중요하게 여기고 모두에게 같은 권리를 주라고 가르친다.",
+      "cloze": {
+        "blank": "Our school teaches us to value ____ and give everyone the same rights.",
+        "answer": "equality",
+        "distractors": [
+          {
+            "itemId": "book003-0035",
+            "form": "discount"
+          },
+          {
+            "itemId": "book003-0042",
+            "form": "departure"
+          },
+          {
+            "itemId": "book003-0032",
+            "form": "expense"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0012",
+      "order": 12,
+      "pos": "verb",
+      "word": "deserve",
+      "pronunciation": "dɪˈzɝːv",
+      "meaning": "~을 받을 자격이 있다",
+      "example": "You worked very hard, so you deserve a prize.",
+      "translation": "너는 정말 열심히 노력했으니 상을 받을 자격이 있다.",
+      "cloze": {
+        "blank": "You worked very hard, so you ____ a prize.",
+        "answer": "deserve",
+        "distractors": [
+          {
+            "itemId": "book003-0024",
+            "form": "restrict"
+          },
+          {
+            "itemId": "book003-0004",
+            "form": "measure"
+          },
+          {
+            "itemId": "book003-0039",
+            "form": "consume"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0013",
+      "order": 13,
+      "pos": "noun",
+      "word": "prejudice",
+      "pronunciation": "ˈpredʒ.ə.dɪs",
+      "meaning": "편견",
+      "example": "Thinking badly of someone just because of their skin color is prejudice.",
+      "translation": "피부색만으로 누군가를 나쁘게 생각하는 것은 편견이다.",
+      "cloze": {
+        "blank": "Thinking badly of someone just because of their skin color is ____.",
+        "answer": "prejudice",
+        "distractors": [
+          {
+            "itemId": "book003-0040",
+            "form": "profit"
+          },
+          {
+            "itemId": "book003-0035",
+            "form": "discount"
+          },
+          {
+            "itemId": "book003-0047",
+            "form": "shelter"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0014",
+      "order": 14,
+      "pos": "noun",
+      "word": "diversity",
+      "pronunciation": "daɪˈvɝː.sə.t̬i",
+      "meaning": "다양성",
+      "example": "Our school celebrates cultural diversity with food from many countries.",
+      "translation": "우리 학교는 여러 나라의 음식으로 문화적 다양성을 기념한다.",
+      "cloze": {
+        "blank": "Our school celebrates cultural ____ with food from many countries.",
+        "answer": "diversity",
+        "distractors": [
+          {
+            "itemId": "book003-0053",
+            "form": "failure"
+          },
+          {
+            "itemId": "book003-0032",
+            "form": "expense"
+          },
+          {
+            "itemId": "book003-0042",
+            "form": "departure"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0015",
+      "order": 15,
+      "pos": "verb",
+      "word": "tolerate",
+      "pronunciation": "ˈtɑː.lə.reɪt",
+      "meaning": "참다, 용인하다",
+      "example": "I cannot tolerate loud noise when I study.",
+      "translation": "나는 공부할 때 시끄러운 소음을 참을 수 없다.",
+      "cloze": {
+        "blank": "I cannot ____ loud noise when I study.",
+        "answer": "tolerate",
+        "distractors": [
+          {
+            "itemId": "book003-0020",
+            "form": "distribute"
+          },
+          {
+            "itemId": "book003-0033",
+            "form": "purchase"
+          },
+          {
+            "itemId": "book003-0009",
+            "form": "estimate"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0016",
+      "order": 16,
+      "pos": "noun",
+      "word": "campaign",
+      "pronunciation": "kæmˈpeɪn",
+      "meaning": "캠페인, 조직적인 활동",
+      "example": "Our class started a campaign to keep the school clean.",
+      "translation": "우리 반은 학교를 깨끗하게 유지하기 위한 캠페인을 시작했다.",
+      "cloze": {
+        "blank": "Our class started a ____ to keep the school clean.",
+        "answer": "campaign",
+        "distractors": [
+          {
+            "itemId": "book003-0042",
+            "form": "departure"
+          },
+          {
+            "itemId": "book003-0035",
+            "form": "discount"
+          },
+          {
+            "itemId": "book003-0003",
+            "form": "variable"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0017",
+      "order": 17,
+      "pos": "verb",
+      "word": "defend",
+      "pronunciation": "dɪˈfend",
+      "meaning": "방어하다, 지키다",
+      "example": "The mother bird tries to defend her babies from danger.",
+      "translation": "어미 새는 새끼들을 위험으로부터 지키려고 한다.",
+      "cloze": {
+        "blank": "The mother bird tries to ____ her babies from danger.",
+        "answer": "defend",
+        "distractors": [
+          {
+            "itemId": "book003-0004",
+            "form": "measure"
+          },
+          {
+            "itemId": "book003-0039",
+            "form": "consume"
+          },
+          {
+            "itemId": "book003-0020",
+            "form": "distribute"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0018",
+      "order": 18,
+      "pos": "adjective",
+      "word": "voluntary",
+      "pronunciation": "ˈvɑː.lən.ter.i",
+      "meaning": "자발적인",
+      "example": "Joining the club is voluntary; no one has to join.",
+      "translation": "동아리에 가입하는 것은 자발적인 일이다. 아무도 꼭 가입할 필요는 없다.",
+      "cloze": {
+        "blank": "Joining the club is ____; no one has to join.",
+        "answer": "voluntary",
+        "distractors": [
+          {
+            "itemId": "book003-0046",
+            "form": "severe"
+          },
+          {
+            "itemId": "book003-0023",
+            "form": "anonymous"
+          },
+          {
+            "itemId": "book003-0038",
+            "form": "scarce"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0019",
+      "order": 19,
+      "pos": "noun",
+      "word": "charity",
+      "pronunciation": "ˈtʃer.ə.t̬i",
+      "meaning": "자선 단체, 자선 활동",
+      "example": "We gave our old clothes to a charity that helps poor families.",
+      "translation": "우리는 어려운 가정을 돕는 자선 단체에 헌 옷을 기부했다.",
+      "cloze": {
+        "blank": "We gave our old clothes to a ____ that helps poor families.",
+        "answer": "charity",
+        "distractors": [
+          {
+            "itemId": "book003-0003",
+            "form": "variable"
+          },
+          {
+            "itemId": "book003-0035",
+            "form": "discount"
+          },
+          {
+            "itemId": "book003-0042",
+            "form": "departure"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0020",
+      "order": 20,
+      "pos": "verb",
+      "word": "distribute",
+      "pronunciation": "dɪˈstrɪb.juːt",
+      "meaning": "나누어 주다, 배포하다",
+      "example": "Please distribute one sheet of paper to each student.",
+      "translation": "각 학생에게 종이 한 장씩 나누어 주세요.",
+      "cloze": {
+        "blank": "Please ____ one sheet of paper to each student.",
+        "answer": "distribute",
+        "distractors": [
+          {
+            "itemId": "book003-0017",
+            "form": "defend"
+          },
+          {
+            "itemId": "book003-0009",
+            "form": "estimate"
+          },
+          {
+            "itemId": "book003-0039",
+            "form": "consume"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0021",
+      "order": 21,
+      "pos": "noun",
+      "word": "privacy",
+      "pronunciation": "ˈpraɪ.və.si",
+      "meaning": "사생활, 사생활 보호",
+      "example": "Give your brother some privacy while he changes clothes.",
+      "translation": "남동생이 옷을 갈아입는 동안 사생활을 존중해 줘.",
+      "cloze": {
+        "blank": "Give your brother some ____ while he changes clothes.",
+        "answer": "privacy",
+        "distractors": [
+          {
+            "itemId": "book003-0040",
+            "form": "profit"
+          },
+          {
+            "itemId": "book003-0014",
+            "form": "diversity"
+          },
+          {
+            "itemId": "book003-0035",
+            "form": "discount"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0022",
+      "order": 22,
+      "pos": "noun",
+      "word": "consent",
+      "pronunciation": "kənˈsent",
+      "meaning": "동의, 허락",
+      "example": "Ask for your friend's consent before posting their photo online.",
+      "translation": "친구의 사진을 인터넷에 올리기 전에 친구의 동의를 구해라.",
+      "cloze": {
+        "blank": "Ask for your friend's ____ before posting their photo online.",
+        "answer": "consent",
+        "distractors": [
+          {
+            "itemId": "book003-0042",
+            "form": "departure"
+          },
+          {
+            "itemId": "book003-0032",
+            "form": "expense"
+          },
+          {
+            "itemId": "book003-0013",
+            "form": "prejudice"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0023",
+      "order": 23,
+      "pos": "adjective",
+      "word": "anonymous",
+      "pronunciation": "əˈnɑː.nə.məs",
+      "meaning": "익명의",
+      "example": "The letter was anonymous; it had no name on it.",
+      "translation": "그 편지는 익명이었다. 편지에 이름이 없었다.",
+      "cloze": {
+        "blank": "The letter was ____; it had no name on it.",
+        "answer": "anonymous",
+        "distractors": [
+          {
+            "itemId": "book003-0038",
+            "form": "scarce"
+          },
+          {
+            "itemId": "book003-0046",
+            "form": "severe"
+          },
+          {
+            "itemId": "book003-0052",
+            "form": "confident"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0024",
+      "order": 24,
+      "pos": "verb",
+      "word": "restrict",
+      "pronunciation": "rɪˈstrɪkt",
+      "meaning": "제한하다",
+      "example": "The library may restrict the number of books each person can borrow.",
+      "translation": "도서관은 한 사람이 빌릴 수 있는 책의 수를 제한할 수도 있다.",
+      "cloze": {
+        "blank": "The library may ____ the number of books each person can borrow.",
+        "answer": "restrict",
+        "distractors": [
+          {
+            "itemId": "book003-0039",
+            "form": "consume"
+          },
+          {
+            "itemId": "book003-0048",
+            "form": "rescue"
+          },
+          {
+            "itemId": "book003-0028",
+            "form": "deceive"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0025",
+      "order": 25,
+      "pos": "noun",
+      "word": "access",
+      "pronunciation": "ˈæk.ses",
+      "meaning": "접근, 이용 권한",
+      "example": "With this password, you have access to the school website.",
+      "translation": "이 비밀번호로 학교 웹사이트에 접속할 수 있다.",
+      "cloze": {
+        "blank": "With this password, you have ____ to the school website.",
+        "answer": "access",
+        "distractors": [
+          {
+            "itemId": "book003-0021",
+            "form": "privacy"
+          },
+          {
+            "itemId": "book003-0013",
+            "form": "prejudice"
+          },
+          {
+            "itemId": "book003-0022",
+            "form": "consent"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0026",
+      "order": 26,
+      "pos": "noun",
+      "word": "reputation",
+      "pronunciation": "ˌrep.jəˈteɪ.ʃən",
+      "meaning": "평판, 명성",
+      "example": "The restaurant has a good reputation because its food is always delicious.",
+      "translation": "그 식당은 음식이 항상 맛있어서 평판이 좋다.",
+      "cloze": {
+        "blank": "The restaurant has a good ____ because its food is always delicious.",
+        "answer": "reputation",
+        "distractors": [
+          {
+            "itemId": "book003-0055",
+            "form": "obstacle"
+          },
+          {
+            "itemId": "book003-0042",
+            "form": "departure"
+          },
+          {
+            "itemId": "book003-0003",
+            "form": "variable"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0027",
+      "order": 27,
+      "pos": "adjective",
+      "word": "permanent",
+      "pronunciation": "ˈpɝː.mə.nənt",
+      "meaning": "영구적인",
+      "example": "This mark is permanent; it will never come off.",
+      "translation": "이 자국은 영구적이다. 절대 지워지지 않을 것이다.",
+      "cloze": {
+        "blank": "This mark is ____; it will never come off.",
+        "answer": "permanent",
+        "distractors": [
+          {
+            "itemId": "book003-0045",
+            "form": "temporary"
+          },
+          {
+            "itemId": "book003-0023",
+            "form": "anonymous"
+          },
+          {
+            "itemId": "book003-0018",
+            "form": "voluntary"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0028",
+      "order": 28,
+      "pos": "verb",
+      "word": "deceive",
+      "pronunciation": "dɪˈsiːv",
+      "meaning": "속이다",
+      "example": "Do not deceive others by telling lies.",
+      "translation": "거짓말을 해서 다른 사람들을 속이지 마라.",
+      "cloze": {
+        "blank": "Do not ____ others by telling lies.",
+        "answer": "deceive",
+        "distractors": [
+          {
+            "itemId": "book003-0004",
+            "form": "measure"
+          },
+          {
+            "itemId": "book003-0020",
+            "form": "distribute"
+          },
+          {
+            "itemId": "book003-0039",
+            "form": "consume"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0029",
+      "order": 29,
+      "pos": "adjective",
+      "word": "inappropriate",
+      "pronunciation": "ˌɪn.əˈproʊ.pri.ət",
+      "meaning": "부적절한",
+      "example": "It is inappropriate to laugh at someone who makes a mistake.",
+      "translation": "실수한 사람을 비웃는 것은 부적절하다.",
+      "cloze": {
+        "blank": "It is ____ to laugh at someone who makes a mistake.",
+        "answer": "inappropriate",
+        "distractors": [
+          {
+            "itemId": "book003-0045",
+            "form": "temporary"
+          },
+          {
+            "itemId": "book003-0027",
+            "form": "permanent"
+          },
+          {
+            "itemId": "book003-0038",
+            "form": "scarce"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0030",
+      "order": 30,
+      "pos": "verb",
+      "word": "expose",
+      "pronunciation": "ɪkˈspoʊz",
+      "meaning": "노출하다, 드러내다",
+      "example": "Do not expose your skin to strong sunlight for too long.",
+      "translation": "너무 오랫동안 피부를 강한 햇빛에 노출하지 마라.",
+      "cloze": {
+        "blank": "Do not ____ your skin to strong sunlight for too long.",
+        "answer": "expose",
+        "distractors": [
+          {
+            "itemId": "book003-0033",
+            "form": "purchase"
+          },
+          {
+            "itemId": "book003-0004",
+            "form": "measure"
+          },
+          {
+            "itemId": "book003-0020",
+            "form": "distribute"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0031",
+      "order": 31,
+      "pos": "verb",
+      "word": "afford",
+      "pronunciation": "əˈfɔːrd",
+      "meaning": "~할 여유가 있다",
+      "example": "I can't afford a new bike because I don't have enough money.",
+      "translation": "나는 돈이 충분하지 않아서 새 자전거를 살 여유가 없다.",
+      "cloze": {
+        "blank": "I can't ____ a new bike because I don't have enough money.",
+        "answer": "afford",
+        "distractors": [
+          {
+            "itemId": "book003-0039",
+            "form": "consume"
+          },
+          {
+            "itemId": "book003-0010",
+            "form": "indicate"
+          },
+          {
+            "itemId": "book003-0020",
+            "form": "distribute"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0032",
+      "order": 32,
+      "pos": "noun",
+      "word": "expense",
+      "pronunciation": "ɪkˈspens",
+      "meaning": "비용, 지출",
+      "example": "The biggest expense on our trip was the hotel bill.",
+      "translation": "우리 여행에서 가장 큰 비용은 숙박비였다.",
+      "cloze": {
+        "blank": "The biggest ____ on our trip was the hotel bill.",
+        "answer": "expense",
+        "distractors": [
+          {
+            "itemId": "book003-0055",
+            "form": "obstacle"
+          },
+          {
+            "itemId": "book003-0042",
+            "form": "departure"
+          },
+          {
+            "itemId": "book003-0014",
+            "form": "diversity"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0033",
+      "order": 33,
+      "pos": "verb",
+      "word": "purchase",
+      "pronunciation": "ˈpɝː.tʃəs",
+      "meaning": "구매하다",
+      "example": "You can purchase a ticket at the station for five dollars.",
+      "translation": "역에서 5달러에 표를 구매할 수 있다.",
+      "cloze": {
+        "blank": "You can ____ a ticket at the station for five dollars.",
+        "answer": "purchase",
+        "distractors": [
+          {
+            "itemId": "book003-0004",
+            "form": "measure"
+          },
+          {
+            "itemId": "book003-0017",
+            "form": "defend"
+          },
+          {
+            "itemId": "book003-0030",
+            "form": "expose"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0034",
+      "order": 34,
+      "pos": "adjective",
+      "word": "reasonable",
+      "pronunciation": "ˈriː.zən.ə.bəl",
+      "meaning": "합리적인, 적당한",
+      "example": "Ten dollars is a reasonable price for this bag.",
+      "translation": "10달러는 이 가방의 적당한 가격이다.",
+      "cloze": {
+        "blank": "Ten dollars is a ____ price for this bag.",
+        "answer": "reasonable",
+        "distractors": [
+          {
+            "itemId": "book003-0018",
+            "form": "voluntary"
+          },
+          {
+            "itemId": "book003-0001",
+            "form": "curious"
+          },
+          {
+            "itemId": "book003-0052",
+            "form": "confident"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0035",
+      "order": 35,
+      "pos": "noun",
+      "word": "discount",
+      "pronunciation": "ˈdɪs.kaʊnt",
+      "meaning": "할인",
+      "example": "The book was ten dollars, but I got a two-dollar discount.",
+      "translation": "그 책은 10달러였지만 나는 2달러를 할인받았다.",
+      "cloze": {
+        "blank": "The book was ten dollars, but I got a two-dollar ____.",
+        "answer": "discount",
+        "distractors": [
+          {
+            "itemId": "book003-0002",
+            "form": "hypothesis"
+          },
+          {
+            "itemId": "book003-0042",
+            "form": "departure"
+          },
+          {
+            "itemId": "book003-0055",
+            "form": "obstacle"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0036",
+      "order": 36,
+      "pos": "noun",
+      "word": "demand",
+      "pronunciation": "dɪˈmænd",
+      "meaning": "수요, 요구",
+      "example": "There is high demand for ice cream on hot days.",
+      "translation": "더운 날에는 아이스크림에 대한 수요가 많다.",
+      "cloze": {
+        "blank": "There is high ____ for ice cream on hot days.",
+        "answer": "demand",
+        "distractors": [
+          {
+            "itemId": "book003-0011",
+            "form": "equality"
+          },
+          {
+            "itemId": "book003-0021",
+            "form": "privacy"
+          },
+          {
+            "itemId": "book003-0053",
+            "form": "failure"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0037",
+      "order": 37,
+      "pos": "noun",
+      "word": "supply",
+      "pronunciation": "səˈplaɪ",
+      "meaning": "공급, 공급량",
+      "example": "We have a limited supply of drinking water, so use it carefully.",
+      "translation": "우리는 식수 공급량이 한정되어 있으니 물을 아껴 써라.",
+      "cloze": {
+        "blank": "We have a limited ____ of drinking water, so use it carefully.",
+        "answer": "supply",
+        "distractors": [
+          {
+            "itemId": "book003-0026",
+            "form": "reputation"
+          },
+          {
+            "itemId": "book003-0013",
+            "form": "prejudice"
+          },
+          {
+            "itemId": "book003-0042",
+            "form": "departure"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0038",
+      "order": 38,
+      "pos": "adjective",
+      "word": "scarce",
+      "pronunciation": "skers",
+      "meaning": "부족한, 드문",
+      "example": "Water is scarce in the desert because it rarely rains.",
+      "translation": "사막에서는 비가 거의 오지 않기 때문에 물이 부족하다.",
+      "cloze": {
+        "blank": "Water is ____ in the desert because it rarely rains.",
+        "answer": "scarce",
+        "distractors": [
+          {
+            "itemId": "book003-0023",
+            "form": "anonymous"
+          },
+          {
+            "itemId": "book003-0018",
+            "form": "voluntary"
+          },
+          {
+            "itemId": "book003-0052",
+            "form": "confident"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0039",
+      "order": 39,
+      "pos": "verb",
+      "word": "consume",
+      "pronunciation": "kənˈsuːm",
+      "meaning": "소비하다, 먹거나 마시다",
+      "example": "Turn off the lights so they do not consume electricity.",
+      "translation": "전기를 소비하지 않도록 불을 꺼라.",
+      "cloze": {
+        "blank": "Turn off the lights so they do not ____ electricity.",
+        "answer": "consume",
+        "distractors": [
+          {
+            "itemId": "book003-0017",
+            "form": "defend"
+          },
+          {
+            "itemId": "book003-0020",
+            "form": "distribute"
+          },
+          {
+            "itemId": "book003-0051",
+            "form": "hesitate"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0040",
+      "order": 40,
+      "pos": "noun",
+      "word": "profit",
+      "pronunciation": "ˈprɑː.fɪt",
+      "meaning": "이익, 수익",
+      "example": "We sold the cookies for 20 dollars and spent 12 dollars to make them, so our profit was 8 dollars.",
+      "translation": "우리는 쿠키를 20달러에 팔고 만드는 데 12달러를 써서 8달러의 이익을 얻었다.",
+      "cloze": {
+        "blank": "We sold the cookies for 20 dollars and spent 12 dollars to make them, so our ____ was 8 dollars.",
+        "answer": "profit",
+        "distractors": [
+          {
+            "itemId": "book003-0035",
+            "form": "discount"
+          },
+          {
+            "itemId": "book003-0032",
+            "form": "expense"
+          },
+          {
+            "itemId": "book003-0042",
+            "form": "departure"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0041",
+      "order": 41,
+      "pos": "noun",
+      "word": "destination",
+      "pronunciation": "ˌdes.təˈneɪ.ʃən",
+      "meaning": "목적지",
+      "example": "After two hours on the bus, we finally reached our destination.",
+      "translation": "버스로 두 시간 이동한 뒤 우리는 마침내 목적지에 도착했다.",
+      "cloze": {
+        "blank": "After two hours on the bus, we finally reached our ____.",
+        "answer": "destination",
+        "distractors": [
+          {
+            "itemId": "book003-0056",
+            "form": "motivation"
+          },
+          {
+            "itemId": "book003-0035",
+            "form": "discount"
+          },
+          {
+            "itemId": "book003-0021",
+            "form": "privacy"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0042",
+      "order": 42,
+      "pos": "noun",
+      "word": "departure",
+      "pronunciation": "dɪˈpɑːr.tʃɚ",
+      "meaning": "출발",
+      "example": "Our train's departure time is 9 a.m., so we must arrive early.",
+      "translation": "우리 기차의 출발 시간은 오전 9시이므로 일찍 도착해야 한다.",
+      "cloze": {
+        "blank": "Our train's ____ time is 9 a.m., so we must arrive early.",
+        "answer": "departure",
+        "distractors": [
+          {
+            "itemId": "book003-0022",
+            "form": "consent"
+          },
+          {
+            "itemId": "book003-0032",
+            "form": "expense"
+          },
+          {
+            "itemId": "book003-0014",
+            "form": "diversity"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0043",
+      "order": 43,
+      "pos": "noun",
+      "word": "route",
+      "pronunciation": "ruːt",
+      "meaning": "경로, 노선",
+      "example": "This map shows the shortest route from our school to the park.",
+      "translation": "이 지도는 우리 학교에서 공원까지 가는 가장 짧은 경로를 보여 준다.",
+      "cloze": {
+        "blank": "This map shows the shortest ____ from our school to the park.",
+        "answer": "route",
+        "distractors": [
+          {
+            "itemId": "book003-0026",
+            "form": "reputation"
+          },
+          {
+            "itemId": "book003-0002",
+            "form": "hypothesis"
+          },
+          {
+            "itemId": "book003-0035",
+            "form": "discount"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0044",
+      "order": 44,
+      "pos": "noun",
+      "word": "delay",
+      "pronunciation": "dɪˈleɪ",
+      "meaning": "지연, 지체",
+      "example": "There was a two-hour delay because of the heavy snow.",
+      "translation": "폭설 때문에 두 시간의 지연이 있었다.",
+      "cloze": {
+        "blank": "There was a two-hour ____ because of the heavy snow.",
+        "answer": "delay",
+        "distractors": [
+          {
+            "itemId": "book003-0035",
+            "form": "discount"
+          },
+          {
+            "itemId": "book003-0021",
+            "form": "privacy"
+          },
+          {
+            "itemId": "book003-0014",
+            "form": "diversity"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0045",
+      "order": 45,
+      "pos": "adjective",
+      "word": "temporary",
+      "pronunciation": "ˈtem.pə.rer.i",
+      "meaning": "일시적인, 임시의",
+      "example": "This is a temporary bridge, and a new one will be built next year.",
+      "translation": "이것은 임시 다리이고 내년에 새 다리가 건설될 것이다.",
+      "cloze": {
+        "blank": "This is a ____ bridge, and a new one will be built next year.",
+        "answer": "temporary",
+        "distractors": [
+          {
+            "itemId": "book003-0018",
+            "form": "voluntary"
+          },
+          {
+            "itemId": "book003-0001",
+            "form": "curious"
+          },
+          {
+            "itemId": "book003-0052",
+            "form": "confident"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0046",
+      "order": 46,
+      "pos": "adjective",
+      "word": "severe",
+      "pronunciation": "səˈvɪr",
+      "meaning": "심각한, 심한",
+      "example": "The severe storm knocked down many trees.",
+      "translation": "심한 폭풍으로 많은 나무가 쓰러졌다.",
+      "cloze": {
+        "blank": "The ____ storm knocked down many trees.",
+        "answer": "severe",
+        "distractors": [
+          {
+            "itemId": "book003-0018",
+            "form": "voluntary"
+          },
+          {
+            "itemId": "book003-0023",
+            "form": "anonymous"
+          },
+          {
+            "itemId": "book003-0059",
+            "form": "independent"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0047",
+      "order": 47,
+      "pos": "noun",
+      "word": "shelter",
+      "pronunciation": "ˈʃel.t̬ɚ",
+      "meaning": "피난처, 보호소",
+      "example": "We found shelter from the rain under a roof.",
+      "translation": "우리는 지붕 아래에서 비를 피할 곳을 찾았다.",
+      "cloze": {
+        "blank": "We found ____ from the rain under a roof.",
+        "answer": "shelter",
+        "distractors": [
+          {
+            "itemId": "book003-0040",
+            "form": "profit"
+          },
+          {
+            "itemId": "book003-0013",
+            "form": "prejudice"
+          },
+          {
+            "itemId": "book003-0035",
+            "form": "discount"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0048",
+      "order": 48,
+      "pos": "verb",
+      "word": "rescue",
+      "pronunciation": "ˈres.kjuː",
+      "meaning": "구조하다",
+      "example": "The firefighters ran into the building to rescue the trapped dog.",
+      "translation": "소방관들은 갇힌 개를 구조하기 위해 건물 안으로 뛰어 들어갔다.",
+      "cloze": {
+        "blank": "The firefighters ran into the building to ____ the trapped dog.",
+        "answer": "rescue",
+        "distractors": [
+          {
+            "itemId": "book003-0004",
+            "form": "measure"
+          },
+          {
+            "itemId": "book003-0020",
+            "form": "distribute"
+          },
+          {
+            "itemId": "book003-0033",
+            "form": "purchase"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0049",
+      "order": 49,
+      "pos": "noun",
+      "word": "emergency",
+      "pronunciation": "ɪˈmɝː.dʒən.si",
+      "meaning": "비상사태, 응급 상황",
+      "example": "Call 119 in an emergency such as a fire.",
+      "translation": "화재와 같은 비상사태에는 119에 전화해라.",
+      "cloze": {
+        "blank": "Call 119 in an ____ such as a fire.",
+        "answer": "emergency",
+        "distractors": [
+          {
+            "itemId": "book003-0032",
+            "form": "expense"
+          },
+          {
+            "itemId": "book003-0011",
+            "form": "equality"
+          },
+          {
+            "itemId": "book003-0007",
+            "form": "outcome"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0050",
+      "order": 50,
+      "pos": "verb",
+      "word": "survive",
+      "pronunciation": "sɚˈvaɪv",
+      "meaning": "살아남다, 생존하다",
+      "example": "Fish cannot survive for long without water.",
+      "translation": "물고기는 물 없이 오래 살아남을 수 없다.",
+      "cloze": {
+        "blank": "Fish cannot ____ for long without water.",
+        "answer": "survive",
+        "distractors": [
+          {
+            "itemId": "book003-0028",
+            "form": "deceive"
+          },
+          {
+            "itemId": "book003-0010",
+            "form": "indicate"
+          },
+          {
+            "itemId": "book003-0020",
+            "form": "distribute"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0051",
+      "order": 51,
+      "pos": "verb",
+      "word": "hesitate",
+      "pronunciation": "ˈhez.ə.teɪt",
+      "meaning": "망설이다",
+      "example": "Don't hesitate to ask for help if you need it.",
+      "translation": "도움이 필요하면 망설이지 말고 도움을 요청해라.",
+      "cloze": {
+        "blank": "Don't ____ to ask for help if you need it.",
+        "answer": "hesitate",
+        "distractors": [
+          {
+            "itemId": "book003-0039",
+            "form": "consume"
+          },
+          {
+            "itemId": "book003-0033",
+            "form": "purchase"
+          },
+          {
+            "itemId": "book003-0004",
+            "form": "measure"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0052",
+      "order": 52,
+      "pos": "adjective",
+      "word": "confident",
+      "pronunciation": "ˈkɑːn.fə.dənt",
+      "meaning": "자신감 있는",
+      "example": "I practiced a lot, so I feel confident about my piano performance.",
+      "translation": "나는 연습을 많이 해서 피아노 연주에 자신감이 있다.",
+      "cloze": {
+        "blank": "I practiced a lot, so I feel ____ about my piano performance.",
+        "answer": "confident",
+        "distractors": [
+          {
+            "itemId": "book003-0023",
+            "form": "anonymous"
+          },
+          {
+            "itemId": "book003-0038",
+            "form": "scarce"
+          },
+          {
+            "itemId": "book003-0027",
+            "form": "permanent"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0053",
+      "order": 53,
+      "pos": "noun",
+      "word": "failure",
+      "pronunciation": "ˈfeɪ.ljɚ",
+      "meaning": "실패",
+      "example": "A failure is a chance to learn from what went wrong.",
+      "translation": "실패는 무엇이 잘못되었는지 배울 기회이다.",
+      "cloze": {
+        "blank": "A ____ is a chance to learn from what went wrong.",
+        "answer": "failure",
+        "distractors": [
+          {
+            "itemId": "book003-0035",
+            "form": "discount"
+          },
+          {
+            "itemId": "book003-0047",
+            "form": "shelter"
+          },
+          {
+            "itemId": "book003-0042",
+            "form": "departure"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0054",
+      "order": 54,
+      "pos": "verb",
+      "word": "persist",
+      "pronunciation": "pɚˈsɪst",
+      "meaning": "끈기 있게 계속하다",
+      "example": "If you persist in your efforts, you may reach your goal.",
+      "translation": "끈기 있게 계속 노력하면 목표를 이룰 수도 있다.",
+      "cloze": {
+        "blank": "If you ____ in your efforts, you may reach your goal.",
+        "answer": "persist",
+        "distractors": [
+          {
+            "itemId": "book003-0039",
+            "form": "consume"
+          },
+          {
+            "itemId": "book003-0033",
+            "form": "purchase"
+          },
+          {
+            "itemId": "book003-0020",
+            "form": "distribute"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0055",
+      "order": 55,
+      "pos": "noun",
+      "word": "obstacle",
+      "pronunciation": "ˈɑːb.stə.kəl",
+      "meaning": "장애물, 방해물",
+      "example": "A fallen tree was an obstacle on our path.",
+      "translation": "쓰러진 나무가 우리가 가는 길의 장애물이었다.",
+      "cloze": {
+        "blank": "A fallen tree was an ____ on our path.",
+        "answer": "obstacle",
+        "distractors": [
+          {
+            "itemId": "book003-0032",
+            "form": "expense"
+          },
+          {
+            "itemId": "book003-0011",
+            "form": "equality"
+          },
+          {
+            "itemId": "book003-0007",
+            "form": "outcome"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0056",
+      "order": 56,
+      "pos": "noun",
+      "word": "motivation",
+      "pronunciation": "ˌmoʊ.t̬əˈveɪ.ʃən",
+      "meaning": "동기, 의욕",
+      "example": "My dream of becoming a doctor gives me motivation to study hard.",
+      "translation": "의사가 되겠다는 꿈은 내게 열심히 공부할 동기를 준다.",
+      "cloze": {
+        "blank": "My dream of becoming a doctor gives me ____ to study hard.",
+        "answer": "motivation",
+        "distractors": [
+          {
+            "itemId": "book003-0021",
+            "form": "privacy"
+          },
+          {
+            "itemId": "book003-0042",
+            "form": "departure"
+          },
+          {
+            "itemId": "book003-0035",
+            "form": "discount"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0057",
+      "order": 57,
+      "pos": "adjective",
+      "word": "realistic",
+      "pronunciation": "ˌriː.əˈlɪs.tɪk",
+      "meaning": "현실적인",
+      "example": "Learning five new words a day is a realistic goal for me.",
+      "translation": "하루에 새 단어 다섯 개를 배우는 것은 나에게 현실적인 목표이다.",
+      "cloze": {
+        "blank": "Learning five new words a day is a ____ goal for me.",
+        "answer": "realistic",
+        "distractors": [
+          {
+            "itemId": "book003-0038",
+            "form": "scarce"
+          },
+          {
+            "itemId": "book003-0046",
+            "form": "severe"
+          },
+          {
+            "itemId": "book003-0001",
+            "form": "curious"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0058",
+      "order": 58,
+      "pos": "verb",
+      "word": "accomplish",
+      "pronunciation": "əˈkɑːm.plɪʃ",
+      "meaning": "이루다, 완수하다",
+      "example": "If we work together, we can accomplish our goal.",
+      "translation": "우리가 함께 노력하면 목표를 이룰 수 있다.",
+      "cloze": {
+        "blank": "If we work together, we can ____ our goal.",
+        "answer": "accomplish",
+        "distractors": [
+          {
+            "itemId": "book003-0020",
+            "form": "distribute"
+          },
+          {
+            "itemId": "book003-0004",
+            "form": "measure"
+          },
+          {
+            "itemId": "book003-0039",
+            "form": "consume"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0059",
+      "order": 59,
+      "pos": "adjective",
+      "word": "independent",
+      "pronunciation": "ˌɪn.dɪˈpen.dənt",
+      "meaning": "독립적인, 자립적인",
+      "example": "My sister is becoming more independent and does many things without help.",
+      "translation": "내 여동생은 점점 더 자립적이 되어 도움 없이 많은 일을 한다.",
+      "cloze": {
+        "blank": "My sister is becoming more ____ and does many things without help.",
+        "answer": "independent",
+        "distractors": [
+          {
+            "itemId": "book003-0023",
+            "form": "anonymous"
+          },
+          {
+            "itemId": "book003-0046",
+            "form": "severe"
+          },
+          {
+            "itemId": "book003-0038",
+            "form": "scarce"
+          }
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "book003-0060",
+      "order": 60,
+      "pos": "verb",
+      "word": "reflect",
+      "pronunciation": "rɪˈflekt",
+      "meaning": "반사하다, 깊이 생각하다",
+      "example": "Mirrors reflect light so we can see ourselves.",
+      "translation": "거울은 빛을 반사해서 우리가 우리 자신의 모습을 볼 수 있게 한다.",
+      "cloze": {
+        "blank": "Mirrors ____ light so we can see ourselves.",
+        "answer": "reflect",
+        "distractors": [
+          {
+            "itemId": "book003-0033",
+            "form": "purchase"
+          },
+          {
+            "itemId": "book003-0010",
+            "form": "indicate"
+          },
+          {
+            "itemId": "book003-0020",
+            "form": "distribute"
+          }
+        ],
+        "reviewed": true
+      }
+    }
+  ]
+}
