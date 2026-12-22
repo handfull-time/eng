@@ -1,7 +1,7 @@
 import {milestone} from './feedback.js';
 
 const scale=[523.25,587.33,659.25,698.46,783.99,880,987.77,1046.5];
-let context;
+let context,playing=[];
 
 /**
  * 재생할 음을 계산한다. 콤보가 이어지면 한 음씩 높아진다.
@@ -16,6 +16,15 @@ export function chimeNotes(correct,value) {
   return ratios.map((ratio,i)=>({frequency:scale[step]*ratio,at:i*.08}));
 }
 
+/** 남은 효과음을 즉시 끊는다. 단어 발음이 시작될 때 호출한다. */
+export function stopChime() {
+  for (const tone of playing) {
+    try { tone.stop(); } catch { /* 이미 끝난 음은 넘어간다. */ }
+    tone.disconnect();
+  }
+  playing=[];
+}
+
 /**
  * 짧은 효과음을 합성한다. 지원하지 않거나 차단된 기기에서는 조용히 넘어간다.
  * @param {boolean} correct 정답 여부
@@ -24,6 +33,7 @@ export function chimeNotes(correct,value) {
 export function playChime(correct,value) {
   const Context=globalThis.AudioContext ?? globalThis.webkitAudioContext;
   if (!Context) return;
+  stopChime();
   try {
     context??=new Context();
     if (context.state!=='running') context.resume().catch(()=>{});
@@ -36,6 +46,7 @@ export function playChime(correct,value) {
       volume.gain.exponentialRampToValueAtTime(correct?.16:.1,start+.012);
       volume.gain.exponentialRampToValueAtTime(.0001,start+.17);
       tone.connect(volume).connect(context.destination);
+      playing.push(tone);
       tone.start(start);
       tone.stop(start+.18);
     }

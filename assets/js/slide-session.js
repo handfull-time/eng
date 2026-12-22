@@ -1,6 +1,7 @@
 import {createSession,plan} from './learning-session.js';
 import {makeDays} from './learning-scope.js';
-import {shuffle,rate} from './garden.js';
+import {rate} from './garden.js';
+import {answerSlot,placeAnswer,seededRandom,shuffle} from './random.js';
 import {freeze} from './config.js';
 import {REVERSE,MIXED} from './slide-course.js';
 
@@ -14,12 +15,6 @@ export function startSlide(selection,store,step,random=Math.random) {
   const snapshot=createSession(selection,{mode:'slide',step,order});
   store.saveSession(snapshot);
   return snapshot.sessionId;
-}
-
-function seed(key) {
-  let n=17;
-  for (const c of key) n=(Math.imul(n,31)+c.charCodeAt(0))>>>0;
-  return ()=>(n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296;
 }
 
 /** Replay v1 events in snapshot order. A grade and a completed audio barrier are distinct. */
@@ -110,14 +105,15 @@ export function transition(base,sessionId,token,action,at) {
 
 /** Deterministic choices and independently addressable repeated letters. */
 export function slideQuestion(index,step,turn) {
-  const w=index.item(turn.id), random=seed(turn.token);
+  const w=index.item(turn.id), random=seededRandom(turn.token);
+  const slot=answerSlot(turn.token.slice(0,turn.token.lastIndexOf(':')),turn.i ?? 0);
   let options=[],tiles=[];
   if (step===3 || step===REVERSE) {
     const days=makeDays(index.book(index.owner(w.id)),turn.size);
     const dayIds=days.find(d=>d.ids.includes(w.id))?.ids;
-    const result=index.meaning(w.id,{dayIds});
+    const result=index.meaning(w.id,{dayIds,random});
     if (result.reason) return {reason:result.reason};
-    options=shuffle([w,...result.choices],random).map(o=>({id:o.id,label:step===REVERSE?o.word:o.meaning}));
+    options=placeAnswer(w,result.choices,slot).map(o=>({id:o.id,label:step===REVERSE?o.word:o.meaning}));
   }
   if (step===4) {
     if (!/^[a-z]+$/i.test(w.word)) return {reason:'단일 영문 단어만 조합할 수 있습니다.'};
@@ -127,8 +123,8 @@ export function slideQuestion(index,step,turn) {
   if (step===5) {
     const result=index.cloze(w.id);
     if (result.reason) return {reason:result.reason};
-    options=shuffle([{id:w.id,label:result.answer},...result.choices.slice(0,3)
-      .map(c=>({id:c.itemId,label:c.form}))],random);
+    const others=shuffle(result.choices.slice(0,3).map(c=>({id:c.itemId,label:c.form})),random);
+    options=placeAnswer({id:w.id,label:result.answer},others,slot);
   }
   return {options,tiles};
 }
@@ -139,7 +135,7 @@ export function slideExercise(index,s,turn) {
   if (step===MIXED) {
     const formats=[3,REVERSE,4,5,'listening'];
     const i=s.order.indexOf(turn.id);
-    const block=shuffle(formats,seed(s.sessionId+':formats:'+Math.floor(i/formats.length)));
+    const block=shuffle(formats,seededRandom(s.sessionId+':formats:'+Math.floor(i/formats.length)));
     const type=block[i%formats.length];
     listening=type==='listening';
     step=listening?3:type;

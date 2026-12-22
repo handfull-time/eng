@@ -1,3 +1,4 @@
+import {answerSlot,placeAnswer,seededRandom,shuffle} from './random.js';
 import {KEY} from './storage.js';
 import {createSession, plan} from './learning-session.js';
 import {makeDays,resolveScope} from './learning-scope.js';
@@ -17,14 +18,7 @@ export function devStorage(storage) {
     },
   };
 }
-export function shuffle(values,random = Math.random) {
-  const copy = [...values];
-  for (let i=copy.length-1;i>0;i--) {
-    const j = Math.floor(random()*(i+1));
-    [copy[i],copy[j]] = [copy[j],copy[i]];
-  }
-  return copy;
-}
+export {shuffle};
 
 export function statusOf(p) {
   return p?.error || p?.status === 'review' ? 'review' : p?.status ?? 'unknown';
@@ -78,21 +72,15 @@ export function startQuiz(selection,store,mode,limit = Infinity,random = Math.ra
   return {preview,id:session.sessionId};
 }
 
-function seeded(token) {
-  let seed = 1;
-  for (const ch of token) seed = Math.imul(31,seed)+ch.charCodeAt(0) | 0;
-  return () => ((seed = Math.imul(1664525,seed)+1013904223 >>> 0) / 4294967296);
-}
-
 /** The public prompt omits the answer key. A saved token reproduces the question. */
 export function question(index,record,canListen = true) {
   const {snapshot:s,position} = record;
   const id = s.order[position];
   if (!id) return null;
   const w = index.item(id), token = s.sessionId+':'+position;
-  const random = seeded(token);
+  const random = seededRandom(token);
   const day = makeDays(index.book(index.owner(id)),s.size).find(d=>d.ids.includes(id));
-  const candidates = index.meaning(id,{dayIds:day?.ids});
+  const candidates = index.meaning(id,{dayIds:day?.ids,random:seededRandom(token+':choices')});
   let mode = s.mode;
   if (mode === 'mixed') {
     const types = ['spelling',...(canListen ? ['listening'] : []),
@@ -100,7 +88,7 @@ export function question(index,record,canListen = true) {
     mode = types[Math.floor(random()*types.length)];
   }
   const choice = ['meaning','reverse'].includes(mode);
-  const options = choice ? shuffle([w,...candidates.choices],random).map(o=>({
+  const options = choice ? placeAnswer(w,candidates.choices,answerSlot(s.sessionId,position)).map(o=>({
     id:o.id,label:mode === 'meaning' ? o.meaning : o.word,
   })) : [];
   return {mode,token,options,prompt:mode === 'meaning' ? w.word :

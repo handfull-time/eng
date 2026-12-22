@@ -3,7 +3,7 @@ import {graded,slideExercise,slideState,transition} from './slide-session.js';
 
 /** Bind one validated session to the shared speech and screen services. */
 export function createSlideController({store,sessionId,audio,wake,timer=globalThis,mode='normal',
-  render=()=>{},onError=()=>{},onGrade=()=>{},pace={}}) {
+  render=()=>{},onError=()=>{},onGrade=()=>{},willSound=()=>false,pace={}}) {
   const check=store.resume(sessionId);
   if (!check.valid) throw new Error(check.issues.map(i=>i.code).join(', '));
   const s=check.record.snapshot;
@@ -137,9 +137,19 @@ export function createSlideController({store,sessionId,audio,wake,timer=globalTh
   function submit(correct) {
     if (!model().canSubmit) return;
     write(correct?'correct':'wrong',()=>{
+      const shown=correct?pace.correct:pace.wrong;
+      // 효과음이 나는 동안 발음을 멈췄다가 이어서 재생한다.
+      const interrupted=playing && willSound();
+      if (interrupted) audio.pause();
       onGrade(correct,state);
+      if (interrupted) {
+        return holdFeedback(pace.speech,()=>{
+          audio.resume();
+          holdFeedback(shown-pace.speech,barrier);
+        });
+      }
       if (!settings().autoPlay) return draw();
-      if (step===3 && (done || playing || failure)) holdFeedback(correct?pace.correct:pace.wrong,barrier);
+      if (step===3 && (done || playing || failure)) holdFeedback(shown,barrier);
       else holdFeedback(pace.speech,play);
     });
   }

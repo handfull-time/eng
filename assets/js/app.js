@@ -6,7 +6,7 @@ import {stageTitle} from './slide-course.js';
 import {autoSettings,canAdvance,createAdvance,delays} from './auto-study.js';
 import {showEffect,clearEffect} from './quiz-effects.js';
 import {effectLevels,effectSettings,milestone,pace,quizCombo,verdictText} from './feedback.js';
-import {playChime} from './chime.js';
+import {playChime,stopChime} from './chime.js';
 import {createScopeManager,resolveScope,makeDays} from './learning-scope.js';
 import {plan} from './learning-session.js';
 import {openStore,defaults,validSetting} from './storage.js';
@@ -27,7 +27,7 @@ const area={development:'개발',rehearsal:'리허설',production:'운영'}[chan
 let port,reading,guard;
 let bookmarks,slideResume;
 let automatic=autoSettings(),effects=effectSettings(),advance,lastCard;
-const main = $('main'), drawer = $('drawer'), range = $('scope');
+const main = $('main'), drawer = $('drawer'), range = $('scope'), help = $('help');
 const loader = createLoader(), manager = createScopeManager(loader), audio = createSpeech();
 const wake=createWakeLock();
 let slideView;
@@ -129,12 +129,19 @@ function stop() {
   clearEffect();voiceToken++;audio.cancel();
 }
 /**
+ * 효과음을 낼 수 있는 설정인지 확인한다.
+ * @returns {boolean} 효과음 사용 여부
+ */
+function soundEnabled() {
+  return effects.sound && studyMode!=='silent';
+}
+/**
  * 정답과 오답의 효과음을 낸다. 무음 모드와 효과음 끄기에서는 생략한다.
  * @param {boolean} correct 정답 여부
  * @param {{count:number,gained:boolean}} value 콤보 상태
  */
 function gradeSound(correct,value) {
-  if (!effects.sound || studyMode==='silent') return;
+  if (!soundEnabled()) return;
   playChime(correct,value);
 }
 /**
@@ -180,7 +187,7 @@ function sound(text,label) {
 function fatal(e) {
   ++loadToken; ++generation;closeSlides();stop();manager.cancel();
   store=null;
-  drawer.close();range.close();
+  drawer.close();range.close();help.close();
   $('range').disabled=true;
   $('menu').disabled=true;
   main.replaceChildren();
@@ -192,25 +199,57 @@ function dialogTitle(dialog,title) {
   close.setAttribute('aria-label','닫기');
   return box('row between',el('h2',title),close);
 }
+/**
+ * 메뉴 한 칸을 만든다. 현재 화면에만 선택 표시를 한다.
+ * @param {number} i pages의 순번
+ * @param {string} [badge] 이름 옆에 붙는 짧은 알림
+ * @param {() => void} [before] 이동 직전에 할 일
+ * @returns {HTMLButtonElement} 메뉴 버튼
+ */
+function menuItem(i,badge='',before=()=>{}) {
+  const item=btn(pages[i],()=>{drawer.close();before();navigate(i);});
+  if (page===i) item.setAttribute('aria-current','page');
+  if (badge) {
+    item.dataset.badge=badge;
+    item.setAttribute('aria-label',pages[i]+' · '+badge);
+  }
+  return item;
+}
+/**
+ * 제목이 있는 메뉴 묶음을 만든다.
+ * @param {string} title 묶음 제목
+ * @param {HTMLElement[]} items 메뉴 버튼
+ * @returns {HTMLElement} 묶음
+ */
+function menuGroup(title,items) {
+  const group=box('menu-group',el('h3',title),...items);
+  group.setAttribute('role','group');
+  group.setAttribute('aria-label',title);
+  return group;
+}
+/** 메뉴를 밀어내지 않도록 사용 안내를 별도 창으로 연다. */
+function openHelp() {
+  const tips=[['단어카드','좌우로 밀어 넘기고, 단어와 예문을 눌러 뜻과 해석을 보세요. 길게 누르면 발음을 들어요.'],
+    ['퀴즈','채점 후 왼쪽으로 밀어 넘겨요.'],
+    ['듣기 모드','선택한 범위를 이어서 들려줍니다.'],
+    ['무음 모드','소리와 말하기를 생략합니다. 다시 열어도 유지됩니다.']];
+  drawer.close();
+  help.replaceChildren(dialogTitle(help,'사용 안내'),
+    ...tips.map(([title,text])=>box('help-item',el('strong',title),note(text))));
+  help.showModal();
+}
 $('menu').onclick=()=>{
   slideView?.pause();clearEffect();pauseAdvance();
-  drawer.replaceChildren(dialogTitle(drawer,'Word Garden'));
-  const home=el('a','첫 화면으로','home-link');
-  home.href='./index.html';
-  drawer.append(home);
-  const tips=el('details');
-  tips.append(el('summary','터치와 학습 모드 안내'),note('카드를 좌우로 밀어 넘기고 단어와 예문을 눌러 뜻과 해석을 보세요. 길게 누르면 발음을 들어요. 퀴즈는 채점 후 왼쪽으로 밀어 넘겨요. 듣기는 선택 범위의 연속 재생을 시작합니다. 무음은 다시 열어도 유지됩니다.'));
-  drawer.append(tips);
+  const due=currentPlan().due.length;
   const backup=guard.status();
-  if(backup.pending || backup.due) drawer.append(btn(backup.pending?'백업 파일 저장 확인하기':'학습 기록 백업 권장',()=>{
-    drawer.close();settingsTab=4;navigate(4);
-  },'link'));
-  pages.forEach((name,i)=>{
-    const b=btn(name,()=>{drawer.close();navigate(i);});
-    if (page===i) b.setAttribute('aria-current','page');
-    drawer.append(b);
-  });
-  drawer.append(note(channel==='production'?'운영 기록':area+'용 · 운영 기록과 분리됨'));
+  const badges={6:due?due+'개':'',4:backup.pending?'저장 확인':backup.due?'백업 권장':''};
+  const home=el('a','첫 화면','home-link');
+  home.href='./index.html';
+  const setting=menuItem(4,badges[4],()=>{if (badges[4]) settingsTab=4;});
+  drawer.replaceChildren(dialogTitle(drawer,'Word Garden'),
+    menuGroup('학습하기',[0,1,2,6].map(i=>menuItem(i,badges[i]))),
+    menuGroup('내 단어',[3,7,5].map(i=>menuItem(i))),
+    box('menu-footer',home,setting,btn('사용 안내',openHelp)));
   $('menu').setAttribute('aria-expanded','true');
   drawer.showModal();
 };
@@ -370,10 +409,10 @@ function card() {
     hold:target=>play(target.closest('.sentence')?w.example:w.word)});
   const read=studyMode!=='silent' && (automatic.readCard || studyMode==='listen') && english && lastCard!==id;
   lastCard=english?id:null;
-  if (read && !document.hidden && !drawer.open && !range.open) play(w.word);
+  if (read && !document.hidden && !drawer.open && !range.open && !help.open) play(w.word);
 }
 document.addEventListener('keydown',event=>{
-  if (!store || page!==0 || drawer.open || range.open || !deck.length ||
+  if (!store || page!==0 || drawer.open || range.open || help.open || !deck.length ||
     event.altKey || event.ctrlKey || event.metaKey || event.target.closest?.('input,select')) return;
   if (event.key==='ArrowLeft') move(-1);
   if (event.key==='ArrowRight' && !event.repeat) main.querySelector('.controls .primary')?.click();
@@ -386,6 +425,7 @@ function slides() {
   continuous=false;
   slideView=mountSlides({main,selection,store,audio,wake,mode:studyMode,continuous:autoStart,resumeId,onLaunch:rememberSession,
     showCombo:()=>effects.level!=='off',
+    willSound:soundEnabled,
     onGrade(correct,value){gradeSound(correct,value);gradeEffect(correct,value);},
     report:e=>['STALE','UNVERIFIED'].includes(e.code)?fatal(e):notify(describe(e))});
 }
@@ -602,6 +642,7 @@ function quiz() {
     const correct=answer.outcome==='correct';
     const chain=quizCombo(store.state.sessions[quizId],store.state.events);
     markAnswer(value,correct);
+    voiceToken++;audio.cancel();
     gradeSound(correct,chain);
     setTimeout(()=>{
       if (token!==generation) return;
@@ -798,6 +839,7 @@ function automaticPanel() {
     catch { render();return notify('효과 설정을 저장하지 못했습니다. 저장 공간을 확인하세요.'); }
     effects=next;
     applyEffects();
+    if (key==='sound' && value) pauseAdvance();
     if (key==='sound' && value) gradeSound(true,{count:1,gained:true});
   }
   return box('config auto-config',
@@ -867,6 +909,7 @@ function updateVoices(voices) {
 }
 let voiceList;
 audio.subscribe(({voices,state})=>{
+  if (state==='speaking') stopChime();
   main.classList.toggle('speaking',state==='speaking');
   if (voices!==voiceList) {voiceList=voices;updateVoices(voices);}
 });

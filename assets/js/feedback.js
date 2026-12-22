@@ -1,8 +1,8 @@
 /** 효과 세기 선택지. 끄기에서도 정답·오답 띠는 필수 정보로 남긴다. */
 export const effectLevels=Object.freeze([['full','화려하게'],['simple','간단하게'],['off','끄기']]);
 
-/** 채점 뒤 보기 색을 보여 주고 다음 동작으로 넘어가기까지의 시간(ms). */
-export const pace=Object.freeze({mark:450,speech:350,correct:1000,wrong:1800});
+/** 채점 뒤 다음 동작까지의 시간(ms). mark와 speech는 효과음이 끝난 뒤 발음이 나오게 하는 여유다. */
+export const pace=Object.freeze({mark:600,speech:600,correct:1000,wrong:1800});
 
 /**
  * 기기 전용 효과 설정을 검증한다. 손상된 값은 기본값으로 바꾼다.

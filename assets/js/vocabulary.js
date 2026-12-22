@@ -1,7 +1,23 @@
 import {VERSION, GardenError, freeze, nonblank, ordered} from './config.js';
+import {shuffle} from './random.js';
 
 /** @typedef {{id:string, order:number, word:string, meaning:string, pos:string, cloze:object}} Item */
 const norm = s => s.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ');
+
+/** 이보다 후보가 적은 DAY는 교재 전체에서 오답을 뽑아 종류를 늘린다. */
+const MIN_CANDIDATES = 6;
+
+/**
+ * 뜻이 겹쳐 정답이 둘로 보일 수 있는지 확인한다. 각 뜻의 앞 두 글자를 비교한다.
+ * @param {Item} a 단어
+ * @param {Item} b 비교할 단어
+ * @returns {boolean} 겹치는 뜻이 있으면 true
+ */
+function similar(a,b) {
+  const senses = w => w.meaning.split(',').map(s => norm(s).replace(/^~/,'').trim().slice(0,2));
+  const own = senses(a);
+  return senses(b).some(sense => own.includes(sense));
+}
 
 /** Validate all active books before publishing a read-only index. */
 export function createVocabulary(manifest, sources) {
@@ -69,8 +85,22 @@ export function createVocabulary(manifest, sources) {
     resolved.set(w.id, freeze({reason, choices, answer: c.answer}));
   }
 
-  /** Prefer current DAY, learned IDs, remaining book, then other books. */
-  function meaning(id, {dayIds = [], learnedIds = []} = {}) {
+  /**
+   * 무작위 오답 후보를 DAY, 교재, 전체 순으로 낸다. 뜻이 비슷한 단어는 맨 뒤로 미룬다.
+   * @param {Item} w 정답 단어
+   * @param {string[]} dayIds 같은 DAY의 단어 ID
+   * @param {() => number} random 난수 함수
+   */
+  function* varied(w,dayIds,random) {
+    const same = owners.get(w.id), book = books.get(same).words;
+    const day = dayIds.filter(key => key !== w.id && owners.get(key) === same).map(key => items.get(key));
+    const tiers = [day.length < MIN_CANDIDATES ? book : day,book,all].map(tier => shuffle(tier,random));
+    for (const tier of tiers) yield* tier.filter(other => !similar(w,other));
+    for (const tier of tiers) yield* tier;
+  }
+
+  /** Prefer current DAY, learned IDs, remaining book, then other books. random이 있으면 오답을 섞는다. */
+  function meaning(id, {dayIds = [], learnedIds = [], random = null} = {}) {
     const w = items.get(id);
     if (!w) throw new GardenError('SCOPE', id);
     const words = new Set([norm(w.word)]), meanings = new Set([norm(w.meaning)]);
@@ -81,7 +111,7 @@ export function createVocabulary(manifest, sources) {
       yield* books.get(same).words;
       yield* all;
     }
-    for (const other of pool()) {
+    for (const other of random ? varied(w,dayIds,random) : pool()) {
       const word = norm(other.word), gloss = norm(other.meaning);
       if (words.has(word) || meanings.has(gloss)) continue;
       words.add(word);

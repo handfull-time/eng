@@ -50,7 +50,7 @@ export function slideStats(store) {
 }
 
 /** Mount one slide route. The app owns shared audio and lock lifetimes. */
-export function mountSlides({main,selection,store,audio,wake,report,resumeId,onLaunch,onGrade,showCombo=()=>true,mode='normal',continuous=false}) {
+export function mountSlides({main,selection,store,audio,wake,report,resumeId,onLaunch,onGrade,willSound,showCombo=()=>true,mode='normal',continuous=false}) {
   const availableStep=step=>mode==='silent'?![2,6,CONTINUOUS].includes(step):mode!=='listen' || step!==6;
   let controller,disposed=false,lockLabel,fresh=false,shownToken;
   const {scope,index}=selection;
@@ -139,7 +139,7 @@ export function mountSlides({main,selection,store,audio,wake,report,resumeId,onL
       return;
     }
     close();
-    controller=createSlideController({store,audio,wake,sessionId:id,mode,pace,render:draw,onError:report,
+    controller=createSlideController({store,audio,wake,sessionId:id,mode,pace,willSound,render:draw,onError:report,
       onGrade(correct,state){fresh=true;onGrade?.(correct,slideCombo(state));}});
     onLaunch?.(id);
   }
