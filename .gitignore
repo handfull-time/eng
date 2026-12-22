@@ -6,6 +6,7 @@ garden-legacy*.json
 
 # Local development material outside the Pages release list
 /AGENTS.md
+/CLAUDE.md
 /agentTalk/
 /docs/
 /staging/
